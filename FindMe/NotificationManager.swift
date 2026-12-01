@@ -2,368 +2,504 @@
 //  NotificationManager.swift
 //  FindMe
 //
-//  푸시 알림 관리
+//  초인종(띵똥) 수신 관리: 권한, CloudKit 구독, 호출 기록, 답장
 //
 
 import Foundation
 import UserNotifications
 import UIKit
 import CloudKit
+import Security
+
+/// 지금 띵똥을 받을 수 있는 상태인지
+enum DoorbellStatus: Equatable {
+    case checking
+    case ready
+    case notificationsOff
+    case noICloud
+    case failed
+}
 
 @MainActor
 class NotificationManager: NSObject, ObservableObject {
     static let shared = NotificationManager()
-    
+
+    /// 호출 푸시의 알림 카테고리 (답장 액션이 붙는다)
+    static let ringCategory = "RING"
+    /// 앱 번들에 든 초인종 소리
+    static let ringSound = "dingdong.caf"
+    private static let ringTitleKey = "RING_TITLE"
+    private static let ringBodyKey = "RING_BODY"
+    private static let replyTitleKey = "REPLY_TITLE"
+    private static let replyBodyKey = "REPLY_BODY"
+    private static let recordType = "ViewNotification"
+
     @Published var isAuthorized = false
     @Published var ownerID: String = ""
     @Published var viewNotifications: [ViewNotification] = []
+    @Published var doorbellStatus: DoorbellStatus = .checking
+    /// 알림을 탭해서 들어왔을 때 알림 탭으로 보내기 위한 신호
+    @Published var showNotificationsTab = false
+    /// 답장 알림을 탭해서 들어왔을 때 "누른 초인종" 탭으로 보내기 위한 신호
+    @Published var showVisitedTab = false
+    /// 내가 누른 호출에 답장이 도착할 때마다 올라간다 (방문 기록 갱신 신호)
+    @Published var replyArrivals = 0
+
+    var unreadCount: Int {
+        viewNotifications.filter { $0.isRead == false }.count
+    }
 
     private let ownerIDKey = "ownerID"
     private let notificationsKey = "viewNotifications"
+    private let lastSyncKey = "lastRingSyncDate"
     private let subscriptionID = "findme-view-notification"
+    private let replySubscriptionID = "findme-reply-notification"
     private let container = CKContainer(identifier: "iCloud.com.leeo.FindMe")
-    
+    private var isRefreshing = false
+    private var refreshQueued = false
+
     override init() {
         super.init()
-        print("[STEP 1] NotificationManager init 시작")
         loadData()
         _ = generateOwnerID()
-        print("[STEP 1] NotificationManager init 완료 - ownerID: \(ownerID)")
-        print("[STEP 1] ownerID 길이: \(ownerID.count)자")
     }
-    
+
     // MARK: - Request Permission
     func requestPermission() async -> Bool {
-        print("[STEP 2] 알림 권한 요청 시작")
-        let center = UNUserNotificationCenter.current()
-
-        // 현재 알림 설정 상태 진단
-        let settings = await center.notificationSettings()
-        print("[STEP 2] 현재 알림 설정 상태:")
-        print("  - authorizationStatus: \(settings.authorizationStatus.rawValue) (0=notDetermined, 1=denied, 2=authorized, 3=provisional)")
-        print("  - alertSetting: \(settings.alertSetting.rawValue) (0=notSupported, 1=disabled, 2=enabled)")
-        print("  - soundSetting: \(settings.soundSetting.rawValue)")
-        print("  - badgeSetting: \(settings.badgeSetting.rawValue)")
+        // 구독 푸시(백그라운드 갱신)는 알림 권한과 무관하게 등록해 둔다
+        UIApplication.shared.registerForRemoteNotifications()
 
         do {
-            let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+            let granted = try await UNUserNotificationCenter.current()
+                .requestAuthorization(options: [.alert, .sound, .badge])
             isAuthorized = granted
-            print("[STEP 2] 알림 권한 결과: \(granted ? "허용" : "거부")")
-
-            if granted {
-                await MainActor.run {
-                    UIApplication.shared.registerForRemoteNotifications()
-                }
-                print("[STEP 2] APNs 등록 요청 완료")
-            } else {
-                print("[STEP 2] ⚠️ 알림 권한 거부됨 - 설정에서 알림을 허용해주세요")
-            }
-
             return granted
         } catch {
-            print("[STEP 2] 알림 권한 에러: \(error)")
+            print("[RING] 알림 권한 에러: \(error)")
             return false
         }
     }
-    
-    // MARK: - Generate Owner ID
+
+    // MARK: - Owner ID
+    /// 인쇄한 QR에 박혀 있는 값이라 절대 바뀌면 안 된다.
+    /// UserDefaults는 앱을 지우면 사라지므로 키체인(iCloud 키체인 동기화)에도 보관한다.
     func generateOwnerID() -> String {
         if let saved = UserDefaults.standard.string(forKey: ownerIDKey), !saved.isEmpty {
             ownerID = saved
+            if OwnerIDKeychain.read() != saved { OwnerIDKeychain.write(saved) }
             return saved
+        }
+
+        if let restored = OwnerIDKeychain.read(), !restored.isEmpty {
+            ownerID = restored
+            UserDefaults.standard.set(restored, forKey: ownerIDKey)
+            return restored
         }
 
         let id = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         ownerID = id
         UserDefaults.standard.set(id, forKey: ownerIDKey)
+        OwnerIDKeychain.write(id)
         return id
     }
 
-    // MARK: - CloudKit Subscription
-    func setupCloudKitSubscription() {
-        guard !ownerID.isEmpty else {
-            print("[STEP 4] ownerID가 비어있어 구독 스킵")
+    // MARK: - Doorbell Setup
+    /// 띵똥을 받을 수 있는 상태인지 점검하고, 구독을 맞추고, 놓친 호출을 가져온다.
+    /// 앱 실행 시와 포그라운드로 돌아올 때마다 부른다.
+    func refreshDoorbell() async {
+        guard !ownerID.isEmpty else { return }
+        // 점검 도중에 권한이 바뀔 수 있으므로(첫 실행의 권한 팝업) 버리지 않고 한 번 더 돈다
+        if isRefreshing {
+            refreshQueued = true
+            return
+        }
+        isRefreshing = true
+        repeat {
+            refreshQueued = false
+            await performRefresh()
+        } while refreshQueued
+        isRefreshing = false
+    }
+
+    private func performRefresh() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        let allowed = [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus)
+        isAuthorized = allowed
+
+        // 공용 DB 구독은 iCloud에 로그인한 사용자만 만들 수 있다
+        guard (try? await container.accountStatus()) == .available else {
+            doorbellStatus = .noICloud
             return
         }
 
-        print("[STEP 4] CloudKit 구독 설정 시작 - ownerID: \(ownerID)")
-        print("[STEP 4] Container: \(container.containerIdentifier ?? "nil")")
-        print("[STEP 4] SubscriptionID: \(subscriptionID)")
-
-        // MainActor 프로퍼티를 클로저 밖에서 미리 캡처
-        let currentOwnerID = self.ownerID
-        let currentSubscriptionID = self.subscriptionID
-
-        let database = container.publicCloudDatabase
-        database.fetch(withSubscriptionID: currentSubscriptionID) { existingSub, fetchError in
-            if let existingSub = existingSub {
-                print("[STEP 4] 기존 구독 확인됨: \(existingSub.subscriptionID)")
-
-                if let querySub = existingSub as? CKQuerySubscription {
-                    let predicateStr = querySub.predicate.predicateFormat
-                    print("[STEP 4]   - predicate: \(predicateStr)")
-                    print("[STEP 4]   - 현재 ownerID: \(currentOwnerID)")
-
-                    let predicateMatchesCurrent = predicateStr.contains(currentOwnerID)
-
-                    if predicateMatchesCurrent {
-                        print("[STEP 4] ✅ 기존 구독의 ownerID가 현재와 일치 - 유지")
-                        if let notifInfo = querySub.notificationInfo {
-                            print("[STEP 4]   - alertBody: \(notifInfo.alertBody ?? "nil")")
-                            print("[STEP 4]   - shouldSendContentAvailable: \(notifInfo.shouldSendContentAvailable)")
-                            print("[STEP 4]   - desiredKeys: \(notifInfo.desiredKeys ?? [])")
-                        }
-                        return
-                    }
-
-                    // ownerID 불일치 → 기존 구독 삭제 후 새로 생성
-                    print("[STEP 4] ⚠️ ownerID 불일치! 기존 구독 삭제 후 재생성")
-                    print("[STEP 4]   - 구독 predicate: \(predicateStr)")
-                    print("[STEP 4]   - 현재 ownerID: \(currentOwnerID)")
-                    database.delete(withSubscriptionID: currentSubscriptionID) { _, deleteError in
-                        if let deleteError = deleteError {
-                            print("[STEP 4] ❌ 기존 구독 삭제 실패: \(deleteError.localizedDescription)")
-                            return
-                        }
-                        print("[STEP 4] 기존 구독 삭제 완료 - 새로 생성 시작")
-                        Self.createSubscription(database: database, ownerID: currentOwnerID, subscriptionID: currentSubscriptionID)
-                    }
-                    return
-                }
-            }
-
-            if let fetchError = fetchError {
-                print("[STEP 4] 기존 구독 조회 실패 (새로 생성 시도): \(fetchError.localizedDescription)")
-            } else {
-                print("[STEP 4] 기존 구독 없음 - 새로 생성")
-            }
-
-            Self.createSubscription(database: database, ownerID: currentOwnerID, subscriptionID: currentSubscriptionID)
+        do {
+            try await ensureSubscription()
+            try await ensureReplySubscription()
+        } catch {
+            print("[RING] 구독 설정 실패: \(error.localizedDescription)")
+            doorbellStatus = .failed
+            return
         }
+
+        doorbellStatus = allowed ? .ready : .notificationsOff
+        await fetchMissedRings()
     }
 
-    private static func createSubscription(database: CKDatabase, ownerID: String, subscriptionID: String) {
-        let predicate = NSPredicate(format: "ownerID == %@", ownerID)
-        let subscription = CKQuerySubscription(
-            recordType: "ViewNotification",
-            predicate: predicate,
-            subscriptionID: subscriptionID,
-            options: .firesOnRecordCreation
+    /// 내 초인종이 눌렸을 때의 푸시
+    private func ensureSubscription() async throws {
+        // 앱이 꺼져 있어도 "띵똥! 현관 / 방문자: 홍길동"으로 보이게 서버가 문구를 조립한다
+        let info = CKSubscription.NotificationInfo()
+        info.titleLocalizationKey = Self.ringTitleKey
+        info.titleLocalizationArgs = ["locationName"]
+        info.alertLocalizationKey = Self.ringBodyKey
+        info.alertLocalizationArgs = ["viewerName"]
+        info.soundName = Self.ringSound
+        info.category = Self.ringCategory
+        info.shouldSendContentAvailable = true
+        info.desiredKeys = ["locationName", "viewerName", "timestamp"]
+
+        try await ensureSubscription(
+            id: subscriptionID,
+            ownerValue: ownerID,
+            options: .firesOnRecordCreation,
+            info: info
         )
-
-        let notificationInfo = CKSubscription.NotificationInfo()
-        notificationInfo.shouldSendContentAvailable = true
-        notificationInfo.desiredKeys = ["locationName", "viewerName", "timestamp"]
-        notificationInfo.alertBody = "메모가 확인되었습니다"
-        notificationInfo.soundName = "default"
-        subscription.notificationInfo = notificationInfo
-
-        database.save(subscription) { savedSub, error in
-            if let error = error as? CKError {
-                print("[STEP 4] CloudKit 구독 에러 - code: \(error.code.rawValue), desc: \(error.localizedDescription)")
-                if error.code == .serverRejectedRequest {
-                    print("[STEP 4] → 구독이 이미 존재 (serverRejectedRequest)")
-                }
-            } else if let error = error {
-                print("[STEP 4] CloudKit 구독 일반 에러: \(error.localizedDescription)")
-            } else {
-                print("[STEP 4] ✅ CloudKit 구독 생성 성공 - subscriptionID: \(savedSub?.subscriptionID ?? "nil")")
-                print("[STEP 4]   - ownerID: \(ownerID)")
-            }
-        }
     }
 
-    // MARK: - Diagnose (진단 메서드)
-    func diagnose() {
-        print("========== [진단] FindMe 알림 시스템 진단 ==========")
-        print("[진단] ownerID: \(ownerID)")
-        print("[진단] ownerID 길이: \(ownerID.count)")
-        print("[진단] isAuthorized: \(isAuthorized)")
-        print("[진단] 저장된 알림 수: \(viewNotifications.count)")
+    /// 내가 (앱에서) 누른 호출에 답장이 달렸을 때의 푸시: "답장이 왔어요 / 김멘토: 30분 후에 가능해요"
+    private func ensureReplySubscription() async throws {
+        let info = CKSubscription.NotificationInfo()
+        info.titleLocalizationKey = Self.replyTitleKey
+        info.alertLocalizationKey = Self.replyBodyKey
+        info.alertLocalizationArgs = ["viewerName", "locationName"]
+        info.soundName = "default"
+        info.shouldSendContentAvailable = true
 
-        let containerID = container.containerIdentifier ?? "nil"
-        print("[진단] Container ID: \(containerID)")
+        try await ensureSubscription(
+            id: replySubscriptionID,
+            ownerValue: NotificationService.replyOwnerID(forVisitor: ownerID),
+            // 답장을 바꿔 보내면 같은 레코드가 수정된다
+            options: [.firesOnRecordCreation, .firesOnRecordUpdate],
+            info: info
+        )
+    }
 
-        // 알림 권한 상태 확인
-        Task {
-            let settings = await UNUserNotificationCenter.current().notificationSettings()
-            print("[진단] 알림 authorizationStatus: \(settings.authorizationStatus.rawValue)")
-            print("[진단] 알림 alertSetting: \(settings.alertSetting.rawValue)")
-        }
+    private func ensureSubscription(
+        id: String,
+        ownerValue: String,
+        options: CKQuerySubscription.Options,
+        info: CKSubscription.NotificationInfo
+    ) async throws {
+        let database = container.publicCloudDatabase
 
-        // CloudKit 계정 상태 확인
-        Task {
-            do {
-                let status = try await container.accountStatus()
-                let statusStr: String
-                switch status {
-                case .available: statusStr = "available ✅"
-                case .noAccount: statusStr = "noAccount ❌ (iCloud 로그인 필요)"
-                case .restricted: statusStr = "restricted ⚠️"
-                case .couldNotDetermine: statusStr = "couldNotDetermine ⚠️"
-                case .temporarilyUnavailable: statusStr = "temporarilyUnavailable ⚠️"
-                @unknown default: statusStr = "unknown(\(status.rawValue))"
-                }
-                print("[진단] CloudKit 계정 상태: \(statusStr)")
-            } catch {
-                print("[진단] CloudKit 계정 에러: \(error.localizedDescription)")
+        do {
+            let existing = try await database.subscription(for: id)
+            if let query = existing as? CKQuerySubscription,
+               let current = query.notificationInfo,
+               query.predicate.predicateFormat.contains("\"\(ownerValue)\""),
+               current.titleLocalizationKey == info.titleLocalizationKey,
+               current.alertLocalizationKey == info.alertLocalizationKey,
+               current.soundName == info.soundName,
+               current.category == info.category {
+                return
             }
+            // ownerID가 다르거나 예전 형식의 구독 → 지우고 다시 만든다
+            try await database.deleteSubscription(withID: id)
+        } catch let error as CKError where error.code == .unknownItem {
+            // 구독 없음 → 새로 만든다
         }
 
-        // 구독 목록 확인
-        Task {
-            do {
-                let subscriptions = try await container.publicCloudDatabase.allSubscriptions()
-                print("[진단] 등록된 구독 수: \(subscriptions.count)")
-                for sub in subscriptions {
-                    print("[진단]   - \(sub.subscriptionID) (type: \(type(of: sub)))")
-                }
-            } catch {
-                print("[진단] 구독 조회 에러: \(error.localizedDescription)")
-            }
+        let subscription = CKQuerySubscription(
+            recordType: Self.recordType,
+            predicate: NSPredicate(format: "ownerID == %@", ownerValue),
+            subscriptionID: id,
+            options: options
+        )
+        subscription.notificationInfo = info
+        _ = try await database.save(subscription)
+    }
+
+    // MARK: - Missed Rings
+    /// 앱이 완전히 꺼져 있으면 백그라운드 푸시가 앱에 전달되지 않는다.
+    /// 그 사이의 호출을 CloudKit에서 직접 가져와 기록에 채운다.
+    private func fetchMissedRings() async {
+        let defaults = UserDefaults.standard
+        let now = Date()
+
+        guard let lastSync = defaults.object(forKey: lastSyncKey) as? Date else {
+            defaults.set(now, forKey: lastSyncKey)
+            return
         }
-        print("========== [진단] 진단 완료 ==========")
+
+        // 타임스탬프는 방문자 기기 시계라 여유를 둔다 (중복은 레코드 이름으로 걸러진다)
+        let sinceMs = Int64(lastSync.addingTimeInterval(-600).timeIntervalSince1970 * 1000)
+        let database = container.publicCloudDatabase
+
+        var records: [CKRecord]
+        do {
+            records = try await queryRings(
+                in: database,
+                predicate: NSPredicate(format: "ownerID == %@ AND timestamp > %lld", ownerID, sinceMs)
+            )
+        } catch {
+            // timestamp에 쿼리 인덱스가 없는 스키마일 수 있다 → ownerID만으로 조회 후 직접 거른다
+            guard let all = try? await queryRings(
+                in: database,
+                predicate: NSPredicate(format: "ownerID == %@", ownerID)
+            ) else { return }
+            records = all.filter { (($0["timestamp"] as? Int64) ?? 0) > sinceMs }
+        }
+
+        for record in records {
+            ingest(
+                recordName: record.recordID.recordName,
+                locationName: record["locationName"] as? String,
+                viewerName: record["viewerName"] as? String,
+                timestampMs: record["timestamp"] as? Int64
+            )
+        }
+        defaults.set(now, forKey: lastSyncKey)
+    }
+
+    private func queryRings(in database: CKDatabase, predicate: NSPredicate) async throws -> [CKRecord] {
+        let query = CKQuery(recordType: Self.recordType, predicate: predicate)
+        let (results, _) = try await database.records(matching: query, resultsLimit: 100)
+        return results.compactMap { try? $0.1.get() }
     }
 
     // MARK: - Handle CloudKit Notification
-    func handleCloudKitNotification(userInfo: [AnyHashable: Any]) {
-        print("[PUSH] ========== 리모트 알림 수신 ==========")
-        print("[PUSH] userInfo keys: \(userInfo.keys.map { "\($0)" })")
-        print("[PUSH] userInfo 전체: \(userInfo)")
-
-        // CKNotification으로 먼저 파싱 시도
-        let ckNotification = CKNotification(fromRemoteNotificationDictionary: userInfo)
-        print("[PUSH] CKNotification 타입: \(type(of: ckNotification))")
-        print("[PUSH] notificationType: \(ckNotification?.notificationType.rawValue ?? -1) (1=query, 2=recordZone, 3=readNotification)")
-        print("[PUSH] subscriptionID: \(ckNotification?.subscriptionID ?? "nil")")
-
-        guard let notification = ckNotification as? CKQueryNotification else {
-            print("[PUSH] ❌ CKQueryNotification 캐스팅 실패 - notificationType: \(ckNotification?.notificationType.rawValue ?? -1)")
-            // CKQueryNotification이 아니어도 데이터가 있을 수 있음
-            if let aps = userInfo["aps"] as? [String: Any] {
-                print("[PUSH] aps 내용: \(aps)")
-                if let alert = aps["alert"] as? String {
-                    print("[PUSH] alert: \(alert)")
-                }
-            }
-            return
+    /// 푸시로 도착한 호출을 기록에 넣는다. 배너와 소리는 시스템이 푸시 자체로 처리하므로
+    /// 여기서 로컬 알림을 또 띄우지 않는다 (예전에는 두 번 울렸다).
+    /// - Returns: 호출 레코드 이름
+    @discardableResult
+    func handleCloudKitNotification(userInfo: [AnyHashable: Any]) -> String? {
+        if isReplyNotification(userInfo: userInfo) {
+            // 내가 누른 호출에 온 답장 → 방문 기록이 답장을 다시 가져오게 한다
+            replyArrivals += 1
+            return nil
         }
 
-        print("[PUSH] reason: \(notification.queryNotificationReason.rawValue) (1=recordCreated, 2=recordUpdated, 3=recordDeleted)")
-        print("[PUSH] recordFields: \(notification.recordFields ?? [:])")
-        print("[PUSH] recordID: \(notification.recordID?.recordName ?? "nil")")
-
-        guard notification.queryNotificationReason == .recordCreated else {
-            print("[PUSH] recordCreated가 아니므로 무시 (reason=\(notification.queryNotificationReason.rawValue))")
-            return
+        guard let notification = CKNotification(fromRemoteNotificationDictionary: userInfo) as? CKQueryNotification,
+              notification.queryNotificationReason == .recordCreated,
+              let recordName = notification.recordID?.recordName else {
+            return nil
         }
 
-        let locationName = notification.recordFields?["locationName"] as? String ?? "공유된 메모"
-        let viewerName = notification.recordFields?["viewerName"] as? String ?? ""
-
-        print("[PUSH] ✅ 알림 데이터 추출 - locationName: \(locationName), viewerName: \(viewerName)")
-
-        let viewNotification = ViewNotification(
-            locationName: locationName,
-            viewerName: viewerName
+        let fields = notification.recordFields
+        ingest(
+            recordName: recordName,
+            locationName: fields?["locationName"] as? String,
+            viewerName: fields?["viewerName"] as? String,
+            timestampMs: (fields?["timestamp"] as? NSNumber)?.int64Value
         )
-        viewNotifications.insert(viewNotification, at: 0)
+        return recordName
+    }
+
+    /// 내 초인종 호출이 아니라, 내가 누른 호출에 달린 답장 푸시인지
+    func isReplyNotification(userInfo: [AnyHashable: Any]) -> Bool {
+        CKNotification(fromRemoteNotificationDictionary: userInfo)?.subscriptionID == replySubscriptionID
+    }
+
+    private func ingest(recordName: String, locationName: String?, viewerName: String?, timestampMs: Int64?) {
+        guard !viewNotifications.contains(where: { $0.recordName == recordName }) else { return }
+
+        // 방문자 기기 시계가 앞서 있어도 미래 시각으로 기록하지 않는다
+        let ringDate = timestampMs.map { Date(timeIntervalSince1970: TimeInterval($0) / 1000) } ?? Date()
+        let notification = ViewNotification(
+            locationName: locationName ?? "초인종",
+            viewerName: viewerName ?? "",
+            viewedAt: min(ringDate, Date()),
+            recordName: recordName,
+            isRead: false
+        )
+
+        viewNotifications.append(notification)
+        viewNotifications.sort { $0.viewedAt > $1.viewedAt }
         if viewNotifications.count > 100 {
             viewNotifications = Array(viewNotifications.prefix(100))
         }
         saveData()
-
-        // 로컬 알림도 표시 (CloudKit alertBody가 동작하지 않을 수 있으므로 백업용)
-        showLocalNotification(viewNotification)
-        print("[PUSH] ✅ 알림 데이터 저장 + 로컬 알림 표시 완료")
-        print("[PUSH] ========== 리모트 알림 처리 완료 ==========")
     }
-    
+
+    // MARK: - Reply
+    /// 방문자에게 답장을 보낸다. App Clip이 이 레코드를 조회해서 화면에 보여 준다.
+    func reply(_ reply: RingReply, toRing recordName: String) async -> Bool {
+        let record = CKRecord(
+            recordType: Self.recordType,
+            recordID: CKRecord.ID(recordName: NotificationService.replyRecordName(forRing: recordName))
+        )
+        // 방문자가 앱에서 눌렀다면 그 사람의 답장 구독에 걸리게 해서 푸시가 가게 한다
+        record["ownerID"] = NotificationService.visitorID(fromRing: recordName)
+            .map(NotificationService.replyOwnerID(forVisitor:)) ?? NotificationService.replyOwnerID
+        // 푸시 문구 "보낸 사람: 답장"에 그대로 들어간다
+        record["locationName"] = reply.text
+        record["viewerName"] = replySenderName(forRing: recordName)
+        record["timestamp"] = Int64(Date().timeIntervalSince1970 * 1000)
+
+        do {
+            // 답장을 바꿔 보낼 수 있게 덮어쓴다
+            let result = try await container.publicCloudDatabase.modifyRecords(
+                saving: [record],
+                deleting: [],
+                savePolicy: .allKeys
+            )
+            for (_, saveResult) in result.saveResults {
+                _ = try saveResult.get()
+            }
+        } catch {
+            print("[RING] 답장 전송 실패: \(error.localizedDescription)")
+            return false
+        }
+
+        if let index = viewNotifications.firstIndex(where: { $0.recordName == recordName }) {
+            viewNotifications[index].reply = reply.rawValue
+            viewNotifications[index].isRead = true
+            saveData()
+        }
+        return true
+    }
+
+    /// 답장 푸시에 표시할 내 이름. 없으면 호출된 장소 이름.
+    private func replySenderName(forRing recordName: String) -> String {
+        let myName = (UserDefaults.standard.string(forKey: "ownerName") ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if !myName.isEmpty { return myName }
+
+        let place = viewNotifications.first { $0.recordName == recordName }?.locationName ?? ""
+        return place.isEmpty ? "링롱" : place
+    }
+
+    // MARK: - Test Ring
+    /// 방문자와 똑같은 경로로 나에게 띵똥을 보낸다. 몇 초 안에 푸시가 와야 정상.
+    func sendTestRing() async -> Bool {
+        do {
+            try await NotificationService.notifyOwner(
+                ownerID: ownerID,
+                locationName: "테스트",
+                viewerName: "링롱 테스트"
+            )
+            return true
+        } catch {
+            print("[RING] 테스트 띵똥 실패: \(error.localizedDescription)")
+            return false
+        }
+    }
+
+    // MARK: - Read State
+    func markAllRead() {
+        guard unreadCount > 0 else { return }
+        for index in viewNotifications.indices where viewNotifications[index].isRead == false {
+            viewNotifications[index].isRead = true
+        }
+        saveData()
+    }
+
     // MARK: - Load/Save Notifications
     func loadData() {
         if let saved = UserDefaults.standard.string(forKey: ownerIDKey) {
             ownerID = saved
         }
-        
+
         if let data = UserDefaults.standard.data(forKey: notificationsKey),
            let notifications = try? JSONDecoder().decode([ViewNotification].self, from: data) {
             viewNotifications = notifications
         }
     }
-    
+
     func saveData() {
         if let data = try? JSONEncoder().encode(viewNotifications) {
             UserDefaults.standard.set(data, forKey: notificationsKey)
         }
     }
-    
-    // MARK: - Add Notification
-    func addNotification(_ notification: ViewNotification) {
-        viewNotifications.insert(notification, at: 0)
-        
-        // 최대 100개만 유지
-        if viewNotifications.count > 100 {
-            viewNotifications = Array(viewNotifications.prefix(100))
-        }
-        
-        saveData()
-        
-        // 로컬 알림 표시
-        showLocalNotification(notification)
-    }
-    
-    // MARK: - Show Local Notification
-    private func showLocalNotification(_ notification: ViewNotification) {
-        let content = UNMutableNotificationContent()
-        content.title = "📍 메모 확인됨"
-        content.body = notification.viewerName.isEmpty
-            ? "누군가 '\(notification.locationName)' 메모를 확인했습니다"
-            : "\(notification.viewerName)님이 '\(notification.locationName)' 메모를 확인했습니다"
-        content.sound = .default
-        
-        let request = UNNotificationRequest(
-            identifier: notification.id.uuidString,
-            content: content,
-            trigger: nil // 즉시 표시
-        )
-        
-        UNUserNotificationCenter.current().add(request)
-    }
-    
+
     // MARK: - Clear Notifications
     func clearNotifications() {
         viewNotifications.removeAll()
         saveData()
-    }
-    
-    // MARK: - Simulate View (테스트용)
-    func simulateView(locationName: String) {
-        let names = ["김철수", "이영희", "박민수", "최지은", ""]
-        let notification = ViewNotification(
-            locationName: locationName,
-            viewerName: names.randomElement() ?? ""
-        )
-        addNotification(notification)
+        // 지운 호출이 다음 동기화 때 되살아나지 않게 기준 시각을 당긴다
+        UserDefaults.standard.set(Date().addingTimeInterval(600), forKey: lastSyncKey)
     }
 }
 
-// MARK: - View Notification Model
+// MARK: - Owner ID Keychain
+private enum OwnerIDKeychain {
+    private static let service = "com.leeo.FindMe.ownerID"
+    private static let account = "ownerID"
+
+    private static var baseQuery: [CFString: Any] {
+        [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: account,
+            kSecAttrSynchronizable: kSecAttrSynchronizableAny
+        ]
+    }
+
+    static func read() -> String? {
+        var query = baseQuery
+        query[kSecReturnData] = true
+        query[kSecMatchLimit] = kSecMatchLimitOne
+
+        var item: CFTypeRef?
+        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
+              let data = item as? Data else {
+            return nil
+        }
+        return String(data: data, encoding: .utf8)
+    }
+
+    static func write(_ value: String) {
+        SecItemDelete(baseQuery as CFDictionary)
+
+        var attributes = baseQuery
+        attributes[kSecAttrSynchronizable] = true
+        attributes[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
+        attributes[kSecValueData] = Data(value.utf8)
+        SecItemAdd(attributes as CFDictionary, nil)
+    }
+}
+
+// MARK: - View Notification Model (호출 기록 한 건)
 struct ViewNotification: Codable, Identifiable {
     let id: UUID
     let locationName: String
     let viewerName: String
     let viewedAt: Date
-    
+    /// CloudKit 호출 레코드 이름. 중복 제거와 답장에 쓴다. (예전 기록에는 없다)
+    var recordName: String?
+    /// nil은 이 필드가 생기기 전의 기록 → 읽은 것으로 본다
+    var isRead: Bool?
+    /// 보낸 답장 (RingReply rawValue)
+    var reply: String?
+
     init(
         id: UUID = UUID(),
         locationName: String,
         viewerName: String = "",
-        viewedAt: Date = Date()
+        viewedAt: Date = Date(),
+        recordName: String? = nil,
+        isRead: Bool? = nil,
+        reply: String? = nil
     ) {
         self.id = id
         self.locationName = locationName
         self.viewerName = viewerName
         self.viewedAt = viewedAt
+        self.recordName = recordName
+        self.isRead = isRead
+        self.reply = reply
+    }
+
+    var isAnonymous: Bool {
+        viewerName.isEmpty || viewerName == LocationData.anonymousVisitor
+    }
+
+    var sentReply: RingReply? {
+        reply.flatMap(RingReply.init(rawValue:))
+    }
+
+    /// 방문자의 App Clip이 답장을 기다리는 동안(넉넉히 10분)만 답장할 수 있다
+    var canReply: Bool {
+        recordName != nil && viewedAt > Date().addingTimeInterval(-600)
     }
 }
-

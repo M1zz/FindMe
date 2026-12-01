@@ -12,8 +12,12 @@ struct SettingsView: View {
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.requestReview) var requestReview
 
+    @EnvironmentObject var notificationManager: NotificationManager
+
     @State private var ownerName = ""
     @State private var showingDeleteAlert = false
+    @State private var testResult: String?
+    @State private var isTesting = false
 
     var body: some View {
         NavigationStack {
@@ -28,6 +32,30 @@ struct SettingsView: View {
                     Text("내 이름")
                 } footer: {
                     Text("QR 스캔 시 상대방에게 표시되는 이름입니다")
+                }
+
+                // 초인종 점검 (실제로 누르는 곳은 App Clip — 여기는 알림이 오는지 확인만)
+                Section {
+                    Button {
+                        runTest()
+                    } label: {
+                        HStack {
+                            Label("알림이 오는지 점검하기", systemImage: "checkmark.shield")
+                            Spacer()
+                            if isTesting { ProgressView() }
+                        }
+                    }
+                    .disabled(isTesting)
+
+                    if let testResult {
+                        Text(testResult)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("초인종 점검")
+                } footer: {
+                    Text("이 기기로 시험 띵똥을 한 번 보냅니다. 몇 초 안에 알림이 울리면 정상입니다.")
+                        .font(.body)
                 }
 
                 // App Clip 안내
@@ -129,6 +157,20 @@ struct SettingsView: View {
             } message: {
                 Text("모든 저장된 메모가 삭제됩니다.")
             }
+        }
+    }
+}
+
+extension SettingsView {
+    private func runTest() {
+        isTesting = true
+        testResult = nil
+        Task {
+            let success = await notificationManager.sendTestRing()
+            isTesting = false
+            testResult = success
+                ? "보냈어요. 곧 알림이 울립니다."
+                : "보내지 못했어요. 네트워크 연결을 확인해주세요."
         }
     }
 }
@@ -335,4 +377,5 @@ struct AppClipSetupGuideView: View {
 #Preview {
     SettingsView()
         .environmentObject(DataManager())
+        .environmentObject(NotificationManager.shared)
 }

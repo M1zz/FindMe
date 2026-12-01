@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "REPLY_BODY": {
+      "comment": "답장 푸시 본문. %1$@ = 답장한 사람, %2$@ = 답장 문구",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "REPLY_TITLE": {
+      "comment": "내가 누른 호출에 답장이 왔을 때의 푸시 제목",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You got a reply"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "답장이 왔어요"
+          }
+        }
+      }
+    },
+    "RING_BODY": {
+      "comment": "초인종 푸시 본문. CloudKit 구독이 서버에서 채운다. %@ = 방문자 이름",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitor: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방문자: %@"
+          }
+        }
+      }
+    },
+    "RING_TITLE": {
+      "comment": "초인종 푸시 제목. CloudKit 구독이 서버에서 채운다. %@ = QR 제목(장소)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ding-dong! %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "띵똥! %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -31,6 +31,14 @@ struct LocationData: Codable, Equatable {
         !name.isEmpty || !memo.isEmpty
     }
 
+    /// 이름 없이 띵똥을 눌렀을 때 주인에게 전달되는 방문자 이름
+    static let anonymousVisitor = "익명"
+
+    /// 호출(띵똥)이 가능한 QR인지
+    var canRing: Bool {
+        !ownerID.isEmpty
+    }
+
     // MARK: - URL 생성 (App Clip용)
 
     /// App Clip URL 생성
@@ -50,16 +58,9 @@ struct LocationData: Codable, Equatable {
 
     /// URL에서 LocationData 파싱
     static func fromURL(_ url: URL) -> LocationData? {
-        print("[URL파싱] 원본 URL: \(url.absoluteString)")
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: true),
               let queryItems = components.queryItems else {
-            print("[URL파싱] ❌ URLComponents 파싱 실패")
             return nil
-        }
-
-        print("[URL파싱] query items 수: \(queryItems.count)")
-        for item in queryItems {
-            print("[URL파싱]   \(item.name) = \(item.value ?? "nil")")
         }
 
         var data = LocationData()
@@ -79,9 +80,30 @@ struct LocationData: Codable, Equatable {
             }
         }
 
-        print("[URL파싱] 결과 - name: \(data.name), ownerID: \(data.ownerID), ownerName: \(data.ownerName)")
         return data.isValid ? data : nil
     }
+}
+
+// MARK: - Ring Reply (주인이 방문자에게 보내는 답장)
+enum RingReply: String, CaseIterable, Codable {
+    case available
+    case busy
+    case later30
+    case coming
+    case leave
+
+    var text: String {
+        switch self {
+        case .available: return "연락 가능해요"
+        case .busy: return "지금 바빠요"
+        case .later30: return "30분 후에 가능해요"
+        case .coming: return "지금 나갈게요"
+        case .leave: return "문 앞에 두고 가세요"
+        }
+    }
+
+    /// 알림을 길게 눌렀을 때 바로 고를 수 있는 답장 (시스템이 4개까지 보여 준다)
+    static let quickReplies: [RingReply] = [.available, .busy, .later30, .coming]
 }
 
 // MARK: - Saved Location (메인 앱에서 저장)
@@ -105,6 +127,44 @@ struct SavedLocation: Codable, Identifiable, Equatable {
         self.updatedAt = updatedAt
         self.isFavorite = isFavorite
     }
+}
+
+// MARK: - Visited Doorbell (내가 눌렀던 남의 초인종)
+struct VisitedDoorbell: Codable, Identifiable, Equatable {
+    let id: UUID
+    var data: LocationData
+    var lastRungAt: Date
+    var ringCount: Int
+    /// 마지막 호출의 레코드 이름 (답장 조회용)
+    var lastRingID: String?
+    /// 마지막 호출에 받은 답장 (RingReply rawValue)
+    var lastReply: String?
+
+    init(
+        id: UUID = UUID(),
+        data: LocationData,
+        lastRungAt: Date = Date(),
+        ringCount: Int = 1,
+        lastRingID: String? = nil,
+        lastReply: String? = nil
+    ) {
+        self.id = id
+        self.data = data
+        self.lastRungAt = lastRungAt
+        self.ringCount = ringCount
+        self.lastRingID = lastRingID
+        self.lastReply = lastReply
+    }
+
+    var receivedReply: RingReply? {
+        lastReply.flatMap(RingReply.init(rawValue:))
+    }
+}
+
+/// 띵똥 누르기 화면을 띄울 대상 (QR 스캔으로 들어왔거나, 기록에서 다시 누르기)
+struct RingTarget: Identifiable, Equatable {
+    let id = UUID()
+    let data: LocationData
 }
 
 // MARK: - App Settings

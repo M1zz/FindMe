@@ -21,19 +21,16 @@ struct FindMeApp: App {
             ContentView()
                 .environmentObject(dataManager)
                 .environmentObject(notificationManager)
+                // 앱이 설치돼 있으면 초인종 QR이 App Clip 대신 앱으로 열린다
+                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                    if let url = activity.webpageURL { dataManager.openDoorbell(from: url) }
+                }
+                .onOpenURL { url in
+                    dataManager.openDoorbell(from: url)
+                }
                 .task {
-                    print("[APP] ===== 앱 초기화 시작 =====")
-                    // 알림 권한 요청
-                    let granted = await notificationManager.requestPermission()
-                    print("[APP] 알림 권한 결과: \(granted)")
-                    // ownerID 생성
-                    let oid = notificationManager.generateOwnerID()
-                    print("[APP] ownerID: \(oid)")
-                    // CloudKit 구독 설정
-                    notificationManager.setupCloudKitSubscription()
-                    // 진단 실행
-                    notificationManager.diagnose()
-                    print("[APP] ===== 앱 초기화 완료 =====")
+                    _ = await notificationManager.requestPermission()
+                    await notificationManager.refreshDoorbell()
                 }
         }
     }
@@ -41,32 +38,34 @@ struct FindMeApp: App {
 
 // MARK: - App Delegate
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    
+
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        print("[APP] didFinishLaunchingWithOptions")
-        UNUserNotificationCenter.current().delegate = self
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+
+        // 호출 알림을 길게 눌러 앱을 열지 않고 바로 답장할 수 있게 한다
+        let replyActions = RingReply.quickReplies.map { reply in
+            UNNotificationAction(identifier: reply.rawValue, title: reply.text, options: [])
+        }
+        center.setNotificationCategories([
+            UNNotificationCategory(
+                identifier: NotificationManager.ringCategory,
+                actions: replyActions,
+                intentIdentifiers: [],
+                options: []
+            )
+        ])
         return true
-    }
-    
-    // MARK: - Push Token (APNs 등록은 유지, 토큰 저장은 불필요)
-    func application(
-        _ application: UIApplication,
-        didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
-    ) {
-        let tokenString = deviceToken.map { String(format: "%02x", $0) }.joined()
-        print("[STEP 3] ✅ APNs 등록 성공")
-        print("[STEP 3] Device Token (\(deviceToken.count)bytes): \(tokenString)")
     }
 
     func application(
         _ application: UIApplication,
         didFailToRegisterForRemoteNotificationsWithError error: Error
     ) {
-        print("[STEP 3] ❌ APNs 등록 실패: \(error.localizedDescription)")
-        print("[STEP 3] 에러 상세: \(error)")
+        print("[RING] APNs 등록 실패: \(error.localizedDescription)")
     }
 
     // MARK: - Remote Notification (CloudKit)
@@ -75,32 +74,50 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         didReceiveRemoteNotification userInfo: [AnyHashable: Any],
         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
     ) {
-        print("[PUSH] ===== didReceiveRemoteNotification 호출됨 =====")
-        print("[PUSH] 앱 상태: \(application.applicationState.rawValue) (0=active, 1=inactive, 2=background)")
-        print("[PUSH] userInfo: \(userInfo)")
         Task { @MainActor in
-            NotificationManager.shared.handleCloudKitNotification(userInfo: userInfo)
+            let handled = NotificationManager.shared.handleCloudKitNotification(userInfo: userInfo) != nil
+            completionHandler(handled ? .newData : .noData)
         }
-        completionHandler(.newData)
     }
-    
+
     // MARK: - Foreground Notification
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        // 앱이 포그라운드일 때도 알림 표시
-        completionHandler([.banner, .sound, .badge])
+        // 앱을 보고 있을 때도 띵똥 배너와 소리를 낸다
+        completionHandler([.banner, .list, .sound])
     }
-    
-    // MARK: - Notification Tap
+
+    // MARK: - Notification Tap / Reply Action
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        // 알림 탭 시 처리
-        completionHandler()
+        let userInfo = response.notification.request.content.userInfo
+        let actionIdentifier = response.actionIdentifier
+
+        Task { @MainActor in
+            let manager = NotificationManager.shared
+
+            if manager.isReplyNotification(userInfo: userInfo) {
+                manager.replyArrivals += 1
+                manager.showVisitedTab = true
+                completionHandler()
+                return
+            }
+
+            // 앱이 꺼져 있다가 알림으로 깨어난 경우 기록에 아직 없을 수 있다
+            let recordName = manager.handleCloudKitNotification(userInfo: userInfo)
+
+            if let reply = RingReply(rawValue: actionIdentifier), let recordName {
+                _ = await manager.reply(reply, toRing: recordName)
+            } else if actionIdentifier == UNNotificationDefaultActionIdentifier {
+                manager.showNotificationsTab = true
+            }
+            completionHandler()
+        }
     }
 }

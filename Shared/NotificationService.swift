@@ -9,7 +9,45 @@
 import Foundation
 import CryptoKit
 
+enum RingError: LocalizedError {
+    case missingOwner
+    case badResponse
+    case server(status: Int)
+    case rejected(code: String)
+
+    var errorDescription: String? {
+        switch self {
+        case .missingOwner: return "QR에 호출 대상 정보가 없습니다"
+        case .badResponse: return "서버 응답을 읽지 못했습니다"
+        case .server(let status): return "CloudKit API error: \(status)"
+        case .rejected(let code): return "CloudKit rejected: \(code)"
+        }
+    }
+}
+
 struct NotificationService {
+
+    private static let recordType = "ViewNotification"
+
+    /// 답장 레코드의 ownerID. 방문자가 앱 사용자면 "reply-<방문자 ID>"가 되어
+    /// 그 사람의 답장 구독에 걸리고(푸시), 아니면 누구의 구독에도 걸리지 않는 "reply".
+    static let replyOwnerID = "reply"
+
+    static func replyOwnerID(forVisitor visitorID: String) -> String {
+        "reply-\(visitorID)"
+    }
+
+    /// 호출 레코드 이름에 붙여 둔 방문자 ID ("<UUID>~<방문자 ID>"). App Clip 호출에는 없다.
+    static func visitorID(fromRing ringID: String) -> String? {
+        let parts = ringID.split(separator: "~")
+        return parts.count == 2 ? String(parts[1]) : nil
+    }
+
+    /// 호출 레코드 이름 → 그 호출에 대한 답장 레코드 이름
+    static func replyRecordName(forRing ringID: String) -> String {
+        "reply-\(ringID)"
+    }
+
 
     // CloudKit Server-to-Server Key ID
     private static let keyID = "a0f254028114af9b3598da0c512c2acf16374137420190552c2b55f054659329"
@@ -25,121 +63,123 @@ struct NotificationService {
     private static let environment = "production"
     #endif
 
-    /// 소유자에게 알림 전송 (CloudKit Web Services API로 ViewNotification 레코드 생성)
+    /// 띵똥: 소유자에게 알림 전송 (CloudKit Web Services API로 ViewNotification 레코드 생성)
+    /// - Returns: 생성된 호출 레코드 이름. 답장을 조회할 때 쓴다.
+    @discardableResult
     static func notifyOwner(
         ownerID: String,
         locationName: String,
-        viewerName: String = ""
-    ) async throws {
-        print("[CLIP] ===== notifyOwner 시작 (S2S) =====")
-        print("[CLIP] ownerID: \(ownerID) (길이: \(ownerID.count))")
-        print("[CLIP] locationName: \(locationName)")
-        print("[CLIP] viewerName: \(viewerName)")
-        print("[CLIP] environment: \(environment)")
+        viewerName: String = "",
+        replyTo visitorID: String? = nil
+    ) async throws -> String {
+        guard !ownerID.isEmpty else { throw RingError.missingOwner }
 
-        guard !ownerID.isEmpty else {
-            print("[CLIP] ❌ ownerID가 비어있음 - 알림 전송 취소")
-            return
-        }
-
+        // 앱에서 누른 호출은 답장 푸시를 받을 수 있게 방문자 ID를 레코드 이름에 실어 보낸다
+        var ringID = UUID().uuidString
+        if let visitorID, !visitorID.isEmpty { ringID += "~\(visitorID)" }
         let timestamp = Int64(Date().timeIntervalSince1970 * 1000)
+        let trimmedName = viewerName.trimmingCharacters(in: .whitespacesAndNewlines)
+        // 푸시 문구("방문자: %@")에 그대로 들어가므로 비워 두지 않는다
+        let visitor = trimmedName.isEmpty ? LocationData.anonymousVisitor : String(trimmedName.prefix(30))
 
-        // CloudKit Web Services API - records/modify
-        let subpath = "/database/1/\(containerID)/\(environment)/public/records/modify"
-        let urlString = "https://api.apple-cloudkit.com\(subpath)"
-
-        guard let url = URL(string: urlString) else {
-            print("[CLIP] ❌ URL 생성 실패")
-            return
-        }
-
-        // 요청 본문
         let body: [String: Any] = [
             "operations": [[
                 "operationType": "create",
                 "record": [
-                    "recordType": "ViewNotification",
+                    "recordName": ringID,
+                    "recordType": recordType,
                     "fields": [
                         "ownerID": ["value": ownerID],
-                        "locationName": ["value": locationName],
-                        "viewerName": ["value": viewerName],
+                        "locationName": ["value": String(locationName.prefix(60))],
+                        "viewerName": ["value": visitor],
                         "timestamp": ["value": timestamp, "type": "INT64"]
                     ]
                 ]
             ]]
         ]
 
-        let bodyData = try JSONSerialization.data(withJSONObject: body)
-        print("[CLIP] 요청 본문: \(String(data: bodyData, encoding: .utf8) ?? "")")
+        let json = try await post(endpoint: "records/modify", body: body)
 
-        // ISO 8601 날짜
+        // HTTP 200이어도 레코드 단위로 실패할 수 있다
+        if let record = (json["records"] as? [[String: Any]])?.first,
+           let code = record["serverErrorCode"] as? String {
+            throw RingError.rejected(code: code)
+        }
+        return ringID
+    }
+
+    /// 호출에 대한 주인의 답장 조회. 아직 답장이 없으면 nil.
+    static func fetchReply(ringID: String) async throws -> RingReply? {
+        let body: [String: Any] = [
+            "records": [["recordName": replyRecordName(forRing: ringID)]]
+        ]
+        let json = try await post(endpoint: "records/lookup", body: body)
+
+        guard let record = (json["records"] as? [[String: Any]])?.first,
+              record["serverErrorCode"] == nil,
+              let fields = record["fields"] as? [String: Any],
+              let value = (fields["locationName"] as? [String: Any])?["value"] as? String else {
+            return nil
+        }
+        // 답장 푸시 본문에 그대로 쓰이도록 문구로 저장한다 (예전 형식은 코드값)
+        return RingReply(rawValue: value) ?? RingReply.allCases.first { $0.text == value }
+    }
+
+    // MARK: - Request
+
+    private static func post(endpoint: String, body: [String: Any]) async throws -> [String: Any] {
+        let subpath = "/database/1/\(containerID)/\(environment)/public/\(endpoint)"
+        guard let url = URL(string: "https://api.apple-cloudkit.com\(subpath)") else {
+            throw RingError.badResponse
+        }
+
+        let bodyData = try JSONSerialization.data(withJSONObject: body)
+
         let dateFormatter = ISO8601DateFormatter()
         dateFormatter.formatOptions = [.withInternetDateTime]
         let dateString = dateFormatter.string(from: Date())
 
-        // 서명 생성
         let signature = try signRequest(date: dateString, body: bodyData, subpath: subpath)
-        print("[CLIP] 서명 생성 완료")
 
-        // HTTP 요청
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.httpBody = bodyData
+        // 문 앞에서 기다리는 사람이 있으므로 오래 붙잡지 않는다
+        request.timeoutInterval = 10
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue(keyID, forHTTPHeaderField: "X-Apple-CloudKit-Request-KeyID")
         request.setValue(dateString, forHTTPHeaderField: "X-Apple-CloudKit-Request-ISO8601Date")
         request.setValue(signature, forHTTPHeaderField: "X-Apple-CloudKit-Request-SignatureV1")
 
-        print("[CLIP] CloudKit API 호출 중...")
-        print("[CLIP] URL: \(urlString)")
-
         let (data, response) = try await URLSession.shared.data(for: request)
 
-        if let httpResponse = response as? HTTPURLResponse {
-            print("[CLIP] HTTP 상태 코드: \(httpResponse.statusCode)")
-
-            if let responseString = String(data: data, encoding: .utf8) {
-                print("[CLIP] 응답: \(responseString)")
-            }
-
-            if httpResponse.statusCode == 200 {
-                print("[CLIP] ✅ 레코드 저장 성공!")
-            } else {
-                print("[CLIP] ❌ API 에러 - 상태 코드: \(httpResponse.statusCode)")
-                throw NSError(
-                    domain: "NotificationService",
-                    code: httpResponse.statusCode,
-                    userInfo: [NSLocalizedDescriptionKey: "CloudKit API error: \(httpResponse.statusCode)"]
-                )
-            }
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw RingError.badResponse
         }
-
-        print("[CLIP] ===== notifyOwner 완료 =====")
+        guard httpResponse.statusCode == 200 else {
+            #if DEBUG
+            print("[RING] ❌ \(endpoint) 상태 코드 \(httpResponse.statusCode): \(String(data: data, encoding: .utf8) ?? "")")
+            #endif
+            throw RingError.server(status: httpResponse.statusCode)
+        }
+        guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw RingError.badResponse
+        }
+        return json
     }
 
     /// CloudKit S2S 요청 서명 생성
     /// 서명 대상: "[ISO8601 날짜]:[Base64(SHA256(본문))]:[URL subpath]"
     private static func signRequest(date: String, body: Data, subpath: String) throws -> String {
-        // 1. 본문 SHA256 해시 → Base64
-        let bodyHash = SHA256.hash(data: body)
-        let bodyHashBase64 = Data(bodyHash).base64EncodedString()
-
-        // 2. 서명 대상 문자열 조합
+        let bodyHashBase64 = Data(SHA256.hash(data: body)).base64EncodedString()
         let message = "\(date):\(bodyHashBase64):\(subpath)"
-        print("[CLIP] 서명 메시지: \(message)")
 
-        // 3. EC P-256 비밀키 로드
         guard let keyData = Data(base64Encoded: privateKeyBase64) else {
             throw NSError(domain: "NotificationService", code: -1,
                           userInfo: [NSLocalizedDescriptionKey: "비밀키 디코딩 실패"])
         }
         let privateKey = try P256.Signing.PrivateKey(derRepresentation: keyData)
-
-        // 4. ECDSA-SHA256 서명
-        let messageData = Data(message.utf8)
-        let signature = try privateKey.signature(for: messageData)
-
-        // 5. DER 형식 → Base64
+        let signature = try privateKey.signature(for: Data(message.utf8))
         return signature.derRepresentation.base64EncodedString()
     }
 }

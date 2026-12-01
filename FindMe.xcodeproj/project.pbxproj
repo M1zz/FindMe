@@ -18,9 +18,13 @@
 		AA0001011 /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002011 /* QRGenerator.swift */; };
 		AA0001012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002012 /* Assets.xcassets */; };
 		AA0001013 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002013 /* Preview Assets.xcassets */; };
+		AA0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
+		AA0001018 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
 		AA0001014 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002016 /* NotificationManager.swift */; };
 		AA0001015 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002017 /* NotificationsView.swift */; };
 		AA0001016 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
+		AA0001019 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
+		AA0001020 /* VisitedDoorbellsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002021 /* VisitedDoorbellsView.swift */; };
 		BB0001001 /* FindMeClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002001 /* FindMeClipApp.swift */; };
 		BB0001002 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		BB0001003 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010 /* SharedModels.swift */; };
@@ -55,6 +59,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA0002019 /* dingdong.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dingdong.caf; sourceTree = "<group>"; };
+		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
 		AA0002001 /* FindMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeApp.swift; sourceTree = "<group>"; };
 		AA0002002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AA0002003 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -121,8 +128,11 @@
 				AA0002008 /* DataManager.swift */,
 				AA0002016 /* NotificationManager.swift */,
 				AA0002017 /* NotificationsView.swift */,
+				AA0002021 /* VisitedDoorbellsView.swift */,
 				AA0002012 /* Assets.xcassets */,
 				AA0002014 /* Info.plist */,
+				AA0002019 /* dingdong.caf */,
+				AA0002020 /* Localizable.xcstrings */,
 				AA0008005 /* Preview Content */,
 			);
 			path = FindMe;
@@ -251,6 +261,8 @@
 			files = (
 				AA0001012 /* Assets.xcassets in Resources */,
 				AA0001013 /* Preview Assets.xcassets in Resources */,
+				AA0001017 /* dingdong.caf in Resources */,
+				AA0001018 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -281,6 +293,8 @@
 				AA0001014 /* NotificationManager.swift in Sources */,
 				AA0001015 /* NotificationsView.swift in Sources */,
 				AA0001016 /* NotificationService.swift in Sources */,
+				AA0001019 /* ClipContentView.swift in Sources */,
+				AA0001020 /* VisitedDoorbellsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

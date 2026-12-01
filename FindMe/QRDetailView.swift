@@ -133,11 +133,29 @@ struct QRDetailView: View {
                 ) {
                     shareQR()
                 }
+
+                // 문에 붙일 문패 이미지 저장
+                ShareOptionButton(
+                    icon: "door.left.hand.closed",
+                    title: "문패 저장",
+                    color: .orange
+                ) {
+                    saveDoorSign()
+                }
+
+                // 문패 인쇄
+                ShareOptionButton(
+                    icon: "printer",
+                    title: "문패 인쇄",
+                    color: .purple
+                ) {
+                    printDoorSign()
+                }
             }
 
             if savedToPhotos {
                 Text("사진에 저장되었습니다")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.green)
             }
         }
@@ -153,10 +171,10 @@ struct QRDetailView: View {
                 .font(.headline)
 
             VStack(alignment: .leading, spacing: 8) {
-                GuideRow(number: 1, text: "QR 이미지를 저장하거나 공유하세요")
-                GuideRow(number: 2, text: "상대방이 QR을 스캔하면")
-                GuideRow(number: 3, text: "App Clip이 열리며 메모가 표시됩니다")
-                GuideRow(number: 4, text: "앱 설치 없이 바로 확인 가능!")
+                GuideRow(number: 1, text: "문패를 인쇄해서 문 앞에 붙이세요")
+                GuideRow(number: 2, text: "방문자가 iPhone 카메라로 QR을 스캔하면")
+                GuideRow(number: 3, text: "App Clip이 열리고 띵똥을 누를 수 있어요")
+                GuideRow(number: 4, text: "알림이 오면 바로 답장할 수 있어요")
             }
 
             Divider()
@@ -200,6 +218,41 @@ struct QRDetailView: View {
         }
     }
 
+    // MARK: - Door Sign (문에 붙이는 안내문)
+    private func renderDoorSign() -> UIImage? {
+        guard let qrImage = QRGenerator.shared.generateLocationQR(location: locationData, size: 900) else {
+            return nil
+        }
+        let renderer = ImageRenderer(content: DoorSignView(locationData: locationData, qrImage: qrImage))
+        renderer.scale = 3
+        return renderer.uiImage
+    }
+
+    private func saveDoorSign() {
+        guard let image = renderDoorSign() else { return }
+        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+
+        withAnimation { savedToPhotos = true }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            withAnimation { savedToPhotos = false }
+        }
+    }
+
+    private func printDoorSign() {
+        guard let image = renderDoorSign() else { return }
+
+        let printInfo = UIPrintInfo(dictionary: nil)
+        printInfo.outputType = .photo
+        printInfo.jobName = locationData.name.isEmpty ? "초인종 문패" : locationData.name
+
+        let controller = UIPrintInteractionController.shared
+        controller.printInfo = printInfo
+        controller.printingItem = image
+        controller.present(animated: true)
+    }
+
     private func shareQR() {
         guard let image = QRGenerator.shared.generateLocationQR(location: locationData, size: 600),
               let url = locationData.toAppClipURL() else { return }
@@ -230,6 +283,53 @@ struct QRDetailView: View {
             }
             topVC?.present(activityVC, animated: true)
         }
+    }
+}
+
+// MARK: - Door Sign View
+/// 인쇄해서 문에 붙이는 안내문. ImageRenderer로 이미지로 만든다.
+struct DoorSignView: View {
+    let locationData: LocationData
+    let qrImage: UIImage
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "bell.fill")
+                .font(.system(size: 44))
+                .foregroundStyle(.blue)
+
+            Text("띵똥")
+                .font(.system(size: 52, weight: .heavy))
+                .foregroundStyle(.black)
+
+            if !locationData.name.isEmpty {
+                Text(locationData.name)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.black)
+                    .multilineTextAlignment(.center)
+            }
+
+            Image(uiImage: qrImage)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 260, height: 260)
+                .clipShape(Circle())
+
+            Text("iPhone 카메라로 스캔하면\n초인종이 울립니다")
+                .font(.title3.weight(.medium))
+                .foregroundStyle(.black)
+                .multilineTextAlignment(.center)
+
+            if !locationData.ownerName.isEmpty {
+                Text(locationData.ownerName)
+                    .font(.body)
+                    .foregroundStyle(.gray)
+            }
+        }
+        .padding(36)
+        .frame(width: 400)
+        .background(Color.white)
+        .environment(\.colorScheme, .light)
     }
 }
 

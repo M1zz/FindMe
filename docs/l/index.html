@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FindMe</title>
+  <title>링롱</title>
   <meta name="apple-itunes-app" content="app-clip-bundle-id=com.leeo.FindMe.Clip">
   <style>
     body{font-family:-apple-system,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#f5f5f7}
@@ -12,6 +12,7 @@
     .owner{font-size:14px;color:#86868b;margin-bottom:16px}
     .memo{font-size:20px;font-weight:600;color:#1d1d1f;line-height:1.4;word-break:keep-all}
     .empty{color:#86868b;font-size:16px}
+    .hint{font-size:16px;color:#86868b;margin-top:24px;line-height:1.5;word-break:keep-all}
   </style>
 </head>
 <body>
@@ -19,6 +20,7 @@
     <div class="icon">💬</div>
     <p class="owner" id="owner"></p>
     <p class="memo" id="memo"></p>
+    <p class="hint">띵똥(호출)은 iPhone 카메라로 QR을 스캔하면 열리는 App Clip에서 누를 수 있어요.</p>
   </div>
   <script>
     const p=new URLSearchParams(location.search);

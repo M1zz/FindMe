@@ -2,122 +2,110 @@
 //  ClipContentView.swift
 //  FindMeClip
 //
-//  App Clip 메인 화면 - 메모 표시 + 알림 전송
+//  App Clip 메인 화면 - 초인종(띵똥) + 메모 표시
 //
 
 import SwiftUI
+import StoreKit
 
 struct ClipContentView: View {
     @Binding var locationData: LocationData?
 
-    @State private var viewerName = ""
-    @State private var showingNameInput = false
-    @State private var notificationSent = false
-    @State private var showingNotificationBanner = false
-    @State private var bannerMessage = ""
+    /// App Clip에서만 전체 앱 설치를 권한다 (전체 앱 안에서 재사용할 때는 끈다)
+    var showsAppPromo = true
+    /// 띵똥에 성공했을 때 (전체 앱이 방문 기록을 남기는 데 쓴다)
+    var onRing: ((LocationData, String) -> Void)? = nil
+    /// 전체 앱에서 누를 때의 내 ID. 답장이 오면 푸시로 받기 위해 호출에 실어 보낸다.
+    var visitorID: String? = nil
+
+    /// 한 번 입력한 이름은 다음 방문에도 채워 둔다
+    @AppStorage("viewerName") private var viewerName = ""
+
+    @State private var phase: RingPhase = .idle
+    @State private var reply: RingReply?
+    @State private var cooldownEnd: Date = .distantPast
+    @State private var loadTimedOut = false
+    @State private var showingAppStoreOverlay = false
+    @FocusState private var nameFocused: Bool
+
+    /// 연타 방지: 한 번 누르면 이 시간 동안 다시 누를 수 없다
+    private static let cooldown: TimeInterval = 20
+    private static let lastRingAtKey = "lastRingAt"
+    private static let lastRingOwnerKey = "lastRingOwner"
+
+    private enum RingPhase: Equatable {
+        case idle
+        case sending
+        case sent(ringID: String)
+        case failed
+    }
+
+    private var sentRingID: String? {
+        if case .sent(let ringID) = phase { return ringID }
+        return nil
+    }
 
     var body: some View {
-        if let data = locationData {
-            memoView(data)
-        } else {
-            loadingView
+        Group {
+            if let data = locationData {
+                doorbellView(data)
+            } else if loadTimedOut {
+                loadFailedView
+            } else {
+                loadingView
+            }
+        }
+        .task {
+            // URL이 끝내 전달되지 않으면 무한 로딩 대신 안내를 보여 준다
+            try? await Task.sleep(for: .seconds(6))
+            if locationData == nil { loadTimedOut = true }
         }
     }
 
-    // MARK: - Memo View
-    private func memoView(_ data: LocationData) -> some View {
-        ZStack(alignment: .top) {
-            Color(.systemGroupedBackground)
-                .ignoresSafeArea()
+    // MARK: - Doorbell View
+    private func doorbellView(_ data: LocationData) -> some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                header(data)
 
-            ScrollView {
-                VStack(spacing: 20) {
-                    // 알림 전송 배너
-                    if showingNotificationBanner {
-                        notificationBanner(data)
-                            .transition(.move(edge: .top).combined(with: .opacity))
-                    }
+                if !data.memo.isEmpty {
+                    Text(data.memo)
+                        .font(.body)
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                }
 
-                    // 소유자 정보
-                    if !data.ownerName.isEmpty {
-                        HStack {
-                            Image(systemName: "person.circle.fill")
-                                .foregroundStyle(.green)
-                            Text("\(data.ownerName)님의 메모")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding(.top, 8)
-                    }
+                if data.canRing {
+                    statusCard(data)
 
-                    // 메모 카드
-                    VStack(alignment: .leading, spacing: 16) {
-                        // 제목
-                        if !data.name.isEmpty {
-                            HStack {
-                                Image(systemName: "text.bubble.fill")
-                                    .font(.title2)
-                                    .foregroundStyle(.blue)
+                    TextField("내 이름 (선택)", text: $viewerName)
+                        .font(.body)
+                        .textContentType(.name)
+                        .submitLabel(.done)
+                        .focused($nameFocused)
+                        .padding()
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
 
-                                Text(data.name)
-                                    .font(.title2)
-                                    .fontWeight(.bold)
-                            }
-                        }
+                    ringButton(data)
 
-                        // 메모
-                        if !data.memo.isEmpty {
-                            Text(data.memo)
-                                .font(.body)
-                                .padding()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.blue.opacity(0.1))
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
-                        }
-                    }
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color(.systemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-                    .shadow(color: .black.opacity(0.05), radius: 5)
+                    Text("이름을 비워 두면 익명으로 전달됩니다")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("이 QR에는 호출 기능이 없어요")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
 
-                    // 버튼들
-                    VStack(spacing: 12) {
-                        // 익명으로 띵똥
-                        Button {
-                            sendViewNotification(data)
-                        } label: {
-                            Label("익명으로 띵똥", systemImage: "bell.fill")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(notificationSent ? Color.gray : Color.blue)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                        .disabled(notificationSent)
-
-                        // 내 이름 알리기
-                        Button {
-                            showingNameInput = true
-                        } label: {
-                            Label("내 이름으로 띵똥", systemImage: "person.crop.circle.badge.plus")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(notificationSent ? Color.gray : Color.green)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                        .disabled(notificationSent)
-                    }
-
-                    // 전체 앱 다운로드
+                if showsAppPromo {
                     Button {
-                        downloadFullApp()
+                        showingAppStoreOverlay = true
                     } label: {
-                        Label("전체 앱 다운로드", systemImage: "arrow.down.app")
-                            .font(.subheadline)
+                        Label("나도 초인종 만들기", systemImage: "arrow.down.app")
+                            .font(.body)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(Color(.systemGray5))
@@ -125,135 +113,234 @@ struct ClipContentView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                 }
-                .padding()
+            }
+            .padding()
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .appStoreOverlay(isPresented: $showingAppStoreOverlay) {
+            SKOverlay.AppClipConfiguration(position: .bottom)
+        }
+        .onAppear {
+            restoreCooldown(for: data)
+            // 전체 앱에서는 설정해 둔 내 이름을 기본값으로 쓴다
+            if viewerName.isEmpty, let myName = UserDefaults.standard.string(forKey: "ownerName") {
+                viewerName = myName
             }
         }
-        .alert("내 이름으로 띵똥", isPresented: $showingNameInput) {
-            TextField("이름", text: $viewerName)
-            Button("취소", role: .cancel) {}
-            Button("알리기") {
-                sendNameNotification(data)
+        .task(id: sentRingID) { await waitForReply() }
+    }
+
+    private func header(_ data: LocationData) -> some View {
+        VStack(spacing: 8) {
+            Image(systemName: "bell.circle.fill")
+                .font(.system(size: 72))
+                .foregroundStyle(.blue)
+
+            Text(data.name.isEmpty ? "초인종" : data.name)
+                .font(.title)
+                .fontWeight(.bold)
+                .multilineTextAlignment(.center)
+
+            if !data.ownerName.isEmpty {
+                Text("\(data.ownerName)님을 호출합니다")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
             }
-        } message: {
-            Text("\(data.ownerName.isEmpty ? "상대방" : data.ownerName)님에게 내 이름을 알립니다")
+        }
+        .padding(.top, 12)
+    }
+
+    // MARK: - Status Card
+    @ViewBuilder
+    private func statusCard(_ data: LocationData) -> some View {
+        let owner = data.ownerName.isEmpty ? "상대방" : data.ownerName
+
+        if let reply {
+            statusBox(
+                icon: "bubble.left.fill",
+                color: .blue,
+                title: reply.text,
+                message: "\(owner)님이 답장을 보냈어요"
+            )
+        } else {
+            switch phase {
+            case .idle, .sending:
+                EmptyView()
+            case .sent:
+                statusBox(
+                    icon: "checkmark.circle.fill",
+                    color: .green,
+                    title: "띵똥! 호출했어요",
+                    message: "\(owner)님에게 알림을 보냈어요. 잠시만 기다려주세요."
+                )
+            case .failed:
+                statusBox(
+                    icon: "exclamationmark.triangle.fill",
+                    color: .red,
+                    title: "호출하지 못했어요",
+                    message: "네트워크 연결을 확인하고 다시 눌러주세요."
+                )
+            }
         }
     }
 
-    // MARK: - Notification Banner
-    private func notificationBanner(_ data: LocationData) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: "bell.fill")
-                .foregroundStyle(.white)
+    private func statusBox(icon: String, color: Color, title: String, message: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: icon)
+                .font(.title2)
+                .foregroundStyle(color)
 
-            Text(bannerMessage)
-                .font(.subheadline)
-                .foregroundStyle(.white)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.title3)
+                    .fontWeight(.bold)
+                Text(message)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
 
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding()
-        .background(Color.green)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .shadow(radius: 5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(color.opacity(0.12))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
-    // MARK: - Loading View
+    // MARK: - Ring Button
+    private func ringButton(_ data: LocationData) -> some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let remaining = Int(cooldownEnd.timeIntervalSince(context.date).rounded(.up))
+            let isSending = phase == .sending
+            let isLocked = isSending || remaining > 0
+
+            Button {
+                ring(data)
+            } label: {
+                HStack(spacing: 10) {
+                    if isSending {
+                        ProgressView()
+                            .tint(.white)
+                        Text("호출하는 중…")
+                    } else if remaining > 0 {
+                        Image(systemName: "hourglass")
+                        Text("다시 누르기 (\(remaining)초)")
+                    } else {
+                        Image(systemName: "bell.fill")
+                        Text(sentRingID == nil ? "띵똥 누르기" : "다시 띵똥")
+                    }
+                }
+                .font(.title2.weight(.bold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 22)
+                .background(isLocked ? Color.gray : Color.blue)
+                .foregroundStyle(.white)
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+            }
+            .disabled(isLocked)
+        }
+    }
+
+    // MARK: - Loading / Failure
     private var loadingView: some View {
         VStack(spacing: 20) {
             ProgressView()
                 .scaleEffect(1.5)
 
-            Text("메모를 불러오는 중...")
-                .font(.subheadline)
+            Text("초인종을 불러오는 중...")
+                .font(.body)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemBackground))
     }
 
-    // MARK: - Send Notification
-    private func sendViewNotification(_ data: LocationData) {
-        guard !notificationSent else {
-            print("[CLIP-VIEW] 이미 알림 전송됨 - 중복 방지")
-            return
+    private var loadFailedView: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "qrcode.viewfinder")
+                .font(.system(size: 60))
+                .foregroundStyle(.secondary)
+
+            Text("QR 정보를 읽지 못했어요")
+                .font(.title3)
+                .fontWeight(.semibold)
+
+            Text("QR 코드를 다시 스캔해주세요")
+                .font(.body)
+                .foregroundStyle(.secondary)
         }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemBackground))
+    }
 
-        print("[CLIP-VIEW] ===== 확인 알림 전송 시작 =====")
-        print("[CLIP-VIEW] data.ownerID: \(data.ownerID) (길이: \(data.ownerID.count))")
-        print("[CLIP-VIEW] data.name: \(data.name)")
+    // MARK: - Ring
+    private func ring(_ data: LocationData) {
+        guard phase != .sending, cooldownEnd <= Date() else { return }
 
-        notificationSent = true
+        nameFocused = false
+        reply = nil
+        phase = .sending
 
         Task {
             do {
-                try await NotificationService.notifyOwner(
+                let ringID = try await NotificationService.notifyOwner(
                     ownerID: data.ownerID,
-                    locationName: data.name.isEmpty ? "공유된 메모" : data.name,
-                    viewerName: ""
+                    locationName: data.name.isEmpty ? "초인종" : data.name,
+                    viewerName: viewerName,
+                    replyTo: visitorID
                 )
-                print("[CLIP-VIEW] ✅ 확인 알림 전송 성공")
-                bannerMessage = "\(data.ownerName.isEmpty ? "상대방" : data.ownerName)님에게 알림을 보냈습니다"
+                phase = .sent(ringID: ringID)
+                startCooldown(for: data)
+                onRing?(data, ringID)
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
             } catch {
-                print("[CLIP-VIEW] ❌ 확인 알림 전송 실패: \(error.localizedDescription)")
-                bannerMessage = "알림 전송에 실패했습니다"
-                notificationSent = false
+                phase = .failed
+                UINotificationFeedbackGenerator().notificationOccurred(.error)
             }
-
-            withAnimation { showingNotificationBanner = true }
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
-            withAnimation { showingNotificationBanner = false }
         }
     }
 
-    private func sendNameNotification(_ data: LocationData) {
-        guard !viewerName.isEmpty else {
-            print("[CLIP-VIEW] 이름이 비어있어 전송 취소")
-            return
-        }
-        guard !notificationSent else {
-            print("[CLIP-VIEW] 이미 알림 전송됨 - 중복 방지")
-            return
-        }
+    /// 호출 뒤 3분 동안 주인의 답장을 기다린다
+    private func waitForReply() async {
+        guard let ringID = sentRingID else { return }
 
-        print("[CLIP-VIEW] ===== 이름 알림 전송 시작 =====")
-        print("[CLIP-VIEW] viewerName: \(viewerName)")
-        print("[CLIP-VIEW] ownerID: \(data.ownerID)")
+        for _ in 0..<60 {
+            try? await Task.sleep(for: .seconds(3))
+            if Task.isCancelled { return }
 
-        notificationSent = true
-
-        Task {
-            do {
-                try await NotificationService.notifyOwner(
-                    ownerID: data.ownerID,
-                    locationName: data.name.isEmpty ? "공유된 메모" : data.name,
-                    viewerName: viewerName
-                )
-                print("[CLIP-VIEW] ✅ 이름 알림 전송 성공")
-                bannerMessage = "\(data.ownerName.isEmpty ? "상대방" : data.ownerName)님에게 이름을 알렸습니다"
-            } catch {
-                print("[CLIP-VIEW] ❌ 이름 알림 전송 실패: \(error.localizedDescription)")
-                bannerMessage = "알림 전송에 실패했습니다"
-                notificationSent = false
+            if let received = try? await NotificationService.fetchReply(ringID: ringID) {
+                withAnimation { reply = received }
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                return
             }
-
-            withAnimation { showingNotificationBanner = true }
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
-            withAnimation { showingNotificationBanner = false }
         }
     }
 
-    // MARK: - Actions
-    private func downloadFullApp() {
-        if let url = URL(string: "https://apps.apple.com/app/findme/id0000000000") {
-            UIApplication.shared.open(url)
-        }
+    // MARK: - Cooldown
+    private func startCooldown(for data: LocationData) {
+        let now = Date()
+        cooldownEnd = now.addingTimeInterval(Self.cooldown)
+        UserDefaults.standard.set(now.timeIntervalSince1970, forKey: Self.lastRingAtKey)
+        UserDefaults.standard.set(data.ownerID, forKey: Self.lastRingOwnerKey)
+    }
+
+    /// App Clip을 닫았다 다시 열어도 쿨다운이 이어지게 한다
+    private func restoreCooldown(for data: LocationData) {
+        let defaults = UserDefaults.standard
+        guard defaults.string(forKey: Self.lastRingOwnerKey) == data.ownerID else { return }
+
+        let lastRingAt = Date(timeIntervalSince1970: defaults.double(forKey: Self.lastRingAtKey))
+        let end = lastRingAt.addingTimeInterval(Self.cooldown)
+        if end > cooldownEnd { cooldownEnd = end }
     }
 }
 
 #Preview {
     ClipContentView(locationData: .constant(LocationData(
-        name: "스타벅스 강남역점",
-        memo: "2층 창가 자리에서 기다리고 있어요",
+        name: "현관",
+        memo: "띵똥을 누르면 바로 나갈게요",
         ownerName: "김멘토",
         ownerID: "test-owner-id-123"
     )))

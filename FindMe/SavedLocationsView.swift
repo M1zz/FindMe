@@ -2,7 +2,7 @@
 //  SavedLocationsView.swift
 //  FindMe
 //
-//  저장된 메모 목록
+//  내 초인종 목록 (방문자가 누를 QR 만들기 · 다시 보기)
 //
 
 import SwiftUI
@@ -11,7 +11,9 @@ struct SavedLocationsView: View {
     @EnvironmentObject var dataManager: DataManager
 
     @State private var selectedLocation: SavedLocation?
-    @State private var showingQRDetail = false
+    @State private var showingEditor = false
+    /// 방금 만든 초인종. 만들기 시트가 닫힌 뒤 QR · 문패 화면으로 이어진다.
+    @State private var justCreated: SavedLocation?
 
     var body: some View {
         NavigationStack {
@@ -22,7 +24,24 @@ struct SavedLocationsView: View {
                     locationsList
                 }
             }
-            .navigationTitle("저장됨")
+            .navigationTitle("내 초인종")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showingEditor = true
+                    } label: {
+                        Label("새 초인종", systemImage: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingEditor, onDismiss: {
+                selectedLocation = justCreated
+                justCreated = nil
+            }) {
+                DoorbellEditorView { created in
+                    justCreated = created
+                }
+            }
             .sheet(item: $selectedLocation) { location in
                 QRDetailView(locationData: location.data)
             }
@@ -32,19 +51,33 @@ struct SavedLocationsView: View {
     // MARK: - Empty State
     private var emptyState: some View {
         VStack(spacing: 20) {
-            Image(systemName: "bookmark")
+            Image(systemName: "qrcode")
                 .font(.system(size: 60))
                 .foregroundStyle(.secondary)
 
-            Text("저장된 메모가 없습니다")
+            Text("아직 초인종이 없습니다")
                 .font(.title3)
                 .fontWeight(.semibold)
 
-            Text("자주 사용하는 메모를 저장하면\n여기에서 바로 QR을 만들 수 있어요")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 12) {
+                GuideRow(number: 1, text: "초인종(QR)을 만들고")
+                GuideRow(number: 2, text: "문패를 인쇄해 문 앞에 붙이면")
+                GuideRow(number: 3, text: "방문자가 스캔해서 띵똥을 누릅니다")
+            }
+
+            Button {
+                showingEditor = true
+            } label: {
+                Label("초인종 만들기", systemImage: "plus")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.blue)
+                    .foregroundStyle(.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
         }
+        .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemGroupedBackground))
     }
@@ -122,16 +155,16 @@ struct LocationRow: View {
                         .fill(Color.blue.opacity(0.1))
                         .frame(width: 44, height: 44)
 
-                    Image(systemName: "text.bubble.fill")
-                        .font(.title2)
+                    Image(systemName: "bell.fill")
+                        .font(.title3)
                         .foregroundStyle(.blue)
                 }
 
                 // 정보
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(location.data.name.isEmpty ? "저장된 메모" : location.data.name)
-                            .font(.subheadline)
+                        Text(location.data.name.isEmpty ? "초인종" : location.data.name)
+                            .font(.body)
                             .fontWeight(.medium)
                             .foregroundStyle(.primary)
 
@@ -144,13 +177,13 @@ struct LocationRow: View {
 
                     if !location.data.memo.isEmpty {
                         Text(location.data.memo)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
 
                     Text(location.createdAt.formatted(date: .abbreviated, time: .shortened))
-                        .font(.caption2)
+                        .font(.body)
                         .foregroundStyle(.tertiary)
                 }
 
