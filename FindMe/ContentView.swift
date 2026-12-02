@@ -15,6 +15,10 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab = Tab.inbox
     @State private var didPickInitialTab = false
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showingOnboarding = false
+    /// 안내 마지막 단계에서 [내 초인종 만들기]를 누르면 만들기 화면으로 이어진다
+    @State private var startCreatingDoorbell = false
 
     private enum Tab {
         case inbox, doorbells, visited, settings
@@ -29,7 +33,7 @@ struct ContentView: View {
                 .tag(Tab.inbox)
                 .badge(notificationManager.unreadCount)
 
-            SavedLocationsView()
+            SavedLocationsView(startCreating: $startCreatingDoorbell)
                 .tabItem {
                     Label("내 초인종", systemImage: "qrcode")
                 }
@@ -50,6 +54,32 @@ struct ContentView: View {
         // 남의 초인종 QR로 들어왔거나, 기록에서 다시 누르기
         .sheet(item: $dataManager.ringTarget) { target in
             RingSheetView(target: target)
+        }
+        // 처음 설치한 사람에게만 한 번 안내한다
+        .fullScreenCover(isPresented: $showingOnboarding) {
+            OnboardingView { createDoorbell in
+                hasSeenOnboarding = true
+                showingOnboarding = false
+                if createDoorbell {
+                    selectedTab = .doorbells
+                    startCreatingDoorbell = true
+                }
+            }
+        }
+        .task {
+            guard !hasSeenOnboarding, !OnboardingView.isAutomatedLaunch, dataManager.ringTarget == nil else { return }
+            if await OnboardingView.isExistingUser(data: dataManager, notifications: notificationManager) {
+                hasSeenOnboarding = true
+            } else {
+                showingOnboarding = true
+            }
+        }
+        // 안내 도중 놓친 띵똥이 들어오거나 남의 초인종 QR로 열리면 안내를 닫는다
+        .onChange(of: notificationManager.viewNotifications.isEmpty) { _, isEmpty in
+            if !isEmpty { closeOnboarding() }
+        }
+        .onChange(of: dataManager.ringTarget) { _, target in
+            if target != nil { closeOnboarding() }
         }
         .onAppear {
             // 초인종이 하나도 없으면 만드는 것부터 시작한다
@@ -85,6 +115,12 @@ struct ContentView: View {
                 Task { await notificationManager.refreshDoorbell() }
             }
         }
+    }
+
+    private func closeOnboarding() {
+        guard showingOnboarding else { return }
+        hasSeenOnboarding = true
+        showingOnboarding = false
     }
 }
 

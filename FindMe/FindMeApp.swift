@@ -15,6 +15,7 @@ struct FindMeApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject private var dataManager = DataManager()
     @StateObject private var notificationManager = NotificationManager.shared
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     
     var body: some Scene {
         WindowGroup {
@@ -29,8 +30,17 @@ struct FindMeApp: App {
                     dataManager.openDoorbell(from: url)
                 }
                 .task {
-                    _ = await notificationManager.requestPermission()
+                    // 처음 설치면 알림은 안내의 알림 단계에서 이유와 함께 묻는다
+                    if hasSeenOnboarding { _ = await notificationManager.requestPermission() }
                     await notificationManager.refreshDoorbell()
+                }
+                // 안내를 건너뛰었거나 이미 쓰던 사람으로 판정되면 지금처럼 묻는다
+                .onChange(of: hasSeenOnboarding) { _, seen in
+                    guard seen else { return }
+                    Task {
+                        _ = await notificationManager.requestPermission()
+                        await notificationManager.refreshDoorbell()
+                    }
                 }
         }
     }

@@ -25,6 +25,7 @@
 		AA0001016 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
 		AA0001019 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		AA0001020 /* VisitedDoorbellsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002021 /* VisitedDoorbellsView.swift */; };
+		AA0001021 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002022 /* OnboardingView.swift */; };
 		BB0001001 /* FindMeClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002001 /* FindMeClipApp.swift */; };
 		BB0001002 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		BB0001003 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010 /* SharedModels.swift */; };
@@ -62,6 +63,7 @@
 		AA0002019 /* dingdong.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dingdong.caf; sourceTree = "<group>"; };
 		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
+		AA0002022 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AA0002001 /* FindMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeApp.swift; sourceTree = "<group>"; };
 		AA0002002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AA0002003 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 				AA0002016 /* NotificationManager.swift */,
 				AA0002017 /* NotificationsView.swift */,
 				AA0002021 /* VisitedDoorbellsView.swift */,
+				AA0002022 /* OnboardingView.swift */,
 				AA0002012 /* Assets.xcassets */,
 				AA0002014 /* Info.plist */,
 				AA0002019 /* dingdong.caf */,
@@ -295,6 +298,7 @@
 				AA0001016 /* NotificationService.swift in Sources */,
 				AA0001019 /* ClipContentView.swift in Sources */,
 				AA0001020 /* VisitedDoorbellsView.swift in Sources */,
+				AA0001021 /* OnboardingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

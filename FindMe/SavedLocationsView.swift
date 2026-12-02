@@ -9,6 +9,8 @@ import SwiftUI
 
 struct SavedLocationsView: View {
     @EnvironmentObject var dataManager: DataManager
+    /// 첫 실행 안내에서 바로 만들기로 넘어올 때 켜진다
+    @Binding var startCreating: Bool
 
     @State private var selectedLocation: SavedLocation?
     @State private var showingEditor = false
@@ -44,6 +46,11 @@ struct SavedLocationsView: View {
             }
             .sheet(item: $selectedLocation) { location in
                 QRDetailView(locationData: location.data)
+            }
+            .onChange(of: startCreating, initial: true) { _, start in
+                guard start else { return }
+                startCreating = false
+                showingEditor = true
             }
         }
     }
@@ -198,6 +205,6 @@ struct LocationRow: View {
 }
 
 #Preview {
-    SavedLocationsView()
+    SavedLocationsView(startCreating: .constant(false))
         .environmentObject(DataManager())
 }
