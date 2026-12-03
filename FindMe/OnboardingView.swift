@@ -42,6 +42,7 @@ struct OnboardingView: View {
             footer
         }
         .background(Color(.systemGroupedBackground))
+        .tint(Self.accent)
         .interactiveDismissDisabled()
     }
 
@@ -51,7 +52,7 @@ struct OnboardingView: View {
             HStack(spacing: 6) {
                 ForEach(0...lastStep, id: \.self) { index in
                     Capsule()
-                        .fill(index <= step ? Color.blue : Color(.systemGray4))
+                        .fill(index <= step ? Self.orange : Color(.systemGray4))
                         .frame(width: index == step ? 20 : 8, height: 8)
                 }
             }
@@ -75,16 +76,16 @@ struct OnboardingView: View {
             title("문에 붙이는 초인종",
                   "방문자가 문 앞의 QR을 스캔해 띵똥을 누르면, 어디에 있든 내 iPhone이 울려요.")
 
-            VStack(spacing: 12) {
-                LocationQRView(location: Self.sample, size: 120)
-                    .accessibilityHidden(true)
-                Text("현관")
-                    .font(.headline)
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity)
-            .background(Color(.systemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+            // 문 앞에 붙는 그 패널 그대로
+            DoorbellPlate(locationData: Self.sample, qrImage: Self.sampleQR, qrSize: 168)
+                .environment(\.colorScheme, .light)
+                .padding(.top, 24)
+                .padding(.bottom, 30)
+                .frame(maxWidth: .infinity)
+                .background(Self.orange)
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("현관 초인종 QR")
 
             if rang {
                 ringBanner
@@ -95,7 +96,7 @@ struct OnboardingView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.blue.opacity(0.12))
+                        .background(Self.orange.opacity(0.15))
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
             }
@@ -108,9 +109,9 @@ struct OnboardingView: View {
             HStack(spacing: 12) {
                 Image(systemName: "bell.fill")
                     .font(.title3)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Self.ink)
                     .frame(width: 44, height: 44)
-                    .background(Color.blue)
+                    .background(Self.orange)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -159,7 +160,7 @@ struct OnboardingView: View {
         VStack(spacing: 24) {
             Image(systemName: permission == false ? "bell.slash.fill" : "bell.badge.fill")
                 .font(.system(size: 56))
-                .foregroundStyle(permission == false ? .orange : .blue)
+                .foregroundStyle(permission == false ? Color.secondary : Self.orange)
                 .accessibilityHidden(true)
 
             title("알림을 켜야 초인종이 울려요",
@@ -192,7 +193,7 @@ struct OnboardingView: View {
         VStack(spacing: 24) {
             Image(systemName: "qrcode")
                 .font(.system(size: 56))
-                .foregroundStyle(.blue)
+                .foregroundStyle(Self.orange)
                 .accessibilityHidden(true)
 
             title("내 초인종 만들기", "한 번 만들어 두면 계속 쓸 수 있어요.")
@@ -250,8 +251,8 @@ struct OnboardingView: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(Color.blue)
-                .foregroundStyle(.white)
+                .background(Self.orange)
+                .foregroundStyle(Self.ink)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
         }
     }
@@ -259,6 +260,14 @@ struct OnboardingView: View {
     // MARK: - Sample
     /// 눌러 보기용 초인종. 소유자가 없어 실제로는 울리지 않고 저장하지도 않는다.
     private static let sample = LocationData(name: "현관", memo: "띵똥을 누르면 바로 나갈게요")
+
+    private static let sampleQR = QRGenerator.shared.generateLocationQR(location: sample, size: 600)
+
+    // 앱 아이콘 · 초인종 패널과 같은 색
+    private static let orange = Color(DoorbellPalette.orange)
+    private static let ink = Color(DoorbellPalette.ink)
+    /// 글자로 쓰는 주황 — 밝은 바탕에서는 짙게, 어두운 바탕에서는 밝게
+    private static let accent = Color(UIColor { $0.userInterfaceStyle == .dark ? DoorbellPalette.orange : DoorbellPalette.orangeShade })
 
     private static let dingdongSound: SystemSoundID = {
         var id: SystemSoundID = 0
