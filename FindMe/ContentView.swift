@@ -67,6 +67,13 @@ struct ContentView: View {
             }
         }
         .task {
+            #if DEBUG
+            // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+            if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") {
+                showingOnboarding = true
+                return
+            }
+            #endif
             guard !hasSeenOnboarding, !OnboardingView.isAutomatedLaunch, dataManager.ringTarget == nil else { return }
             if await OnboardingView.isExistingUser(data: dataManager, notifications: notificationManager) {
                 hasSeenOnboarding = true
