@@ -49,18 +49,20 @@ struct NotificationService {
     }
 
 
-    // CloudKit Server-to-Server Key ID
-    private static let keyID = "a0f254028114af9b3598da0c512c2acf16374137420190552c2b55f054659329"
 
     // EC Private Key (DER format, base64 encoded)
     private static let privateKeyBase64 = "MHcCAQEEIM8NjqwL5q8DkD6T6BivterW+AULt24r7xoy/5zgmnVaoAoGCCqGSM49AwEHoUQDQgAEGpZUe/W9ir6aqnbpgY0anf+HmepjjeEla81XjZacEHMjlMTG1FT5kocZ8Mkv1ae41fbFPuSlB9WPY74U6sqtLg=="
 
     private static let containerID = "iCloud.com.leeo.FindMe"
 
+    // CloudKit Server-to-Server Key ID — 같은 키라도 환경마다 따로 등록하고 ID도 다르게 나온다.
+    // 개발용 ID로 운영에 보내면 401(AUTHENTICATION_FAILED)로 띵똥이 전부 실패한다.
     #if DEBUG
     private static let environment = "development"
+    private static let keyID = "a0f254028114af9b3598da0c512c2acf16374137420190552c2b55f054659329"
     #else
     private static let environment = "production"
+    private static let keyID = "5bb70bd29bae42120cef7bec37ed21c8d9cffb941b56bca449ffc9d1645b3324"
     #endif
 
     /// 띵똥: 소유자에게 알림 전송 (CloudKit Web Services API로 ViewNotification 레코드 생성)

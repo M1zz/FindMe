@@ -63,98 +63,132 @@ class QRGenerator {
         return UIImage(cgImage: cgImage)
     }
     
-    // MARK: - App Clip Style QR
-    func generateAppClipStyleQR(from string: String, size: CGFloat = 200) -> UIImage? {
-        // 1. Generate base QR with high error correction
+    // MARK: - Doorbell QR
+    /// 앱 아이콘과 같은 말투의 QR — 크림 바탕, 짙은 갈색 둥근 점, 가운데 초인종 버튼.
+    /// 어두운 점을 밝은 바탕에 그려 카메라가 가장 잘 읽는 방향을 지킨다.
+    func generateDoorbellQR(from string: String, size: CGFloat = 200) -> UIImage? {
+        guard let modules = moduleMatrix(for: string) else { return nil }
+        let count = modules.count
+        let quiet: CGFloat = 4                       // 둘레 여백 (모듈 수, 규격이 정한 최소)
+        let cell = size / (CGFloat(count) + quiet * 2)
+        let origin = quiet * cell
+        let codeWidth = CGFloat(count) * cell
+        let center = CGPoint(x: size / 2, y: size / 2)
+        let buttonRadius = codeWidth * 0.115         // 가운데 초인종 버튼
+        let clearRadius = buttonRadius + cell * 1.2  // 버튼 둘레에 점을 비우는 범위
+
+        func isEye(_ row: Int, _ col: Int) -> Bool {
+            (row < 7 && col < 7) || (row < 7 && col >= count - 7) || (row >= count - 7 && col < 7)
+        }
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: size, height: size), format: format)
+        return renderer.image { ctx in
+            let gc = ctx.cgContext
+            DoorbellPalette.cream.setFill()
+            gc.fill(CGRect(x: 0, y: 0, width: size, height: size))
+
+            // 칸 — 꽉 채워 그리되, 이웃이 없는 모서리만 둥글린다.
+            // 떨어진 점으로 그리면 예쁘지만 작게 보일 때 카메라가 못 읽는다.
+            DoorbellPalette.ink.setFill()
+            func isDark(_ row: Int, _ col: Int) -> Bool {
+                guard row >= 0, col >= 0, row < count, col < count, !isEye(row, col) else { return false }
+                let dx = origin + (CGFloat(col) + 0.5) * cell - center.x
+                let dy = origin + (CGFloat(row) + 0.5) * cell - center.y
+                return modules[row][col] && hypot(dx, dy) >= clearRadius
+            }
+            let radius = cell * 0.5
+            let path = UIBezierPath()
+            for row in 0..<count {
+                for col in 0..<count where isDark(row, col) {
+                    let up = isDark(row - 1, col), down = isDark(row + 1, col)
+                    let left = isDark(row, col - 1), right = isDark(row, col + 1)
+                    var corners: UIRectCorner = []
+                    if !up && !left { corners.insert(.topLeft) }
+                    if !up && !right { corners.insert(.topRight) }
+                    if !down && !left { corners.insert(.bottomLeft) }
+                    if !down && !right { corners.insert(.bottomRight) }
+                    // 이웃 칸과 틈이 보이지 않게 살짝 겹친다
+                    let rect = CGRect(x: origin + CGFloat(col) * cell, y: origin + CGFloat(row) * cell,
+                                      width: cell, height: cell).insetBy(dx: -0.15, dy: -0.15)
+                    path.append(UIBezierPath(roundedRect: rect, byRoundingCorners: corners,
+                                             cornerRadii: CGSize(width: radius, height: radius)))
+                }
+            }
+            path.fill()
+
+            // 세 모서리의 눈 — 둥근 고리 안에 둥근 알
+            for (row, col) in [(0, 0), (0, count - 7), (count - 7, 0)] {
+                let outer = CGRect(x: origin + CGFloat(col) * cell, y: origin + CGFloat(row) * cell,
+                                   width: cell * 7, height: cell * 7)
+                let ring = UIBezierPath(roundedRect: outer, cornerRadius: cell * 2.2)
+                ring.append(UIBezierPath(roundedRect: outer.insetBy(dx: cell, dy: cell), cornerRadius: cell * 1.3))
+                ring.usesEvenOddFillRule = true
+                ring.fill()
+                UIBezierPath(roundedRect: outer.insetBy(dx: cell * 2, dy: cell * 2), cornerRadius: cell * 0.95).fill()
+            }
+
+            // 가운데 초인종 버튼 (아이콘의 그 버튼)
+            func disc(_ radius: CGFloat, _ color: UIColor) {
+                color.setFill()
+                gc.fillEllipse(in: CGRect(x: center.x - radius, y: center.y - radius,
+                                          width: radius * 2, height: radius * 2))
+            }
+            disc(buttonRadius, DoorbellPalette.ink)
+            disc(buttonRadius * 0.7, DoorbellPalette.orange)
+            disc(buttonRadius * 0.27, DoorbellPalette.cream)
+        }
+    }
+
+    /// QR의 모듈 배열 (true = 어두운 칸). 여백은 잘라 낸다.
+    private func moduleMatrix(for string: String) -> [[Bool]]? {
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(string.utf8)
-        filter.correctionLevel = "H"
+        // 가운데 버튼이 가리는 만큼만 복구하면 되므로 Q — H보다 점이 굵어져 멀리서도 잘 읽힌다
+        filter.correctionLevel = "Q"
+        guard let output = filter.outputImage else { return nil }
 
-        guard let ciImage = filter.outputImage else { return nil }
+        let extent = output.extent.integral
+        let width = Int(extent.width), height = Int(extent.height)
+        guard width > 0, height > 0 else { return nil }
+        var bitmap = [UInt8](repeating: 0, count: width * height * 4)
+        context.render(output, toBitmap: &bitmap, rowBytes: width * 4, bounds: extent,
+                       format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
 
-        // White QR on transparent
-        let colorFilter = CIFilter.falseColor()
-        colorFilter.inputImage = ciImage
-        colorFilter.color0 = CIColor.white
-        colorFilter.color1 = CIColor.clear
-
-        guard let coloredImage = colorFilter.outputImage else { return nil }
-
-        let qrSize = size * 0.65
-        let qrScale = qrSize / coloredImage.extent.width
-        let scaledQR = coloredImage.transformed(by: CGAffineTransform(scaleX: qrScale, y: qrScale))
-
-        guard let qrCGImage = context.createCGImage(scaledQR, from: scaledQR.extent) else {
-            return nil
+        var grid = (0..<height).map { row in
+            (0..<width).map { col in bitmap[(row * width + col) * 4] < 128 }
         }
-        let qrUIImage = UIImage(cgImage: qrCGImage)
 
-        // 2. Compose circular background + QR + logo
-        let renderer = UIGraphicsImageRenderer(size: CGSize(width: size, height: size))
-        return renderer.image { ctx in
-            let rect = CGRect(x: 0, y: 0, width: size, height: size)
-            let gc = ctx.cgContext
+        // 여백 잘라 내기
+        let rows = grid.indices.filter { grid[$0].contains(true) }
+        let cols = (0..<width).filter { col in grid.contains { $0[col] } }
+        guard let top = rows.first, let bottom = rows.last,
+              let left = cols.first, let right = cols.last,
+              bottom - top == right - left else { return nil }
+        grid = grid[top...bottom].map { Array($0[left...right]) }
 
-            // Circular clip
-            let circlePath = UIBezierPath(ovalIn: rect)
-            circlePath.addClip()
-
-            // Blue gradient background
-            let colors = [
-                UIColor(red: 0.0, green: 0.48, blue: 1.0, alpha: 1.0).cgColor,
-                UIColor(red: 0.0, green: 0.35, blue: 0.85, alpha: 1.0).cgColor
-            ]
-            let colorSpace = CGColorSpaceCreateDeviceRGB()
-            if let gradient = CGGradient(colorsSpace: colorSpace, colors: colors as CFArray, locations: [0, 1]) {
-                gc.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size, y: size), options: [])
-            }
-
-            // Draw QR centered
-            let qrOrigin = CGPoint(x: (size - qrSize) / 2, y: (size - qrSize) / 2)
-            qrUIImage.draw(in: CGRect(origin: qrOrigin, size: CGSize(width: qrSize, height: qrSize)))
-
-            // Central logo circle
-            let logoSize = size * 0.22
-            let logoRect = CGRect(
-                x: (size - logoSize) / 2,
-                y: (size - logoSize) / 2,
-                width: logoSize,
-                height: logoSize
-            )
-
-            // White circle behind logo
-            gc.setFillColor(UIColor.white.cgColor)
-            gc.fillEllipse(in: logoRect.insetBy(dx: -2, dy: -2))
-
-            // Draw App Clip SF Symbol
-            let config = UIImage.SymbolConfiguration(pointSize: logoSize * 0.5, weight: .medium)
-            if let symbol = UIImage(systemName: "appclip", withConfiguration: config) {
-                let tinted = symbol.withTintColor(
-                    UIColor(red: 0.0, green: 0.48, blue: 1.0, alpha: 1.0),
-                    renderingMode: .alwaysOriginal
-                )
-                let symbolSize = tinted.size
-                let symbolRect = CGRect(
-                    x: logoRect.midX - symbolSize.width / 2,
-                    y: logoRect.midY - symbolSize.height / 2,
-                    width: symbolSize.width,
-                    height: symbolSize.height
-                )
-                tinted.draw(in: symbolRect)
-            }
-
-            // Circular border
-            gc.setStrokeColor(UIColor.white.withAlphaComponent(0.6).cgColor)
-            gc.setLineWidth(size * 0.02)
-            gc.strokeEllipse(in: rect.insetBy(dx: size * 0.01, dy: size * 0.01))
-        }
+        // 비트맵의 위아래 방향은 믿지 않고, 눈이 없는 모서리가 오른쪽 아래에 오게 맞춘다
+        let count = grid.count
+        let topRightIsEye = (0..<7).allSatisfy { grid[0][count - 1 - $0] }
+        if !topRightIsEye { grid.reverse() }
+        return grid
     }
 
     // MARK: - Generate Location QR
     func generateLocationQR(location: LocationData, size: CGFloat = 200) -> UIImage? {
         guard let url = location.toAppClipURL() else { return nil }
-        return generateAppClipStyleQR(from: url.absoluteString, size: size)
+        return generateDoorbellQR(from: url.absoluteString, size: size)
     }
+}
+
+// MARK: - Doorbell Palette (앱 아이콘의 세 가지 색)
+enum DoorbellPalette {
+    static let orange = UIColor(red: 1.0, green: 0.478, blue: 0.102, alpha: 1)
+    static let orangeShade = UIColor(red: 0.80, green: 0.337, blue: 0.047, alpha: 1)
+    static let cream = UIColor(red: 1.0, green: 0.957, blue: 0.894, alpha: 1)
+    static let ink = UIColor(red: 0.231, green: 0.125, blue: 0.063, alpha: 1)
 }
 
 // MARK: - QR Code View
@@ -202,46 +236,5 @@ struct QRCodeView: View {
             foregroundColor: UIColor(foregroundColor),
             backgroundColor: UIColor(backgroundColor)
         )
-    }
-}
-
-// MARK: - Location QR View
-struct LocationQRView: View {
-    let location: LocationData
-    let size: CGFloat
-    
-    @State private var qrImage: UIImage?
-    
-    init(location: LocationData, size: CGFloat = 200) {
-        self.location = location
-        self.size = size
-    }
-    
-    var body: some View {
-        Group {
-            if let image = qrImage {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: size, height: size)
-                    .clipShape(Circle())
-                    .shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)
-            } else {
-                Circle()
-                    .fill(Color.gray.opacity(0.2))
-                    .frame(width: size, height: size)
-                    .overlay(
-                        Image(systemName: "appclip")
-                            .font(.largeTitle)
-                            .foregroundStyle(.secondary)
-                    )
-            }
-        }
-        .onAppear { generateQR() }
-        .onChange(of: location) { _, _ in generateQR() }
-    }
-
-    private func generateQR() {
-        qrImage = QRGenerator.shared.generateLocationQR(location: location, size: size * 3)
     }
 }
