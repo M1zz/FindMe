@@ -22,6 +22,8 @@
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NFCReaderUsageDescription</key>
+	<string>초인종 링크를 NFC 카드에 넣을 때 사용합니다</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>현재 위치를 사용하여 내 위치를 설정합니다</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

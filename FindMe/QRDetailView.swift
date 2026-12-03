@@ -15,6 +15,7 @@ struct QRDetailView: View {
     @State private var qrImage: UIImage?
     @State private var copiedURL = false
     @State private var savedToPhotos = false
+    @State private var nfcWriter = NFCWriter()
 
     var body: some View {
         NavigationStack {
@@ -126,6 +127,20 @@ struct QRDetailView: View {
                 }
             }
 
+            if NFCWriter.isAvailable {
+                Button {
+                    if let url = locationData.toAppClipURL() { nfcWriter.write(url) }
+                } label: {
+                    Label("NFC 카드에 넣기", systemImage: "wave.3.right")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color(DoorbellPalette.orange))
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+            }
+
             Button {
                 copyURL()
             } label: {
@@ -161,7 +176,7 @@ struct QRDetailView: View {
 
             Divider()
 
-            Text("명함에 인쇄하면 영구적으로 사용할 수 있어요")
+            Text("NFC 카드에 넣으면 iPhone을 대기만 해도 띵똥 화면이 열려요")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

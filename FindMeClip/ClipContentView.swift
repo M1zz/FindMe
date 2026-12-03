@@ -135,7 +135,7 @@ struct ClipContentView: View {
         VStack(spacing: 8) {
             Image(systemName: "bell.circle.fill")
                 .font(.system(size: 72))
-                .foregroundStyle(.blue)
+                .foregroundStyle(Color(DoorbellPalette.orange))
 
             Text(data.name.isEmpty ? "초인종" : data.name)
                 .font(.title)
@@ -159,7 +159,7 @@ struct ClipContentView: View {
         if let reply {
             statusBox(
                 icon: "bubble.left.fill",
-                color: .blue,
+                color: Color(DoorbellPalette.orange),
                 title: reply.text,
                 message: "\(owner)님이 답장을 보냈어요"
             )
@@ -234,7 +234,7 @@ struct ClipContentView: View {
                 .font(.title2.weight(.bold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 22)
-                .background(isLocked ? Color.gray : Color.blue)
+                .background(isLocked ? Color.gray : Color(DoorbellPalette.orange))
                 .foregroundStyle(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
             }

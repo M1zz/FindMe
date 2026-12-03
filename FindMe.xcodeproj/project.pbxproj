@@ -10,6 +10,7 @@
 		AA0001001 /* FindMeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002001 /* FindMeApp.swift */; };
 		AA0001002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002002 /* ContentView.swift */; };
 		AA0001003 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002003 /* HomeView.swift */; };
+		AA0001030 /* NFCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002030 /* NFCWriter.swift */; };
 		AA0001005 /* QRDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002005 /* QRDetailView.swift */; };
 		AA0001006 /* SavedLocationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002006 /* SavedLocationsView.swift */; };
 		AA0001007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002007 /* SettingsView.swift */; };
@@ -65,6 +66,7 @@
 		AA0002001 /* FindMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeApp.swift; sourceTree = "<group>"; };
 		AA0002002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AA0002003 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AA0002030 /* NFCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCWriter.swift; sourceTree = "<group>"; };
 		AA0002005 /* QRDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetailView.swift; sourceTree = "<group>"; };
 		AA0002006 /* SavedLocationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedLocationsView.swift; sourceTree = "<group>"; };
 		AA0002007 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -123,6 +125,7 @@
 				AA0002002 /* ContentView.swift */,
 				AA0002003 /* HomeView.swift */,
 				AA0002005 /* QRDetailView.swift */,
+				AA0002030 /* NFCWriter.swift */,
 				AA0002006 /* SavedLocationsView.swift */,
 				AA0002007 /* SettingsView.swift */,
 				AA0002008 /* DataManager.swift */,
@@ -285,6 +288,7 @@
 				AA0001002 /* ContentView.swift in Sources */,
 				AA0001003 /* HomeView.swift in Sources */,
 				AA0001005 /* QRDetailView.swift in Sources */,
+				AA0001030 /* NFCWriter.swift in Sources */,
 				AA0001006 /* SavedLocationsView.swift in Sources */,
 				AA0001007 /* SettingsView.swift in Sources */,
 				AA0001008 /* DataManager.swift in Sources */,
