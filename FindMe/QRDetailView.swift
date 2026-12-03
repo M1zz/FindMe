@@ -12,6 +12,7 @@ struct QRDetailView: View {
 
     let locationData: LocationData
 
+    @State private var qrImage: UIImage?
     @State private var copiedURL = false
     @State private var savedToPhotos = false
 
@@ -22,8 +23,10 @@ struct QRDetailView: View {
                     // QR 코드
                     qrCodeSection
 
-                    // 메모 정보
-                    locationInfoSection
+                    // 메모
+                    if !locationData.memo.isEmpty {
+                        memoSection
+                    }
 
                     // 공유 옵션
                     shareOptionsSection
@@ -34,6 +37,9 @@ struct QRDetailView: View {
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
+            .task {
+                qrImage = QRGenerator.shared.generateLocationQR(location: locationData, size: 900)
+            }
             .navigationTitle("QR 코드")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -45,62 +51,29 @@ struct QRDetailView: View {
     }
 
     // MARK: - QR Code Section
+    /// 주황 바탕 위의 초인종 패널 — 앱 아이콘을 그대로 펼친 모양
     private var qrCodeSection: some View {
-        VStack(spacing: 16) {
-            // QR 코드
-            LocationQRView(location: locationData, size: 250)
-                .padding(24)
-                .background(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .shadow(color: .black.opacity(0.1), radius: 10)
+        VStack(spacing: 22) {
+            DoorbellPlate(locationData: locationData, qrImage: qrImage, qrSize: 232)
 
-            // URL
-            if let url = locationData.toAppClipURL() {
-                HStack {
-                    Text(url.absoluteString)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-
-                    Button {
-                        copyURL()
-                    } label: {
-                        Image(systemName: copiedURL ? "checkmark" : "doc.on.doc")
-                            .foregroundStyle(copiedURL ? .green : .blue)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(Color(.systemGray6))
-                .clipShape(Capsule())
-            }
+            Label("iPhone 카메라로 비추면 띵똥", systemImage: "camera.viewfinder")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white)
         }
-        .padding()
-        .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .frame(maxWidth: .infinity)
+        .padding(.top, 30)
+        .padding(.bottom, 24)
+        .background(Color(DoorbellPalette.orange))
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 
-    // MARK: - Location Info Section
-    private var locationInfoSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if !locationData.name.isEmpty {
-                HStack {
-                    Image(systemName: "text.bubble.fill")
-                        .foregroundStyle(.blue)
-                    Text(locationData.name)
-                        .font(.headline)
-                }
-            }
-
-            if !locationData.memo.isEmpty {
-                HStack(alignment: .top) {
-                    Image(systemName: "note.text")
-                        .foregroundStyle(.orange)
-                    Text(locationData.memo)
-                        .font(.subheadline)
-                }
-            }
+    // MARK: - Memo Section
+    private var memoSection: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "note.text")
+                .foregroundStyle(Color(DoorbellPalette.orange))
+            Text(locationData.memo)
+                .font(.body)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -152,6 +125,15 @@ struct QRDetailView: View {
                     printDoorSign()
                 }
             }
+
+            Button {
+                copyURL()
+            } label: {
+                Label(copiedURL ? "링크를 복사했어요" : "링크 복사",
+                      systemImage: copiedURL ? "checkmark" : "link")
+                    .font(.body)
+            }
+            .padding(.top, 4)
 
             if savedToPhotos {
                 Text("사진에 저장되었습니다")
@@ -286,6 +268,64 @@ struct QRDetailView: View {
     }
 }
 
+// MARK: - Doorbell Plate
+/// QR이 든 초인종 패널. 화면과 인쇄용 문패가 같이 쓴다.
+struct DoorbellPlate: View {
+    let locationData: LocationData
+    let qrImage: UIImage?
+    var qrSize: CGFloat = 232
+
+    private let shape = RoundedRectangle(cornerRadius: 46, style: .continuous)
+
+    var body: some View {
+        VStack(spacing: 18) {
+            // 스피커 틈
+            VStack(spacing: 7) {
+                ForEach(0..<3, id: \.self) { _ in
+                    Capsule()
+                        .fill(Color(DoorbellPalette.ink))
+                        .frame(width: 58, height: 8)
+                }
+            }
+
+            Group {
+                if let qrImage {
+                    Image(uiImage: qrImage)
+                        .interpolation(.high)
+                        .resizable()
+                        .scaledToFit()
+                } else {
+                    Color.clear
+                }
+            }
+            .frame(width: qrSize, height: qrSize)
+
+            if !locationData.name.isEmpty || !locationData.ownerName.isEmpty {
+                VStack(spacing: 3) {
+                    if !locationData.name.isEmpty {
+                        Text(locationData.name)
+                            .font(.title3.weight(.bold))
+                            .foregroundStyle(Color(DoorbellPalette.ink))
+                    }
+                    if !locationData.ownerName.isEmpty {
+                        Text(locationData.ownerName)
+                            .font(.body)
+                            .foregroundStyle(Color(DoorbellPalette.ink).opacity(0.6))
+                    }
+                }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: qrSize)
+            }
+        }
+        .padding(.top, 28)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 26)
+        .background(Color(DoorbellPalette.cream), in: shape)
+        // 아이콘처럼 아래로 살짝 보이는 두께
+        .background(shape.fill(Color(DoorbellPalette.orangeShade)).offset(y: 7))
+    }
+}
+
 // MARK: - Door Sign View
 /// 인쇄해서 문에 붙이는 안내문. ImageRenderer로 이미지로 만든다.
 struct DoorSignView: View {
@@ -293,42 +333,21 @@ struct DoorSignView: View {
     let qrImage: UIImage
 
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "bell.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.blue)
-
+        VStack(spacing: 30) {
             Text("띵똥")
-                .font(.system(size: 52, weight: .heavy))
-                .foregroundStyle(.black)
+                .font(.system(size: 60, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
 
-            if !locationData.name.isEmpty {
-                Text(locationData.name)
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(.black)
-                    .multilineTextAlignment(.center)
-            }
+            DoorbellPlate(locationData: locationData, qrImage: qrImage, qrSize: 260)
 
-            Image(uiImage: qrImage)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 260, height: 260)
-                .clipShape(Circle())
-
-            Text("iPhone 카메라로 스캔하면\n초인종이 울립니다")
-                .font(.title3.weight(.medium))
-                .foregroundStyle(.black)
+            Text("iPhone 카메라로 QR을 비추고\n띵똥을 눌러 주세요")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
-
-            if !locationData.ownerName.isEmpty {
-                Text(locationData.ownerName)
-                    .font(.body)
-                    .foregroundStyle(.gray)
-            }
         }
-        .padding(36)
-        .frame(width: 400)
-        .background(Color.white)
+        .padding(.vertical, 44)
+        .frame(width: 420)
+        .background(Color(DoorbellPalette.orange))
         .environment(\.colorScheme, .light)
     }
 }
