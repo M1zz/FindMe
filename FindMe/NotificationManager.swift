@@ -54,7 +54,15 @@ class NotificationManager: NSObject, ObservableObject {
     private let lastSyncKey = "lastRingSyncDate"
     private let subscriptionID = "findme-view-notification"
     private let replySubscriptionID = "findme-reply-notification"
-    private let container = CKContainer(identifier: "iCloud.com.leeo.FindMe")
+    /// CKContainer(identifier:) 는 처음 만들 때 메인 스레드를 오래 붙잡아, 실행 직후 워치독에 앱이 죽을 수 있다.
+    /// 쓸 때 메인 밖에서 한 번만 만든다.
+    private var cachedContainer: CKContainer?
+    private func cloudContainer() async -> CKContainer {
+        if let cachedContainer { return cachedContainer }
+        let made = await Task.detached { CKContainer(identifier: "iCloud.com.leeo.FindMe") }.value
+        cachedContainer = made
+        return made
+    }
     private var isRefreshing = false
     private var refreshQueued = false
 
@@ -127,7 +135,7 @@ class NotificationManager: NSObject, ObservableObject {
         isAuthorized = allowed
 
         // 공용 DB 구독은 iCloud에 로그인한 사용자만 만들 수 있다
-        guard (try? await container.accountStatus()) == .available else {
+        guard (try? await cloudContainer().accountStatus()) == .available else {
             doorbellStatus = .noICloud
             return
         }
@@ -190,7 +198,7 @@ class NotificationManager: NSObject, ObservableObject {
         options: CKQuerySubscription.Options,
         info: CKSubscription.NotificationInfo
     ) async throws {
-        let database = container.publicCloudDatabase
+        let database = await cloudContainer().publicCloudDatabase
 
         do {
             let existing = try await database.subscription(for: id)
@@ -233,7 +241,7 @@ class NotificationManager: NSObject, ObservableObject {
 
         // 타임스탬프는 방문자 기기 시계라 여유를 둔다 (중복은 레코드 이름으로 걸러진다)
         let sinceMs = Int64(lastSync.addingTimeInterval(-600).timeIntervalSince1970 * 1000)
-        let database = container.publicCloudDatabase
+        let database = await cloudContainer().publicCloudDatabase
 
         var records: [CKRecord]
         do {
@@ -338,7 +346,7 @@ class NotificationManager: NSObject, ObservableObject {
 
         do {
             // 답장을 바꿔 보낼 수 있게 덮어쓴다
-            let result = try await container.publicCloudDatabase.modifyRecords(
+            let result = try await cloudContainer().publicCloudDatabase.modifyRecords(
                 saving: [record],
                 deleting: [],
                 savePolicy: .allKeys
