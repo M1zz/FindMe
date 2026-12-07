@@ -6,7 +6,8 @@
 //  "링롱 오늘 누가 왔었어" → 오늘 호출을 글로(String). 놓친 호출도 먼저 가져온다.
 //  "링롱으로 지금 나갈게요 답장 보내줘" → 방금 온 호출에 답장(알림의 답장 버튼과 같은 일).
 //  "링롱에서 연구실 초인종 QR 줘" → 그 초인종의 QR 그림(PNG) · 링크. 인쇄 · 공유로 이어진다.
-//  호출 기록과 답장은 방문자 이름이 든 개인 정보라 잠금을 푼 뒤에만 한다.
+//  호출 기록은 방문자 이름이 든 개인 정보라 잠금을 푼 뒤에만 답한다.
+//  답장은 잠금 화면 알림의 답장 버튼과 같아 잠긴 폰에서도 보낸다.
 //
 
 import AppIntents
@@ -76,7 +77,8 @@ enum RingReplyChoice: String, AppEnum {
 struct ReplyToRingIntent: AppIntent {
     static let title: LocalizedStringResource = "Reply to Visitor"
     static let description = IntentDescription("Replies to the latest ring. Visitors see the reply for 10 minutes after ringing.")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+    /// 잠금 화면 알림의 답장 버튼과 같은 일이라 잠긴 폰에서도 보낸다
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "Reply", requestValueDialog: IntentDialog("What should I reply?"))
     var reply: RingReplyChoice
