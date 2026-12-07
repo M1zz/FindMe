@@ -19,6 +19,10 @@ struct ContentView: View {
     @State private var showingOnboarding = false
     /// 안내 마지막 단계에서 [내 초인종 만들기]를 누르면 만들기 화면으로 이어진다
     @State private var startCreatingDoorbell = false
+    /// 새 화면 짜임(문패와 방문록). 기본은 꺼짐 → PlateViews.swift
+    @AppStorage(NewDesign.key) private var newDesign = false
+    /// 새 화면에서는 "누른 초인종" 이 초인종 탭 안에 있다. 답장 알림으로 들어오면 그 목록을 연다.
+    @State private var showVisitedInBells = false
 
     private enum Tab {
         case inbox, doorbells, visited, settings
@@ -26,6 +30,20 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
+            if newDesign {
+                PlateInboxView(onCreateDoorbell: { selectedTab = .doorbells })
+                    .tabItem { Label("띵똥", systemImage: "bell.fill") }
+                    .tag(Tab.inbox)
+                    .badge(notificationManager.unreadCount)
+
+                PlateBellsView(startCreating: $startCreatingDoorbell, showVisited: $showVisitedInBells)
+                    .tabItem { Label("초인종", systemImage: "qrcode") }
+                    .tag(Tab.doorbells)
+
+                SettingsView()
+                    .tabItem { Label("설정", systemImage: "gearshape") }
+                    .tag(Tab.settings)
+            } else {
             NotificationsView(onCreateDoorbell: { selectedTab = .doorbells })
                 .tabItem {
                     Label("띵똥", systemImage: "bell.fill")
@@ -50,6 +68,7 @@ struct ContentView: View {
                     Label("설정", systemImage: "gearshape")
                 }
                 .tag(Tab.settings)
+            }
         }
         // 남의 초인종 QR로 들어왔거나, 기록에서 다시 누르기
         .sheet(item: $dataManager.ringTarget) { target in
@@ -88,6 +107,10 @@ struct ContentView: View {
         .onChange(of: dataManager.ringTarget) { _, target in
             if target != nil { closeOnboarding() }
         }
+        // 스위치를 바꾸면 없는 탭에 서 있지 않게 한다
+        .onChange(of: newDesign) { _, _ in
+            if selectedTab == .visited { selectedTab = .doorbells }
+        }
         .onAppear {
             // 초인종이 하나도 없으면 만드는 것부터 시작한다
             guard !didPickInitialTab else { return }
@@ -108,7 +131,12 @@ struct ContentView: View {
         .onChange(of: notificationManager.showVisitedTab, initial: true) { _, show in
             if show {
                 didPickInitialTab = true
-                selectedTab = .visited
+                if newDesign {
+                    selectedTab = .doorbells
+                    showVisitedInBells = true
+                } else {
+                    selectedTab = .visited
+                }
                 notificationManager.showVisitedTab = false
             }
         }

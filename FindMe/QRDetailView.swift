@@ -11,6 +11,8 @@ struct QRDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     let locationData: LocationData
+    /// 새 화면 짜임: 문패 그림과 단추 하나("문패 인쇄 · 보내기")만 둔다
+    var plain = false
 
     @State private var qrImage: UIImage?
     @State private var copiedURL = false
@@ -24,16 +26,20 @@ struct QRDetailView: View {
                     // QR 코드
                     qrCodeSection
 
-                    // 메모
-                    if !locationData.memo.isEmpty {
-                        memoSection
+                    if plain {
+                        plainActions
+                    } else {
+                        // 메모
+                        if !locationData.memo.isEmpty {
+                            memoSection
+                        }
+
+                        // 공유 옵션
+                        shareOptionsSection
+
+                        // 사용 안내
+                        usageGuideSection
                     }
-
-                    // 공유 옵션
-                    shareOptionsSection
-
-                    // 사용 안내
-                    usageGuideSection
                 }
                 .padding()
             }
@@ -41,7 +47,7 @@ struct QRDetailView: View {
             .task {
                 qrImage = QRGenerator.shared.generateLocationQR(location: locationData, size: 900)
             }
-            .navigationTitle("QR 코드")
+            .navigationTitle(plain ? "" : "QR 코드")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -66,6 +72,49 @@ struct QRDetailView: View {
         .padding(.bottom, 24)
         .background(Color(DoorbellPalette.orange))
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+
+    // MARK: - 새 화면: 단추 하나
+    /// 인쇄 · 사진 저장 · 메시지 · 링크 복사는 시스템 공유 창에서 고른다.
+    private var plainActions: some View {
+        VStack(spacing: 4) {
+            Button {
+                shareDoorSign()
+            } label: {
+                Text("문패 인쇄 · 보내기")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.bell)
+                    .foregroundStyle(Color.onBell)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+
+            if NFCWriter.isAvailable {
+                Button {
+                    if let url = locationData.toAppClipURL() { nfcWriter.write(url) }
+                } label: {
+                    Text("NFC 카드에 넣기")
+                        .font(.body)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+            }
+        }
+    }
+
+    private func shareDoorSign() {
+        guard let image = renderDoorSign(), let url = locationData.toAppClipURL() else { return }
+        let activityVC = UIActivityViewController(activityItems: [image, url], applicationActivities: nil)
+        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let window = windowScene.windows.first else { return }
+        var topVC = window.rootViewController
+        while let presented = topVC?.presentedViewController { topVC = presented }
+        // iPad 에서는 말풍선의 기준 자리가 있어야 한다
+        if let view = topVC?.view {
+            activityVC.popoverPresentationController?.sourceView = view
+            activityVC.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 0, height: 0)
+        }
+        topVC?.present(activityVC, animated: true)
     }
 
     // MARK: - Memo Section

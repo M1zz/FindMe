@@ -18,6 +18,8 @@ struct SettingsView: View {
     @State private var showingDeleteAlert = false
     @State private var testResult: String?
     @State private var isTesting = false
+    /// 새 화면 짜임(문패와 방문록) 미리 써 보기 → PlateViews.swift
+    @AppStorage(NewDesign.key) private var newDesign = false
 
     var body: some View {
         NavigationStack {
@@ -58,7 +60,8 @@ struct SettingsView: View {
                         .font(.body)
                 }
 
-                // App Clip 안내
+                // App Clip 안내 (새 화면에서는 뺀다)
+                if !newDesign {
                 Section {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
@@ -79,6 +82,7 @@ struct SettingsView: View {
                 } header: {
                     Text("기능")
                 }
+                }
 
                 // QR 설정
                 Section {
@@ -96,19 +100,34 @@ struct SettingsView: View {
 
                 // 사용 방법
                 Section {
-                    NavigationLink {
-                        HowToUseView()
-                    } label: {
-                        Label("사용 방법", systemImage: "questionmark.circle")
-                    }
+                    if newDesign {
+                        NavigationLink {
+                            PlateHowToView()
+                        } label: {
+                            Label("쓰는 방법", systemImage: "questionmark.circle")
+                        }
+                    } else {
+                        NavigationLink {
+                            HowToUseView()
+                        } label: {
+                            Label("사용 방법", systemImage: "questionmark.circle")
+                        }
 
-                    NavigationLink {
-                        AppClipSetupGuideView()
-                    } label: {
-                        Label("App Clip 설정 가이드", systemImage: "appclip")
+                        NavigationLink {
+                            AppClipSetupGuideView()
+                        } label: {
+                            Label("App Clip 설정 가이드", systemImage: "appclip")
+                        }
                     }
                 } header: {
                     Text("도움말")
+                }
+
+                // 새 화면 짜임은 원하는 사람만 먼저 써 본다
+                Section {
+                    Toggle("새 화면 미리 써 보기", isOn: $newDesign)
+                } footer: {
+                    Text("탭을 셋으로 줄이고 목록을 간결하게 바꾼 화면입니다. 끄면 지금 화면으로 돌아옵니다.")
                 }
 
                 // 앱 정보
