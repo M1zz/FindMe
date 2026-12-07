@@ -1,0 +1,86 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Who came by today in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 오늘 누가 왔었어"
+          }
+        }
+      }
+    },
+    "Who rang ${applicationName} today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에 오늘 누가 눌렀어"
+          }
+        }
+      }
+    },
+    "Show today's visitors in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 오늘 온 사람 알려줘"
+          }
+        }
+      }
+    },
+    "Reply ${reply} with ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}으로 ${reply} 답장 보내줘"
+          }
+        }
+      }
+    },
+    "Tell the visitor ${reply} with ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}으로 방문자한테 ${reply}라고 해줘"
+          }
+        }
+      }
+    },
+    "Reply to the visitor in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 방문자한테 답장해줘"
+          }
+        }
+      }
+    },
+    "Get the ${doorbell} QR from ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 ${doorbell} QR 줘"
+          }
+        }
+      }
+    },
+    "Get a doorbell QR from ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 초인종 QR 줘"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

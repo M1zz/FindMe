@@ -13,7 +13,7 @@ import CloudKit
 @main
 struct FindMeApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    @StateObject private var dataManager = DataManager()
+    @StateObject private var dataManager = DataManager.shared
     @StateObject private var notificationManager = NotificationManager.shared
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     

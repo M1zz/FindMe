@@ -21,6 +21,8 @@
 		AA0001013 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002013 /* Preview Assets.xcassets */; };
 		AA0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
 		AA0001018 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
+		AA0001901 /* RingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002901 /* RingIntents.swift */; };
+		AA0001902 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002902 /* AppShortcuts.xcstrings */; };
 		AA0001014 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002016 /* NotificationManager.swift */; };
 		AA0001015 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002017 /* NotificationsView.swift */; };
 		AA0001016 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
@@ -63,6 +65,8 @@
 
 /* Begin PBXFileReference section */
 		AA0002019 /* dingdong.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dingdong.caf; sourceTree = "<group>"; };
+		AA0002901 /* RingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingIntents.swift; sourceTree = "<group>"; };
+		AA0002902 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
 		AA0002099 /* PlateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateViews.swift; sourceTree = "<group>"; };
@@ -134,6 +138,7 @@
 				AA0002007 /* SettingsView.swift */,
 				AA0002008 /* DataManager.swift */,
 				AA0002016 /* NotificationManager.swift */,
+				AA0002901 /* RingIntents.swift */,
 				AA0002017 /* NotificationsView.swift */,
 				AA0002021 /* VisitedDoorbellsView.swift */,
 				AA0002099 /* PlateViews.swift */,
@@ -142,6 +147,7 @@
 				AA0002014 /* Info.plist */,
 				AA0002019 /* dingdong.caf */,
 				AA0002020 /* Localizable.xcstrings */,
+				AA0002902 /* AppShortcuts.xcstrings */,
 				AA0008005 /* Preview Content */,
 			);
 			path = FindMe;
@@ -272,6 +278,7 @@
 				AA0001013 /* Preview Assets.xcassets in Resources */,
 				AA0001017 /* dingdong.caf in Resources */,
 				AA0001018 /* Localizable.xcstrings in Resources */,
+				AA0001902 /* AppShortcuts.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -301,6 +308,7 @@
 				AA0001010 /* SharedModels.swift in Sources */,
 				AA0001011 /* QRGenerator.swift in Sources */,
 				AA0001014 /* NotificationManager.swift in Sources */,
+				AA0001901 /* RingIntents.swift in Sources */,
 				AA0001015 /* NotificationsView.swift in Sources */,
 				AA0001016 /* NotificationService.swift in Sources */,
 				AA0001019 /* ClipContentView.swift in Sources */,

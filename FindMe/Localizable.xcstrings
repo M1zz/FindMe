@@ -72,6 +72,284 @@
           }
         }
       }
+    },
+    "Today's Visitors": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 온 사람"
+          }
+        }
+      }
+    },
+    "Tells who rang your doorbells today, newest first.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 내 초인종을 누른 사람을 최근 순으로 알려 줍니다."
+          }
+        }
+      }
+    },
+    "No one rang today.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘은 아무도 누르지 않았어요."
+          }
+        }
+      }
+    },
+    "%lld rings today. The last was %@ at %@, %@.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ring today. It was %@ at %@, %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rings today. The last was %@ at %@, %@."
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %1$lld번 울렸어요. 마지막은 %4$@, %3$@ · %2$@."
+          }
+        }
+      }
+    },
+    "Someone": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "익명"
+          }
+        }
+      }
+    },
+    "Reply": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "답장"
+          }
+        }
+      }
+    },
+    "I'm coming out": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 나갈게요"
+          }
+        }
+      }
+    },
+    "Free in 30 minutes": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30분 후에 가능해요"
+          }
+        }
+      }
+    },
+    "Busy right now": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 바빠요"
+          }
+        }
+      }
+    },
+    "Free to talk": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연락 가능해요"
+          }
+        }
+      }
+    },
+    "Leave it at the door": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문 앞에 두고 가세요"
+          }
+        }
+      }
+    },
+    "Reply to Visitor": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방문자에게 답장"
+          }
+        }
+      }
+    },
+    "Replies to the latest ring. Visitors see the reply for 10 minutes after ringing.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 최근 호출에 답장합니다. 방문자는 누른 뒤 10분 동안 답장을 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "What should I reply?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뭐라고 답장할까요?"
+          }
+        }
+      }
+    },
+    "Reply ${reply} to the latest visitor": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 방문자에게 ${reply} 답장"
+          }
+        }
+      }
+    },
+    "Replied to %@: %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "답장했어요. %2$@ (%1$@)"
+          }
+        }
+      }
+    },
+    "Doorbell": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초인종"
+          }
+        }
+      }
+    },
+    "Get Doorbell QR": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초인종 QR 받기"
+          }
+        }
+      }
+    },
+    "Gives the QR image of one of your doorbells, ready to print or share.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 초인종의 QR 그림을 줍니다. 바로 인쇄하거나 보낼 수 있어요."
+          }
+        }
+      }
+    },
+    "Which doorbell?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어느 초인종이요?"
+          }
+        }
+      }
+    },
+    "QR for ${doorbell}": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${doorbell} QR"
+          }
+        }
+      }
+    },
+    "Here's the QR for %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 초인종 QR이에요."
+          }
+        }
+      }
+    },
+    "There's no ring to reply to. You can reply within 10 minutes of a ring.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "답장할 호출이 없어요. 호출이 온 뒤 10분 안에만 답장할 수 있어요."
+          }
+        }
+      }
+    },
+    "Couldn't send the reply. Check your internet and iCloud.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "답장을 보내지 못했어요. 인터넷과 iCloud를 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Couldn't make that QR. Check the doorbell in the app.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR을 만들지 못했어요. 앱에서 초인종을 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Doorbell QR": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초인종 QR"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

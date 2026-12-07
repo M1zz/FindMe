@@ -9,6 +9,9 @@ import Foundation
 
 @MainActor
 class DataManager: ObservableObject {
+    /// 앱과 Siri · 단축어가 같은 저장소를 쓴다
+    static let shared = DataManager()
+
     @Published var savedLocations: [SavedLocation] = []
     @Published var currentLocation: LocationData?
     @Published var settings: AppSettings = AppSettings()
