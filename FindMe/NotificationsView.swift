@@ -32,7 +32,7 @@ struct NotificationsView: View {
                         Button("지우기") {
                             showingClearAlert = true
                         }
-                        .foregroundStyle(.red)
+                        .foregroundStyle(Color.warn)
                     }
                 }
             }
@@ -80,8 +80,8 @@ struct NotificationsView: View {
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.blue)
-                            .foregroundStyle(.white)
+                            .background(Color.bell)
+                            .foregroundStyle(Color.onBell)
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                 } else {

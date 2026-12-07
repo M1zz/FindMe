@@ -79,8 +79,8 @@ struct SavedLocationsView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.blue)
-                    .foregroundStyle(.white)
+                    .background(Color.bell)
+                    .foregroundStyle(Color.onBell)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
             }
         }
@@ -105,7 +105,7 @@ struct SavedLocationsView: View {
                             } label: {
                                 Image(systemName: "star.slash")
                             }
-                            .tint(.yellow)
+                            .tint(Color.brass)
                         }
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
@@ -131,7 +131,7 @@ struct SavedLocationsView: View {
                             } label: {
                                 Image(systemName: "star.fill")
                             }
-                            .tint(.yellow)
+                            .tint(Color.brass)
                         }
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
@@ -159,12 +159,12 @@ struct LocationRow: View {
                 // 아이콘
                 ZStack {
                     Circle()
-                        .fill(Color.blue.opacity(0.1))
+                        .fill(Color.bell.opacity(0.12))
                         .frame(width: 44, height: 44)
 
                     Image(systemName: "bell.fill")
                         .font(.title3)
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(Color.bell)
                 }
 
                 // 정보
@@ -178,7 +178,7 @@ struct LocationRow: View {
                         if location.isFavorite {
                             Image(systemName: "star.fill")
                                 .font(.caption)
-                                .foregroundStyle(.yellow)
+                                .foregroundStyle(Color.star)
                         }
                     }
 
@@ -197,10 +197,11 @@ struct LocationRow: View {
                 Spacer()
 
                 Image(systemName: "qrcode")
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(Color.bell)
             }
             .padding(.vertical, 4)
         }
+        .tint(.primary) // 줄 글자는 앱 색이 아닌 기본 글자색으로
     }
 }
 

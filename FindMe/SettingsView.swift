@@ -64,7 +64,7 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "appclip")
                                 .font(.title)
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(Color.bell)
 
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("App Clip 지원")
@@ -213,19 +213,19 @@ struct HowToUseView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "1.circle.fill")
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(Color.bell)
                             Text("카메라로 QR 스캔")
                         }
 
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "2.circle.fill")
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(Color.bell)
                             Text("App Clip 카드가 나타남")
                         }
 
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "3.circle.fill")
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(Color.bell)
                             Text("탭하면 바로 메모를 확인!")
                         }
                     }
@@ -233,7 +233,7 @@ struct HowToUseView: View {
 
                     Text("앱 설치 없이 바로 사용 가능")
                         .font(.caption)
-                        .foregroundStyle(.green)
+                        .foregroundStyle(Color.ready)
                         .padding(.top, 8)
                 }
             }
@@ -254,9 +254,9 @@ struct StepView: View {
         HStack(alignment: .top, spacing: 16) {
             Text("\(number)")
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.onBell)
                 .frame(width: 28, height: 28)
-                .background(Color.blue)
+                .background(Color.bell)
                 .clipShape(Circle())
 
             VStack(alignment: .leading, spacing: 4) {
@@ -282,7 +282,7 @@ struct TipView: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.bell)
                 .frame(width: 28)
 
             VStack(alignment: .leading, spacing: 4) {
@@ -314,19 +314,19 @@ struct AppClipSetupGuideView: View {
 
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(Color.ready)
                         Text("10MB 미만의 작은 크기")
                     }
 
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(Color.ready)
                         Text("QR, NFC, 링크로 실행")
                     }
 
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(Color.ready)
                         Text("설치 없이 즉시 사용")
                     }
                 }

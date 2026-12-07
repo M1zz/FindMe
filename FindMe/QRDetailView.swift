@@ -94,7 +94,7 @@ struct QRDetailView: View {
                 ShareOptionButton(
                     icon: "square.and.arrow.down",
                     title: "이미지 저장",
-                    color: .blue
+                    color: .bell
                 ) {
                     saveQRImage()
                 }
@@ -103,7 +103,7 @@ struct QRDetailView: View {
                 ShareOptionButton(
                     icon: "square.and.arrow.up",
                     title: "공유",
-                    color: .green
+                    color: .ready
                 ) {
                     shareQR()
                 }
@@ -112,7 +112,7 @@ struct QRDetailView: View {
                 ShareOptionButton(
                     icon: "door.left.hand.closed",
                     title: "문패 저장",
-                    color: .orange
+                    color: .brass
                 ) {
                     saveDoorSign()
                 }
@@ -153,7 +153,7 @@ struct QRDetailView: View {
             if savedToPhotos {
                 Text("사진에 저장되었습니다")
                     .font(.body)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(Color.ready)
             }
         }
         .padding()
@@ -403,9 +403,9 @@ struct GuideRow: View {
             Text("\(number)")
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.onBell)
                 .frame(width: 20, height: 20)
-                .background(Color.blue)
+                .background(Color.bell)
                 .clipShape(Circle())
 
             Text(text)

@@ -154,7 +154,8 @@ struct DoorbellStatusCard: View {
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .background(Color.orange.opacity(0.15))
+                    .foregroundStyle(Color.warn)
+                    .background(Color.warn.opacity(0.12))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         case .failed:
@@ -165,7 +166,8 @@ struct DoorbellStatusCard: View {
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .background(Color.red.opacity(0.1))
+                    .foregroundStyle(Color.warn)
+                    .background(Color.warn.opacity(0.12))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }
@@ -184,9 +186,8 @@ struct DoorbellStatusCard: View {
     private var color: Color {
         switch notificationManager.doorbellStatus {
         case .checking: return .secondary
-        case .ready: return .green
-        case .notificationsOff, .noICloud: return .orange
-        case .failed: return .red
+        case .ready: return .ready
+        case .notificationsOff, .noICloud, .failed: return .warn
         }
     }
 
