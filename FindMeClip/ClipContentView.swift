@@ -23,6 +23,8 @@ struct ClipContentView: View {
 
     @State private var phase: RingPhase = .idle
     @State private var reply: RingReply?
+    /// 답장을 기다리는 중인 호출. 기다림이 끝나면(3분) 비운다.
+    @State private var waitingRingID: String?
     @State private var cooldownEnd: Date = .distantPast
     @State private var loadTimedOut = false
     @State private var showingAppStoreOverlay = false
@@ -43,6 +45,10 @@ struct ClipContentView: View {
     private var sentRingID: String? {
         if case .sent(let ringID) = phase { return ringID }
         return nil
+    }
+
+    private var isWaitingForReply: Bool {
+        sentRingID != nil && waitingRingID == sentRingID
     }
 
     var body: some View {
@@ -157,12 +163,8 @@ struct ClipContentView: View {
         let owner = data.ownerName.isEmpty ? "상대방" : data.ownerName
 
         if let reply {
-            statusBox(
-                icon: "bubble.left.fill",
-                color: Color(DoorbellPalette.orange),
-                title: reply.text,
-                message: "\(owner)님이 답장을 보냈어요"
-            )
+            ReplyBubble(text: reply.text, owner: owner)
+                .transition(.scale(scale: 0.5, anchor: .topLeading).combined(with: .opacity))
         } else {
             switch phase {
             case .idle, .sending:
@@ -172,8 +174,14 @@ struct ClipContentView: View {
                     icon: "checkmark.circle.fill",
                     color: .green,
                     title: "띵똥! 호출했어요",
-                    message: "\(owner)님에게 알림을 보냈어요. 잠시만 기다려주세요."
+                    message: isWaitingForReply
+                        ? "\(owner)님에게 알림을 보냈어요. 답장이 오면 여기에 바로 보여요."
+                        : "\(owner)님에게 알림을 보냈어요."
                 )
+                if isWaitingForReply {
+                    WaitingBubble(owner: owner)
+                        .transition(.scale(scale: 0.5, anchor: .topLeading).combined(with: .opacity))
+                }
             case .failed:
                 statusBox(
                     icon: "exclamationmark.triangle.fill",
@@ -306,13 +314,21 @@ struct ClipContentView: View {
     private func waitForReply() async {
         guard let ringID = sentRingID else { return }
 
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { waitingRingID = ringID }
+        defer {
+            // 다시 눌러 새 기다림이 시작됐으면 그쪽 것을 건드리지 않는다
+            if waitingRingID == ringID { withAnimation { waitingRingID = nil } }
+        }
+
         for _ in 0..<60 {
             try? await Task.sleep(for: .seconds(3))
             if Task.isCancelled { return }
 
             if let received = try? await NotificationService.fetchReply(ringID: ringID) {
-                withAnimation { reply = received }
+                // 기다리던 말풍선이 그 자리에서 답장으로 튀어 오른다
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { reply = received }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
+                UIAccessibility.post(notification: .announcement, argument: "답장이 왔어요. \(received.text)")
                 return
             }
         }
@@ -334,6 +350,89 @@ struct ClipContentView: View {
         let lastRingAt = Date(timeIntervalSince1970: defaults.double(forKey: Self.lastRingAtKey))
         let end = lastRingAt.addingTimeInterval(Self.cooldown)
         if end > cooldownEnd { cooldownEnd = end }
+    }
+}
+
+// MARK: - Reply Bubbles
+
+/// 답장을 기다리는 동안: 상대가 쓰고 있는 듯한 점 세 개
+private struct WaitingBubble: View {
+    let owner: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            TypingDots()
+            Text("\(owner)님의 답장을 기다리는 중")
+                .font(.body)
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.systemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct TypingDots: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var up = false
+
+    var body: some View {
+        HStack(spacing: 5) {
+            ForEach(0..<3, id: \.self) { index in
+                Circle()
+                    .fill(Color(DoorbellPalette.orange))
+                    .frame(width: 9, height: 9)
+                    .offset(y: up ? -4 : 3)
+                    .opacity(up ? 1 : 0.4)
+                    .animation(
+                        reduceMotion ? nil : .easeInOut(duration: 0.5).repeatForever().delay(Double(index) * 0.16),
+                        value: up
+                    )
+            }
+        }
+        .onAppear { up = true }
+        .accessibilityHidden(true)
+    }
+}
+
+/// 도착한 답장: 주황 말풍선이 튀어 오르고, 테두리가 세 번 퍼져 나간다
+private struct ReplyBubble: View {
+    let text: String
+    let owner: String
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var rippled = false
+
+    private let shape = RoundedRectangle(cornerRadius: 22)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label("\(owner)님의 답장", systemImage: "bubble.left.fill")
+                .font(.body.weight(.semibold))
+            Text(text)
+                .font(.title.weight(.bold))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(.white)
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(DoorbellPalette.orange), in: shape)
+        .background {
+            shape
+                .stroke(Color(DoorbellPalette.orange), lineWidth: 4)
+                .scaleEffect(x: rippled ? 1.06 : 1, y: rippled ? 1.3 : 1)
+                .opacity(rippled ? 0 : 0.9)
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeOut(duration: 1).delay(0.25).repeatCount(3, autoreverses: false)) {
+                rippled = true
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
