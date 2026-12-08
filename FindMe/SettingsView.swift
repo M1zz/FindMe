@@ -7,6 +7,7 @@
 
 import SwiftUI
 import StoreKit
+import AppIntents
 
 struct SettingsView: View {
     @EnvironmentObject var dataManager: DataManager
@@ -123,6 +124,20 @@ struct SettingsView: View {
                     Text("도움말")
                 }
 
+                // Siri와 단축어 — 앱을 열지 않고 할 수 있는 말
+                Section {
+                    ForEach(Self.siriPhrases.indices, id: \.self) { index in
+                        Label(Self.siriPhrases[index], systemImage: "waveform")
+                    }
+                    ShortcutsLink()
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
+                } header: {
+                    Text("Siri와 단축어")
+                } footer: {
+                    Text("앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.")
+                }
+
                 // 새 화면 짜임은 원하는 사람만 먼저 써 본다
                 Section {
                     Toggle("새 화면 미리 써 보기", isOn: $newDesign)
@@ -181,6 +196,13 @@ struct SettingsView: View {
 }
 
 extension SettingsView {
+    /// Siri 에게 할 수 있는 말 (→ RingIntents.swift 의 RingShortcuts 한국어 문구)
+    static let siriPhrases: [LocalizedStringKey] = [
+        "“링롱 오늘 누가 왔었어”",
+        "“링롱에서 방문자한테 답장해줘”",
+        "“링롱에서 초인종 QR 줘”"
+    ]
+
     private func runTest() {
         isTesting = true
         testResult = nil

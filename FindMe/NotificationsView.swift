@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AppIntents
 
 struct NotificationsView: View {
     @EnvironmentObject var notificationManager: NotificationManager
@@ -15,6 +16,7 @@ struct NotificationsView: View {
     var onCreateDoorbell: () -> Void = {}
 
     @State private var showingClearAlert = false
+    @AppStorage(RingSiriTip.key) private var showsSiriTip = true
     
     var body: some View {
         NavigationStack {
@@ -103,6 +105,15 @@ struct NotificationsView: View {
             Section {
                 DoorbellStatusCard()
                     .listRowInsets(EdgeInsets())
+            }
+
+            // Siri 에게 오늘 온 사람을 물을 수 있다고 한 번 알린다
+            if showsSiriTip {
+                Section {
+                    SiriTipView(intent: TodayRingsIntent(), isVisible: $showsSiriTip)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
             }
 
             // 오늘

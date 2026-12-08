@@ -11,6 +11,7 @@
 //
 
 import SwiftUI
+import AppIntents
 
 enum NewDesign {
     /// 켜면 새 화면 짜임. 기본은 꺼짐.
@@ -26,6 +27,7 @@ struct PlateInboxView: View {
     var onCreateDoorbell: () -> Void = {}
 
     @State private var showingClearAlert = false
+    @AppStorage(RingSiriTip.key) private var showsSiriTip = true
 
     private struct Day: Identifiable {
         let id: Date
@@ -60,6 +62,13 @@ struct PlateInboxView: View {
                         }
                     }
                 } else {
+                    // Siri 에게 오늘 온 사람을 물을 수 있다고 한 번 알린다
+                    if showsSiriTip {
+                        Section {
+                            SiriTipView(intent: TodayRingsIntent(), isVisible: $showsSiriTip)
+                                .listRowSeparator(.hidden)
+                        }
+                    }
                     ForEach(days) { day in
                         Section(dayTitle(day.id)) {
                             ForEach(day.rings) { PlateRingRow(notification: $0) }

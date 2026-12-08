@@ -227,3 +227,12 @@ struct RingShortcuts: AppShortcutsProvider {
         )
     }
 }
+
+// MARK: - 첫 소개
+
+/// 띵똥 목록 위에 '오늘 누가 왔었어'를 Siri 에게 물을 수 있다고 한 번 알린다.
+/// 호출이 한 번이라도 온 뒤에만 보이므로 첫 실행 안내와 겹치지 않는다. 닫으면 다시 뜨지 않는다.
+enum RingSiriTip {
+    static let key = "siriTip.todayRings"
+}
+
