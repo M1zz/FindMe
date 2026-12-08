@@ -1,0 +1,9 @@
+{
+  "features": [
+    { "id": "qr-open", "title": "초인종 QR을 찍으면 띵똥 화면이 열린다" },
+    { "id": "ring-push", "title": "띵똥을 누르면 주인 폰에 알림이 온다" },
+    { "id": "reply", "title": "주인이 답장하면 방문자 화면에 답장이 나타난다" },
+    { "id": "make-qr", "title": "앱에서 내 초인종 QR을 만들고 저장할 수 있다" },
+    { "id": "history", "title": "누가 왔었는지 앱의 목록에 남는다" }
+  ]
+}
