@@ -74,6 +74,10 @@ class NotificationManager: NSObject, ObservableObject {
 
     // MARK: - Request Permission
     func requestPermission() async -> Bool {
+        #if DEBUG
+        // 스토어 스크린샷: 권한 팝업이 화면을 가리지 않게 묻지 않는다. 출시 빌드에는 없다.
+        if ScreenshotScene.current != nil { return true }
+        #endif
         // 구독 푸시(백그라운드 갱신)는 알림 권한과 무관하게 등록해 둔다
         UIApplication.shared.registerForRemoteNotifications()
 
@@ -115,6 +119,10 @@ class NotificationManager: NSObject, ObservableObject {
     /// 띵똥을 받을 수 있는 상태인지 점검하고, 구독을 맞추고, 놓친 호출을 가져온다.
     /// 앱 실행 시와 포그라운드로 돌아올 때마다 부른다.
     func refreshDoorbell() async {
+        #if DEBUG
+        // 스토어 스크린샷: 시뮬레이터에는 iCloud 가 없으니 준비된 상태로 보인다. 출시 빌드에는 없다.
+        if ScreenshotScene.current != nil { doorbellStatus = .ready; return }
+        #endif
         guard !ownerID.isEmpty else { return }
         // 점검 도중에 권한이 바뀔 수 있으므로(첫 실행의 권한 팝업) 버리지 않고 한 번 더 돈다
         if isRefreshing {

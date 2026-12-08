@@ -115,6 +115,19 @@ struct ContentView: View {
             // 초인종이 하나도 없으면 만드는 것부터 시작한다
             guard !didPickInitialTab else { return }
             didPickInitialTab = true
+            #if DEBUG
+            // 스토어 스크린샷: `-ScreenshotScene inbox|bells|qr|visited|ring`. 출시 빌드에는 없다.
+            if let scene = ScreenshotScene.current {
+                switch scene {
+                case "bells", "qr": selectedTab = .doorbells
+                case "visited": selectedTab = .visited
+                case "ring":
+                    if let bell = dataManager.visitedDoorbells.first { dataManager.ringTarget = RingTarget(data: bell.data) }
+                default: selectedTab = .inbox
+                }
+                return
+            }
+            #endif
             if dataManager.savedLocations.isEmpty, dataManager.visitedDoorbells.isEmpty {
                 selectedTab = .doorbells
             }
@@ -164,3 +177,14 @@ struct ContentView: View {
         .environmentObject(DataManager())
         .environmentObject(NotificationManager.shared)
 }
+
+#if DEBUG
+/// 스토어 스크린샷을 찍을 때 고르는 장면 (`scripts/capture_screenshots.sh`). 출시 빌드에는 없다.
+enum ScreenshotScene {
+    static var current: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-ScreenshotScene"), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+}
+#endif

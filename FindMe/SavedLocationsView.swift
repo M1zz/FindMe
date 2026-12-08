@@ -52,6 +52,12 @@ struct SavedLocationsView: View {
                 startCreating = false
                 showingEditor = true
             }
+            #if DEBUG
+            // 스토어 스크린샷: `-ScreenshotScene qr` 이면 첫 초인종의 QR · 문패 화면을 연다. 출시 빌드에는 없다.
+            .onAppear {
+                if ScreenshotScene.current == "qr" { selectedLocation = dataManager.savedLocations.first }
+            }
+            #endif
         }
     }
 
