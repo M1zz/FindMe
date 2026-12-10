@@ -171,7 +171,8 @@ class NotificationManager: NSObject, ObservableObject {
         info.alertLocalizationArgs = ["viewerName"]
         info.soundName = Self.ringSound
         info.category = Self.ringCategory
-        info.shouldSendContentAvailable = true
+        // content-available 을 실으면 CloudKit 이 낮은 우선순위로 보내 늦거나 조용히 올 수 있다.
+        // 놓친 호출은 앱을 열 때 fetchMissedRings 가, 앱을 보고 있을 때는 willPresent 가 기록에 넣는다.
         info.desiredKeys = ["locationName", "viewerName", "timestamp"]
 
         try await ensureSubscription(
@@ -189,7 +190,6 @@ class NotificationManager: NSObject, ObservableObject {
         info.alertLocalizationKey = Self.replyBodyKey
         info.alertLocalizationArgs = ["viewerName", "locationName"]
         info.soundName = "default"
-        info.shouldSendContentAvailable = true
 
         try await ensureSubscription(
             id: replySubscriptionID,
@@ -216,7 +216,8 @@ class NotificationManager: NSObject, ObservableObject {
                current.titleLocalizationKey == info.titleLocalizationKey,
                current.alertLocalizationKey == info.alertLocalizationKey,
                current.soundName == info.soundName,
-               current.category == info.category {
+               current.category == info.category,
+               current.shouldSendContentAvailable == info.shouldSendContentAvailable {
                 return
             }
             // ownerID가 다르거나 예전 형식의 구독 → 지우고 다시 만든다

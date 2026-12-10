@@ -7,6 +7,7 @@
 
 import SwiftUI
 import StoreKit
+import AVFoundation
 
 struct ClipContentView: View {
     @Binding var locationData: LocationData?
@@ -284,12 +285,25 @@ struct ClipContentView: View {
     }
 
     // MARK: - Ring
+    /// 누르는 사람 폰에서 나는 띵똥. 무음 스위치를 켜 두었으면 진동만 난다.
+    private static let dingdong: AVAudioPlayer? = {
+        guard let url = Bundle.main.url(forResource: "dingdong", withExtension: "caf") else { return nil }
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        let player = try? AVAudioPlayer(contentsOf: url)
+        player?.prepareToPlay()
+        return player
+    }()
+
     private func ring(_ data: LocationData) {
         guard phase != .sending, cooldownEnd <= Date() else { return }
 
         nameFocused = false
         reply = nil
         phase = .sending
+        // 진짜 초인종처럼 누르는 순간 띵똥이 울린다
+        Self.dingdong?.currentTime = 0
+        Self.dingdong?.play()
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
 
         Task {
             do {

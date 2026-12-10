@@ -35,6 +35,7 @@
 		BB0001003 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010 /* SharedModels.swift */; };
 		BB0001004 /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002011 /* QRGenerator.swift */; };
 		BB0001005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0002005 /* Assets.xcassets */; };
+		BB0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
 		BB0001006 /* FindMeClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = BB0003001 /* FindMeClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BB0001007 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
 /* End PBXBuildFile section */
@@ -287,6 +288,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BB0001005 /* Assets.xcassets in Resources */,
+				BB0001017 /* dingdong.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
