@@ -57,7 +57,7 @@ struct SettingsView: View {
                 } header: {
                     Text("초인종 점검")
                 } footer: {
-                    Text("이 기기로 시험 띵똥을 한 번 보냅니다. 몇 초 안에 알림이 울리면 정상입니다.")
+                    Text("방문자가 누른 것과 똑같은 띵똥을 이 기기로 보내고, 알림이 실제로 도착하는지 확인합니다. 기록에는 남지 않습니다.")
                         .font(.body)
                 }
 
@@ -206,12 +206,18 @@ extension SettingsView {
     private func runTest() {
         isTesting = true
         testResult = nil
+        let place = dataManager.savedLocations.first?.data.name ?? ""
         Task {
-            let success = await notificationManager.sendTestRing()
+            let result = await notificationManager.sendTestRing(placeName: place.isEmpty ? "초인종" : place)
             isTesting = false
-            testResult = success
-                ? "보냈어요. 곧 알림이 울립니다."
-                : "보내지 못했어요. 네트워크 연결을 확인해주세요."
+            testResult = switch result {
+            case .arrived: "알림이 잘 도착했어요. 문 앞에서 눌러도 똑같이 울립니다."
+            case .notReady(.notificationsOff): "알림이 꺼져 있어요. 설정 앱 ▸ 링롱 ▸ 알림을 켜 주세요."
+            case .notReady(.noICloud): "iCloud에 로그인해야 띵똥을 받을 수 있어요."
+            case .notReady: "초인종을 연결하지 못했어요. 잠시 후 다시 점검해 주세요."
+            case .sendFailed: "보내지 못했어요. 네트워크 연결을 확인해 주세요."
+            case .noPush: "보냈지만 20초 안에 알림이 오지 않았어요. 집중 모드와 설정 앱 ▸ 링롱 ▸ 알림을 확인해 주세요."
+            }
         }
     }
 }

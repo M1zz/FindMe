@@ -169,7 +169,7 @@ struct DoorbellQRIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> & ProvidesDialog {
         guard let saved = DataManager.shared.savedLocations.first(where: { $0.id == doorbell.id }),
-              let image = QRGenerator.shared.generateLocationQR(location: saved.data, size: 1024),
+              let image = DoorSignView.image(for: saved.data),
               let png = image.pngData() else {
             throw RingIntentError.noQR
         }

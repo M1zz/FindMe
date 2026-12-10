@@ -72,12 +72,13 @@ struct NotificationService {
         ownerID: String,
         locationName: String,
         viewerName: String = "",
-        replyTo visitorID: String? = nil
+        replyTo visitorID: String? = nil,
+        recordPrefix: String = ""
     ) async throws -> String {
         guard !ownerID.isEmpty else { throw RingError.missingOwner }
 
         // 앱에서 누른 호출은 답장 푸시를 받을 수 있게 방문자 ID를 레코드 이름에 실어 보낸다
-        var ringID = UUID().uuidString
+        var ringID = recordPrefix + UUID().uuidString
         if let visitorID, !visitorID.isEmpty { ringID += "~\(visitorID)" }
         let timestamp = Int64(Date().timeIntervalSince1970 * 1000)
         let trimmedName = viewerName.trimmingCharacters(in: .whitespacesAndNewlines)

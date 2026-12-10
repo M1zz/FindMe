@@ -97,6 +97,8 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
         // 앱을 보고 있을 때도 띵똥 배너와 소리를 낸다
+        let userInfo = notification.request.content.userInfo
+        Task { @MainActor in NotificationManager.shared.handleCloudKitNotification(userInfo: userInfo) }
         completionHandler([.banner, .list, .sound])
     }
 

@@ -301,6 +301,11 @@ class NotificationManager: NSObject, ObservableObject {
             return nil
         }
 
+        if recordName.hasPrefix(Self.checkPrefix) {
+            arrivedChecks.insert(recordName)
+            return nil
+        }
+
         let fields = notification.recordFields
         ingest(
             recordName: recordName,
@@ -317,7 +322,8 @@ class NotificationManager: NSObject, ObservableObject {
     }
 
     private func ingest(recordName: String, locationName: String?, viewerName: String?, timestampMs: Int64?) {
-        guard !viewNotifications.contains(where: { $0.recordName == recordName }) else { return }
+        guard !recordName.hasPrefix(Self.checkPrefix),
+              !viewNotifications.contains(where: { $0.recordName == recordName }) else { return }
 
         // 방문자 기기 시계가 앞서 있어도 미래 시각으로 기록하지 않는다
         let ringDate = timestampMs.map { Date(timeIntervalSince1970: TimeInterval($0) / 1000) } ?? Date()
@@ -386,19 +392,44 @@ class NotificationManager: NSObject, ObservableObject {
     }
 
     // MARK: - Test Ring
-    /// 방문자와 똑같은 경로로 나에게 띵똥을 보낸다. 몇 초 안에 푸시가 와야 정상.
-    func sendTestRing() async -> Bool {
+    /// 점검 띵똥의 레코드 이름 앞머리. 호출 기록에는 남기지 않고 도착 확인에만 쓴다.
+    private static let checkPrefix = "check-"
+    /// 이 기기에 실제로 도착한 점검 띵똥
+    private var arrivedChecks: Set<String> = []
+
+    enum TestRingResult {
+        case arrived
+        case notReady(DoorbellStatus)
+        case sendFailed
+        case noPush
+    }
+
+    /// 방문자와 똑같은 경로로 나에게 띵똥을 보내고, 푸시가 이 기기에 실제로 도착하는지까지 본다.
+    /// 알림 문구도 실제 호출과 같다 ("띵똥! 현관 / 방문자: 익명").
+    func sendTestRing(placeName: String) async -> TestRingResult {
+        // 구독이 빠져 있었다면 여기서 다시 만든다
+        await refreshDoorbell()
+        while isRefreshing { try? await Task.sleep(for: .milliseconds(200)) }
+        guard doorbellStatus == .ready else { return .notReady(doorbellStatus) }
+
+        let ringID: String
         do {
-            try await NotificationService.notifyOwner(
+            ringID = try await NotificationService.notifyOwner(
                 ownerID: ownerID,
-                locationName: "테스트",
-                viewerName: "링롱 테스트"
+                locationName: placeName,
+                recordPrefix: Self.checkPrefix
             )
-            return true
         } catch {
-            print("[RING] 테스트 띵똥 실패: \(error.localizedDescription)")
-            return false
+            print("[RING] 점검 띵똥 실패: \(error.localizedDescription)")
+            return .sendFailed
         }
+
+        // 보통 몇 초 안에 온다. 20초를 넘기면 이 기기까지 오는 길에 문제가 있다.
+        for _ in 0..<40 {
+            if arrivedChecks.contains(ringID) { return .arrived }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+        return .noPush
     }
 
     // MARK: - Read State

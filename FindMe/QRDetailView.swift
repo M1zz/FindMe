@@ -138,32 +138,23 @@ struct QRDetailView: View {
                 .font(.headline)
 
             // 버튼 그리드
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                // QR 이미지 저장
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 12) {
+                // 문패 카드 이미지 저장
                 ShareOptionButton(
                     icon: "square.and.arrow.down",
                     title: "이미지 저장",
                     color: .bell
                 ) {
-                    saveQRImage()
+                    saveDoorSign()
                 }
 
-                // 공유
+                // 문패 카드 + 링크 공유
                 ShareOptionButton(
                     icon: "square.and.arrow.up",
                     title: "공유",
                     color: .ready
                 ) {
-                    shareQR()
-                }
-
-                // 문에 붙일 문패 이미지 저장
-                ShareOptionButton(
-                    icon: "door.left.hand.closed",
-                    title: "문패 저장",
-                    color: .brass
-                ) {
-                    saveDoorSign()
+                    shareDoorSign()
                 }
 
                 // 문패 인쇄
@@ -249,29 +240,9 @@ struct QRDetailView: View {
         }
     }
 
-    private func saveQRImage() {
-        if let image = QRGenerator.shared.generateLocationQR(location: locationData, size: 600) {
-            UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-
-            withAnimation { savedToPhotos = true }
-
-            let generator = UINotificationFeedbackGenerator()
-            generator.notificationOccurred(.success)
-
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                withAnimation { savedToPhotos = false }
-            }
-        }
-    }
-
     // MARK: - Door Sign (문에 붙이는 안내문)
     private func renderDoorSign() -> UIImage? {
-        guard let qrImage = QRGenerator.shared.generateLocationQR(location: locationData, size: 900) else {
-            return nil
-        }
-        let renderer = ImageRenderer(content: DoorSignView(locationData: locationData, qrImage: qrImage))
-        renderer.scale = 3
-        return renderer.uiImage
+        DoorSignView.image(for: locationData)
     }
 
     private func saveDoorSign() {
@@ -299,37 +270,6 @@ struct QRDetailView: View {
         controller.present(animated: true)
     }
 
-    private func shareQR() {
-        guard let image = QRGenerator.shared.generateLocationQR(location: locationData, size: 600),
-              let url = locationData.toAppClipURL() else { return }
-
-        let text = """
-        메모를 확인하세요!
-
-        \(locationData.name.isEmpty ? "메모" : locationData.name)
-        \(locationData.memo.isEmpty ? "" : "메모: \(locationData.memo)")
-
-        \(url.absoluteString)
-        """
-
-        let activityVC = UIActivityViewController(
-            activityItems: [text, image],
-            applicationActivities: nil
-        )
-
-        // iPad 지원
-        activityVC.popoverPresentationController?.sourceView = UIView()
-
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let window = windowScene.windows.first {
-            // Sheet에서 present 할 때는 최상위 VC를 찾아야 함
-            var topVC = window.rootViewController
-            while let presented = topVC?.presentedViewController {
-                topVC = presented
-            }
-            topVC?.present(activityVC, animated: true)
-        }
-    }
 }
 
 // MARK: - Doorbell Plate
@@ -395,6 +335,17 @@ struct DoorbellPlate: View {
 struct DoorSignView: View {
     let locationData: LocationData
     let qrImage: UIImage
+
+    /// 공유 · 저장 · 인쇄에 쓰는 카드 한 장
+    @MainActor
+    static func image(for locationData: LocationData) -> UIImage? {
+        guard let qrImage = QRGenerator.shared.generateLocationQR(location: locationData, size: 900) else {
+            return nil
+        }
+        let renderer = ImageRenderer(content: DoorSignView(locationData: locationData, qrImage: qrImage))
+        renderer.scale = 3
+        return renderer.uiImage
+    }
 
     var body: some View {
         VStack(spacing: 30) {
