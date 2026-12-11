@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import LeeoKit
 import UserNotifications
 import UIKit
 import CloudKit
@@ -337,6 +338,8 @@ class NotificationManager: NSObject, ObservableObject {
         )
 
         viewNotifications.append(notification)
+        // 누가 띵똥을 눌렀다 — 이 앱이 할 일을 해낸 순간. 리뷰를 물어도 되는 때의 근거 (LeeoKit)
+        LeeoEngagement.shared.registerSignificantEvent()
         viewNotifications.sort { $0.viewedAt > $1.viewedAt }
         if viewNotifications.count > 100 {
             viewNotifications = Array(viewNotifications.prefix(100))

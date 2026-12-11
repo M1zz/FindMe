@@ -9,6 +9,7 @@
 import SwiftUI
 import UserNotifications
 import CloudKit
+import LeeoKit
 
 @main
 struct FindMeApp: App {
@@ -16,12 +17,21 @@ struct FindMeApp: App {
     @StateObject private var dataManager = DataManager.shared
     @StateObject private var notificationManager = NotificationManager.shared
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
-    
+
+    init() {
+        // 사용량 기록 · 분석 싱크 · 크래시 진단 · 사용현황 스냅샷. 전부 실패해도 앱은 그대로 돈다.
+        LeeoKit.bootstrap(FindMeSpec.self)
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(dataManager)
                 .environmentObject(notificationManager)
+                // 감사 · 축하 · 새 버전 안내 (LeeoKit)
+                .leeoCelebrations(appName: FindMeSpec.displayName)
+                // 띵똥을 받아 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
+                .leeoSatisfactionCheck(FindMeSpec.self)
                 // 앱이 설치돼 있으면 초인종 QR이 App Clip 대신 앱으로 열린다
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     if let url = activity.webpageURL { dataManager.openDoorbell(from: url) }

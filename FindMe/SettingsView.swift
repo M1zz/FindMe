@@ -6,12 +6,10 @@
 //
 
 import SwiftUI
-import StoreKit
-import AppIntents
+import LeeoKit
 
 struct SettingsView: View {
     @EnvironmentObject var dataManager: DataManager
-    @Environment(\.requestReview) var requestReview
 
     @EnvironmentObject var notificationManager: NotificationManager
 
@@ -124,20 +122,6 @@ struct SettingsView: View {
                     Text("도움말")
                 }
 
-                // Siri와 단축어 — 앱을 열지 않고 할 수 있는 말
-                Section {
-                    ForEach(Self.siriPhrases.indices, id: \.self) { index in
-                        Label(Self.siriPhrases[index], systemImage: "waveform")
-                    }
-                    ShortcutsLink()
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
-                } header: {
-                    Text("Siri와 단축어")
-                } footer: {
-                    Text("앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.")
-                }
-
                 // 새 화면 짜임은 원하는 사람만 먼저 써 본다
                 Section {
                     Toggle("새 화면 미리 써 보기", isOn: $newDesign)
@@ -145,24 +129,9 @@ struct SettingsView: View {
                     Text("탭을 셋으로 줄이고 목록을 간결하게 바꾼 화면입니다. 끄면 지금 화면으로 돌아옵니다.")
                 }
 
-                // 앱 정보
+                // 의견 보내기 · 리뷰 남기기 · Siri와 단축어 · 개인정보 처리방침 · 지원 페이지 · 버전. 전부 LeeoKit 이 준다.
                 Section {
-                    HStack {
-                        Label("버전", systemImage: "info.circle")
-                        Spacer()
-                        Text("1.0.2")
-                            .foregroundStyle(.secondary)
-                    }
-
-                    Button {
-                        requestReview()
-                    } label: {
-                        Label("앱 평가하기", systemImage: "star")
-                    }
-
-                    Link(destination: URL(string: "https://m1zz.github.io/FindMe/support")!) {
-                        Label("지원 및 문의", systemImage: "questionmark.bubble")
-                    }
+                    LeeoSupportSection<FindMeSpec>()
                 } header: {
                     Text("정보")
                 }
@@ -196,13 +165,6 @@ struct SettingsView: View {
 }
 
 extension SettingsView {
-    /// Siri 에게 할 수 있는 말 (→ RingIntents.swift 의 RingShortcuts 한국어 문구)
-    static let siriPhrases: [LocalizedStringKey] = [
-        "“링롱 오늘 누가 왔었어”",
-        "“링롱에서 방문자한테 답장해줘”",
-        "“링롱에서 초인종 QR 줘”"
-    ]
-
     private func runTest() {
         isTesting = true
         testResult = nil

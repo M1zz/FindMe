@@ -38,6 +38,9 @@
 		BB0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
 		BB0001006 /* FindMeClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = BB0003001 /* FindMeClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BB0001007 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
+		AA0001040 /* FindMeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002040 /* FindMeSpec.swift */; };
+		AA0001041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0002041 /* PrivacyInfo.xcprivacy */; };
+		AA0001042 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0014001 /* LeeoKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +99,8 @@
 		BB0002006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BB0002007 /* FindMeClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FindMeClip.entitlements; sourceTree = "<group>"; };
 		BB0003001 /* FindMeClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FindMeClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0002040 /* FindMeSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeSpec.swift; sourceTree = "<group>"; };
+		AA0002041 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,6 +108,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA0001042 /* LeeoKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,6 +137,7 @@
 			children = (
 				AA0002015 /* FindMe.entitlements */,
 				AA0002001 /* FindMeApp.swift */,
+				AA0002040 /* FindMeSpec.swift */,
 				AA0002002 /* ContentView.swift */,
 				AA0002003 /* HomeView.swift */,
 				AA0002005 /* QRDetailView.swift */,
@@ -149,6 +156,7 @@
 				AA0002019 /* dingdong.caf */,
 				AA0002020 /* Localizable.xcstrings */,
 				AA0002902 /* AppShortcuts.xcstrings */,
+				AA0002041 /* PrivacyInfo.xcprivacy */,
 				AA0008005 /* Preview Content */,
 			);
 			path = FindMe;
@@ -211,6 +219,9 @@
 				BB0004002 /* PBXTargetDependency */,
 			);
 			name = FindMe;
+			packageProductDependencies = (
+				CC0014001 /* LeeoKit */,
+			);
 			productName = FindMe;
 			productReference = AA0003001 /* FindMe.app */;
 			productType = "com.apple.product-type.application";
@@ -260,6 +271,9 @@
 				ko,
 			);
 			mainGroup = AA0008001;
+			packageReferences = (
+				CC0014002 /* XCRemoteSwiftPackageReference "LeeoKit" */,
+			);
 			productRefGroup = AA0008004 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -280,6 +294,7 @@
 				AA0001017 /* dingdong.caf in Resources */,
 				AA0001018 /* Localizable.xcstrings in Resources */,
 				AA0001902 /* AppShortcuts.xcstrings in Resources */,
+				AA0001041 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -300,6 +315,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0001001 /* FindMeApp.swift in Sources */,
+				AA0001040 /* FindMeSpec.swift in Sources */,
 				AA0001002 /* ContentView.swift in Sources */,
 				AA0001003 /* HomeView.swift in Sources */,
 				AA0001005 /* QRDetailView.swift in Sources */,
@@ -631,6 +647,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CC0014002 /* XCRemoteSwiftPackageReference "LeeoKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.72.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CC0014001 /* LeeoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC0014002 /* XCRemoteSwiftPackageReference "LeeoKit" */;
+			productName = LeeoKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AA0005001 /* Project object */;
 }
