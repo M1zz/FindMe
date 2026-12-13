@@ -11,7 +11,7 @@ struct QRDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     let locationData: LocationData
-    /// 새 화면 짜임: 문패 그림과 단추 하나("문패 인쇄 · 보내기")만 둔다
+    /// 새 화면 짜임: 문패 그림과 단추 하나("Print or Send Door Sign")만 둔다
     var plain = false
 
     @State private var qrImage: UIImage?
@@ -47,11 +47,11 @@ struct QRDetailView: View {
             .task {
                 qrImage = QRGenerator.shared.generateLocationQR(location: locationData, size: 900)
             }
-            .navigationTitle(plain ? "" : "QR 코드")
+            .navigationTitle(plain ? "" : String(localized: "QR Code"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("닫기") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
         }
@@ -63,7 +63,7 @@ struct QRDetailView: View {
         VStack(spacing: 22) {
             DoorbellPlate(locationData: locationData, qrImage: qrImage, qrSize: 232)
 
-            Label("iPhone 카메라로 비추면 띵똥", systemImage: "camera.viewfinder")
+            Label("Point an iPhone camera here to ring", systemImage: "camera.viewfinder")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.white)
         }
@@ -81,7 +81,7 @@ struct QRDetailView: View {
             Button {
                 shareDoorSign()
             } label: {
-                Text("문패 인쇄 · 보내기")
+                Text("Print or Send Door Sign")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding()
@@ -94,7 +94,7 @@ struct QRDetailView: View {
                 Button {
                     if let url = locationData.toAppClipURL() { nfcWriter.write(url) }
                 } label: {
-                    Text("NFC 카드에 넣기")
+                    Text("Write to NFC Card")
                         .font(.body)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -134,7 +134,7 @@ struct QRDetailView: View {
     // MARK: - Share Options Section
     private var shareOptionsSection: some View {
         VStack(spacing: 12) {
-            Text("공유하기")
+            Text("Share This Doorbell")
                 .font(.headline)
 
             // 버튼 그리드
@@ -142,7 +142,7 @@ struct QRDetailView: View {
                 // 문패 카드 이미지 저장
                 ShareOptionButton(
                     icon: "square.and.arrow.down",
-                    title: "이미지 저장",
+                    title: "Save Image",
                     color: .bell
                 ) {
                     saveDoorSign()
@@ -151,7 +151,7 @@ struct QRDetailView: View {
                 // 문패 카드 + 링크 공유
                 ShareOptionButton(
                     icon: "square.and.arrow.up",
-                    title: "공유",
+                    title: "Share",
                     color: .ready
                 ) {
                     shareDoorSign()
@@ -160,7 +160,7 @@ struct QRDetailView: View {
                 // 문패 인쇄
                 ShareOptionButton(
                     icon: "printer",
-                    title: "문패 인쇄",
+                    title: "Print Sign",
                     color: .purple
                 ) {
                     printDoorSign()
@@ -171,7 +171,7 @@ struct QRDetailView: View {
                 Button {
                     if let url = locationData.toAppClipURL() { nfcWriter.write(url) }
                 } label: {
-                    Label("NFC 카드에 넣기", systemImage: "wave.3.right")
+                    Label("Write to NFC Card", systemImage: "wave.3.right")
                         .font(.body.weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding()
@@ -184,14 +184,14 @@ struct QRDetailView: View {
             Button {
                 copyURL()
             } label: {
-                Label(copiedURL ? "링크를 복사했어요" : "링크 복사",
+                Label(copiedURL ? String(localized: "Link Copied") : String(localized: "Copy Link"),
                       systemImage: copiedURL ? "checkmark" : "link")
                     .font(.body)
             }
             .padding(.top, 4)
 
             if savedToPhotos {
-                Text("사진에 저장되었습니다")
+                Text("Saved to Photos")
                     .font(.body)
                     .foregroundStyle(Color.ready)
             }
@@ -204,19 +204,19 @@ struct QRDetailView: View {
     // MARK: - Usage Guide Section
     private var usageGuideSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("사용 방법", systemImage: "info.circle")
+            Label("How to Use", systemImage: "info.circle")
                 .font(.headline)
 
             VStack(alignment: .leading, spacing: 8) {
-                GuideRow(number: 1, text: "문패를 인쇄해서 문 앞에 붙이세요")
-                GuideRow(number: 2, text: "방문자가 iPhone 카메라로 QR을 스캔하면")
-                GuideRow(number: 3, text: "App Clip이 열리고 띵똥을 누를 수 있어요")
-                GuideRow(number: 4, text: "알림이 오면 바로 답장할 수 있어요")
+                GuideRow(number: 1, text: "Print the door sign and stick it on your door")
+                GuideRow(number: 2, text: "A visitor scans the QR with their iPhone camera")
+                GuideRow(number: 3, text: "The App Clip opens so they can ring")
+                GuideRow(number: 4, text: "Reply right from the notification")
             }
 
             Divider()
 
-            Text("NFC 카드에 넣으면 iPhone을 대기만 해도 띵똥 화면이 열려요")
+            Text("Put it on an NFC card and an iPhone only needs to touch it to open the ring screen")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -262,7 +262,7 @@ struct QRDetailView: View {
 
         let printInfo = UIPrintInfo(dictionary: nil)
         printInfo.outputType = .photo
-        printInfo.jobName = locationData.name.isEmpty ? "초인종 문패" : locationData.name
+        printInfo.jobName = locationData.name.isEmpty ? String(localized: "Door Sign") : locationData.name
 
         let controller = UIPrintInteractionController.shared
         controller.printInfo = printInfo
@@ -349,13 +349,13 @@ struct DoorSignView: View {
 
     var body: some View {
         VStack(spacing: 30) {
-            Text("띵똥")
+            Text("Ding-dong")
                 .font(.system(size: 60, weight: .heavy, design: .rounded))
                 .foregroundStyle(.white)
 
             DoorbellPlate(locationData: locationData, qrImage: qrImage, qrSize: 260)
 
-            Text("iPhone 카메라로 QR을 비추고\n띵똥을 눌러 주세요")
+            Text("Scan the QR with your iPhone camera\nand tap to ring")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
@@ -370,7 +370,7 @@ struct DoorSignView: View {
 // MARK: - Share Option Button
 struct ShareOptionButton: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     let color: Color
     let action: () -> Void
 
@@ -396,7 +396,7 @@ struct ShareOptionButton: View {
 // MARK: - Guide Row
 struct GuideRow: View {
     let number: Int
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {

@@ -20,7 +20,7 @@ final class NFCWriter: NSObject, NFCNDEFReaderSessionDelegate {
         message = NFCNDEFMessage(records: [payload])
 
         let session = NFCNDEFReaderSession(delegate: self, queue: .main, invalidateAfterFirstRead: false)
-        session.alertMessage = "NFC 카드를 iPhone 윗부분에 대 주세요"
+        session.alertMessage = String(localized: "Hold the NFC card near the top of your iPhone")
         session.begin()
         self.session = session
     }
@@ -30,7 +30,7 @@ final class NFCWriter: NSObject, NFCNDEFReaderSessionDelegate {
 
         session.connect(to: tag) { error in
             guard error == nil else {
-                session.invalidate(errorMessage: "카드를 읽지 못했어요. 다시 대 주세요")
+                session.invalidate(errorMessage: String(localized: "Couldn't read the card. Hold it near your iPhone again."))
                 return
             }
 
@@ -39,18 +39,18 @@ final class NFCWriter: NSObject, NFCNDEFReaderSessionDelegate {
                 case .readWrite where message.length <= capacity:
                     tag.writeNDEF(message) { error in
                         if error == nil {
-                            session.alertMessage = "카드에 넣었어요"
+                            session.alertMessage = String(localized: "Saved to the card")
                             session.invalidate()
                         } else {
-                            session.invalidate(errorMessage: "쓰지 못했어요. 다시 대 주세요")
+                            session.invalidate(errorMessage: String(localized: "Couldn't write to the card. Hold it near your iPhone again."))
                         }
                     }
                 case .readWrite:
-                    session.invalidate(errorMessage: "카드 용량이 모자라요. 메모를 줄이거나 더 큰 카드를 써 주세요")
+                    session.invalidate(errorMessage: String(localized: "The card is too small. Shorten the note or use a larger card."))
                 case .readOnly:
-                    session.invalidate(errorMessage: "잠긴 카드라 쓸 수 없어요")
+                    session.invalidate(errorMessage: String(localized: "This card is locked, so it can't be written to."))
                 default:
-                    session.invalidate(errorMessage: "이 카드에는 쓸 수 없어요")
+                    session.invalidate(errorMessage: String(localized: "This card can't be written to."))
                 }
             }
         }

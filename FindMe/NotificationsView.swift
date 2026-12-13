@@ -27,24 +27,24 @@ struct NotificationsView: View {
                     notificationsList
                 }
             }
-            .navigationTitle("띵똥")
+            .navigationTitle("Rings")
             .toolbar {
                 if !notificationManager.viewNotifications.isEmpty {
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        Button("지우기") {
+                        Button("Clear") {
                             showingClearAlert = true
                         }
                         .foregroundStyle(Color.warn)
                     }
                 }
             }
-            .alert("알림 삭제", isPresented: $showingClearAlert) {
-                Button("취소", role: .cancel) {}
-                Button("삭제", role: .destructive) {
+            .alert("Clear All Rings", isPresented: $showingClearAlert) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete", role: .destructive) {
                     notificationManager.clearNotifications()
                 }
             } message: {
-                Text("모든 호출 기록을 삭제하시겠습니까?")
+                Text("Delete your entire ring history?")
             }
             // 목록을 보고 있는 동안 도착한 호출도 읽음 처리
             .onAppear { notificationManager.markAllRead() }
@@ -65,12 +65,12 @@ struct NotificationsView: View {
                     .foregroundStyle(.secondary)
                     .padding(.top, 24)
 
-                Text("아직 띵똥이 없습니다")
+                Text("No rings yet")
                     .font(.title3)
                     .fontWeight(.semibold)
 
                 if dataManager.savedLocations.isEmpty {
-                    Text("먼저 초인종을 만들어 문 앞에 붙이세요.\n방문자가 누르면 여기로 옵니다.")
+                    Text("First, make a doorbell and put it on your door.\nWhen visitors ring, it shows up here.")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -78,7 +78,7 @@ struct NotificationsView: View {
                     Button {
                         onCreateDoorbell()
                     } label: {
-                        Label("초인종 만들러 가기", systemImage: "qrcode")
+                        Label("Make a Doorbell", systemImage: "qrcode")
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding()
@@ -87,7 +87,7 @@ struct NotificationsView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                 } else {
-                    Text("방문자가 초인종 QR을 스캔해서\n띵똥을 누르면 여기에 기록됩니다")
+                    Text("When a visitor scans your doorbell QR\nand rings, it's logged here")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -119,7 +119,7 @@ struct NotificationsView: View {
             // 오늘
             let todayNotifications = notificationsForDate(Date())
             if !todayNotifications.isEmpty {
-                Section("오늘") {
+                Section("Today") {
                     ForEach(todayNotifications) { notification in
                         NotificationRow(notification: notification)
                     }
@@ -130,7 +130,7 @@ struct NotificationsView: View {
             let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date()
             let yesterdayNotifications = notificationsForDate(yesterday)
             if !yesterdayNotifications.isEmpty {
-                Section("어제") {
+                Section("Yesterday") {
                     ForEach(yesterdayNotifications) { notification in
                         NotificationRow(notification: notification)
                     }
@@ -146,7 +146,7 @@ struct NotificationsView: View {
                 return notificationDate < yesterday
             }
             if !olderNotifications.isEmpty {
-                Section("이전") {
+                Section("Earlier") {
                     ForEach(olderNotifications) { notification in
                         NotificationRow(notification: notification)
                     }
@@ -191,9 +191,9 @@ struct NotificationRow: View {
 
                 // 정보
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(notification.isAnonymous
-                         ? "누군가 띵똥을 눌렀어요"
-                         : "\(notification.viewerName)님이 띵똥을 눌렀어요")
+                    (notification.isAnonymous
+                         ? Text("Someone rang")
+                         : Text("\(notification.viewerName) rang"))
                         .font(.body)
                         .fontWeight(.semibold)
                         .foregroundStyle(.primary)
@@ -208,11 +208,11 @@ struct NotificationRow: View {
                     .foregroundStyle(.secondary)
 
                     if let reply = notification.sentReply {
-                        Label("답장: \(reply.text)", systemImage: "arrowshape.turn.up.left.fill")
+                        Label("Reply: \(reply.text)", systemImage: "arrowshape.turn.up.left.fill")
                             .font(.body)
                             .foregroundStyle(.green)
                     } else if notification.canReply {
-                        Label("탭해서 답장하기", systemImage: "arrowshape.turn.up.left")
+                        Label("Tap to reply", systemImage: "arrowshape.turn.up.left")
                             .font(.body)
                             .foregroundStyle(.blue)
                     }
@@ -222,16 +222,16 @@ struct NotificationRow: View {
             }
             .padding(.vertical, 4)
         }
-        .confirmationDialog("방문자에게 답장", isPresented: $showingReplyOptions, titleVisibility: .visible) {
+        .confirmationDialog("Reply to Visitor", isPresented: $showingReplyOptions, titleVisibility: .visible) {
             ForEach(RingReply.allCases, id: \.self) { reply in
                 Button(reply.text) { send(reply) }
             }
-            Button("취소", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         }
-        .alert("답장을 보내지 못했어요", isPresented: $replyFailed) {
-            Button("확인", role: .cancel) {}
+        .alert("Couldn't Send Reply", isPresented: $replyFailed) {
+            Button("OK", role: .cancel) {}
         } message: {
-            Text("네트워크 연결과 iCloud 로그인을 확인해주세요")
+            Text("Check your network connection and iCloud sign-in.")
         }
     }
 
@@ -251,7 +251,7 @@ struct NotificationStatsCard: View {
     var body: some View {
         HStack(spacing: 20) {
             StatItem(
-                title: "오늘",
+                title: "Today",
                 count: todayCount,
                 icon: "eye.fill",
                 color: .blue
@@ -260,7 +260,7 @@ struct NotificationStatsCard: View {
             Divider()
             
             StatItem(
-                title: "이번 주",
+                title: "This Week",
                 count: weekCount,
                 icon: "calendar",
                 color: .green
@@ -269,7 +269,7 @@ struct NotificationStatsCard: View {
             Divider()
             
             StatItem(
-                title: "전체",
+                title: "All",
                 count: notificationManager.viewNotifications.count,
                 icon: "chart.bar.fill",
                 color: .orange
@@ -298,7 +298,7 @@ struct NotificationStatsCard: View {
 
 // MARK: - Stat Item
 struct StatItem: View {
-    let title: String
+    let title: LocalizedStringKey
     let count: Int
     let icon: String
     let color: Color

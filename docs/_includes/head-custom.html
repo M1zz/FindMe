@@ -1,0 +1,5 @@
+{% comment %} 한국어(루트) ↔ 영어(en/) 같은 페이지를 검색엔진에 알린다. 마크다운 페이지(privacy · support)에 붙는다. {% endcomment %}
+{% assign rel = page.url | remove_first: "/en/" | remove_first: "/" | remove: ".html" %}
+<link rel="alternate" hreflang="ko" href="https://m1zz.github.io/FindMe/{{ rel }}">
+<link rel="alternate" hreflang="en" href="https://m1zz.github.io/FindMe/en/{{ rel }}">
+<link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/FindMe/en/{{ rel }}">

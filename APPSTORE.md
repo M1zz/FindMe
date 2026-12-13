@@ -14,6 +14,10 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 문 앞에 붙이면 휴대폰이 띵동
 
+### 프로모션 텍스트
+
+자리를 비워도 누가 왔는지 알 수 있어요. 문 앞 QR 하나로 방문자는 앱 없이 띵똥, 나는 알림에서 바로 답장합니다.
+
 ### 설명
 
 문 앞에 QR 하나만 붙여 두면, 찾아온 사람이 찍는 순간 내 아이폰에 띵똥이 울립니다.
@@ -46,6 +50,10 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 벨,호출,방문자,문패,부재중,연구실,사무실,상담실,면담,멘토링,노크,띵똥,앱클립,택배,손님,자리비움,도어벨,현관,호출벨,무인안내,큐알,부재중알림,대기실,교수님,작업실
 
+### 마케팅 URL
+
+https://m1zz.github.io/FindMe/
+
 ### 지원 URL
 
 https://m1zz.github.io/FindMe/support
@@ -64,45 +72,53 @@ RingRong - QR Doorbell
 
 On your door, rings your phone
 
+### 프로모션 텍스트
+
+Away from your desk? Know who stopped by. Visitors scan the QR on your door and tap once, no app needed, and you can reply right from the alert.
+
 ### 설명
 
 Put one QR code on your door, and your iPhone rings the moment a visitor scans it.
-Visitors do not need to install anything. They scan the QR with the camera and tap once.
+Visitors don't need to install anything. They scan the QR with the Camera and tap once.
 
-Great for labs, offices, counseling rooms and studios where you are often away from your desk.
-No more knocking, waiting and leaving. You know right away who stopped by.
+Great for labs, offices, counseling rooms and studios where you're often away from your desk.
+No more knocking, waiting and walking away. You know right away who stopped by.
 
 Make a doorbell
 Type a place name to create a doorbell, then get its QR code and a door sign right away.
-Save the sign to Photos or print it and stick it on your door.
+Save the sign to Photos or print it and put it on your door.
 
-Get rung
+Get notified
 When someone rings, you get a notification with the place and the visitor's name.
 Rings that came in while the app was closed are all there when you open it again.
 Unread rings show as a badge.
 
-Reply
+Reply in a tap
 Pick a reply right from the notification.
-Replies like Coming now, Free in 30 minutes, Busy right now and Leave it at the door appear on the visitor's screen.
+Replies like I'm coming out, Free in 30 minutes, Busy right now and Leave it at the door appear on the visitor's screen.
 
 Ring again
-Visitors who have the app keep a history of doorbells they rang, so next time they can ring without scanning.
-Visitors get notified when a reply comes in, too.
+Visitors who have the app keep a list of doorbells they rang, so next time they can ring without scanning.
+They get notified when your reply comes in, too.
 
 Test your doorbell
-Check in Settings that notifications arrive properly.
+Send yourself a test ring in Settings to make sure notifications arrive.
 
 ### 키워드
 
-visitor,door sign,office,lab,knock,app clip,delivery,guest,away,front door,reception,bell,buzzer
+visitor,office,lab,knock,alert,notification,appclip,delivery,guest,away,reception,buzzer,intercom
+
+### 마케팅 URL
+
+https://m1zz.github.io/FindMe/en/
 
 ### 지원 URL
 
-https://m1zz.github.io/FindMe/support
+https://m1zz.github.io/FindMe/en/support
 
 ### 개인정보처리방침 URL
 
-https://m1zz.github.io/FindMe/privacy
+https://m1zz.github.io/FindMe/en/privacy
 
 ## 심사 메모
 

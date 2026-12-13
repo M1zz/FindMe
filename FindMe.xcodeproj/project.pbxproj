@@ -23,6 +23,9 @@
 		AA0001018 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
 		AA0001901 /* RingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002901 /* RingIntents.swift */; };
 		AA0001902 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002902 /* AppShortcuts.xcstrings */; };
+		AA0001903 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002903 /* InfoPlist.xcstrings */; };
+		BB0001903 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
+		BB0001904 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002903 /* InfoPlist.xcstrings */; };
 		AA0001014 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002016 /* NotificationManager.swift */; };
 		AA0001015 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002017 /* NotificationsView.swift */; };
 		AA0001016 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
@@ -71,6 +74,7 @@
 		AA0002019 /* dingdong.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dingdong.caf; sourceTree = "<group>"; };
 		AA0002901 /* RingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingIntents.swift; sourceTree = "<group>"; };
 		AA0002902 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		AA0002903 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
 		AA0002099 /* PlateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateViews.swift; sourceTree = "<group>"; };
@@ -156,6 +160,7 @@
 				AA0002019 /* dingdong.caf */,
 				AA0002020 /* Localizable.xcstrings */,
 				AA0002902 /* AppShortcuts.xcstrings */,
+				AA0002903 /* InfoPlist.xcstrings */,
 				AA0002041 /* PrivacyInfo.xcprivacy */,
 				AA0008005 /* Preview Content */,
 			);
@@ -294,6 +299,7 @@
 				AA0001017 /* dingdong.caf in Resources */,
 				AA0001018 /* Localizable.xcstrings in Resources */,
 				AA0001902 /* AppShortcuts.xcstrings in Resources */,
+				AA0001903 /* InfoPlist.xcstrings in Resources */,
 				AA0001041 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -304,6 +310,8 @@
 			files = (
 				BB0001005 /* Assets.xcassets in Resources */,
 				BB0001017 /* dingdong.caf in Resources */,
+				BB0001903 /* Localizable.xcstrings in Resources */,
+				BB0001904 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -654,7 +662,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.72.0;
+				minimumVersion = 3.73.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

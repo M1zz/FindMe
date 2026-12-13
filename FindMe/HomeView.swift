@@ -23,7 +23,9 @@ struct DoorbellEditorView: View {
     /// 만든 직후 QR · 문패 화면을 띄우기 위해 부모에게 넘긴다
     let onCreate: (SavedLocation) -> Void
 
-    private let presets = ["현관", "사무실", "내 자리", "매장"]
+    private var presets: [String] {
+        [String(localized: "Front Door"), String(localized: "Office"), String(localized: "My Desk"), String(localized: "Shop")]
+    }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var trimmedMemo: String { memo.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -32,7 +34,7 @@ struct DoorbellEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("예: 현관, 3층 사무실", text: $name)
+                    TextField("e.g. Front Door, Office 301", text: $name)
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
@@ -45,36 +47,36 @@ struct DoorbellEditorView: View {
                         }
                     }
                 } header: {
-                    Text("어디에 붙일 초인종인가요?")
+                    Text("Where will this doorbell go?")
                 }
 
                 Section {
-                    TextField("예: 띵똥을 누르면 바로 나갈게요", text: $memo, axis: .vertical)
+                    TextField("e.g. Ring and I'll be right out", text: $memo, axis: .vertical)
                         .lineLimit(2...4)
                 } header: {
-                    Text("방문자에게 보여 줄 안내")
+                    Text("Note for Visitors")
                 } footer: {
-                    Text("QR을 스캔한 사람의 화면에 표시됩니다")
+                    Text("Shown to anyone who scans the QR")
                         .font(.body)
                 }
 
                 Section {
-                    TextField("예: 김멘토", text: $ownerName)
+                    TextField("e.g. Alex Kim", text: $ownerName)
                 } header: {
-                    Text("내 이름")
+                    Text("Your Name")
                 } footer: {
-                    Text("방문자 화면에 \"OO님을 호출합니다\"로 표시됩니다")
+                    Text("Visitors see \"Ringing [your name]\"")
                         .font(.body)
                 }
             }
-            .navigationTitle("새 초인종")
+            .navigationTitle("New Doorbell")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("취소") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("만들기") { create() }
+                    Button("Create") { create() }
                         .disabled(trimmedName.isEmpty && trimmedMemo.isEmpty)
                 }
             }
@@ -150,7 +152,7 @@ struct DoorbellStatusCard: View {
                     UIApplication.shared.open(url)
                 }
             } label: {
-                Text("설정 열기")
+                Text("Open Settings")
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -162,7 +164,7 @@ struct DoorbellStatusCard: View {
             Button {
                 Task { await notificationManager.refreshDoorbell() }
             } label: {
-                Text("다시 시도")
+                Text("Try Again")
                     .font(.body.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -193,21 +195,21 @@ struct DoorbellStatusCard: View {
 
     private var title: String {
         switch notificationManager.doorbellStatus {
-        case .checking: return "초인종 확인 중…"
-        case .ready: return "초인종이 켜져 있어요"
-        case .notificationsOff: return "알림이 꺼져 있어요"
-        case .noICloud: return "iCloud 로그인이 필요해요"
-        case .failed: return "초인종에 연결하지 못했어요"
+        case .checking: return String(localized: "Checking your doorbell…")
+        case .ready: return String(localized: "Your doorbell is on")
+        case .notificationsOff: return String(localized: "Notifications are off")
+        case .noICloud: return String(localized: "iCloud sign-in needed")
+        case .failed: return String(localized: "Couldn't connect to your doorbell")
         }
     }
 
     private var message: String {
         switch notificationManager.doorbellStatus {
-        case .checking: return "띵똥을 받을 수 있는지 확인하고 있어요"
-        case .ready: return "방문자가 띵똥을 누르면 이 기기로 알림이 옵니다"
-        case .notificationsOff: return "알림을 허용해야 띵똥이 울립니다"
-        case .noICloud: return "설정에서 iCloud에 로그인해야 띵똥을 받을 수 있어요"
-        case .failed: return "네트워크 연결을 확인하고 다시 시도해주세요"
+        case .checking: return String(localized: "Making sure you can receive rings")
+        case .ready: return String(localized: "When a visitor rings, this device gets a notification")
+        case .notificationsOff: return String(localized: "Allow notifications so rings can sound")
+        case .noICloud: return String(localized: "Sign in to iCloud in Settings to receive rings")
+        case .failed: return String(localized: "Check your network connection and try again")
         }
     }
 }

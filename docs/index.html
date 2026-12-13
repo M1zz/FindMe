@@ -1,30 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FindMe - 위치 확인</title>
-  <meta name="apple-itunes-app" content="app-clip-bundle-id=com.leeo.FindMe.Clip">
+  <title>링롱 - QR 초인종 · 방문 알림</title>
+  <meta name="description" content="문 앞에 QR 하나만 붙여 두면, 찾아온 사람이 찍는 순간 내 아이폰에 띵똥이 울립니다.">
+  <meta name="apple-itunes-app" content="app-id=6758373947">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/FindMe/">
+  <link rel="alternate" hreflang="en" href="https://m1zz.github.io/FindMe/en/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/FindMe/en/">
   <style>
-    body{font-family:-apple-system,sans-serif;text-align:center;padding:40px 20px;background:#f5f5f5}
-    .card{background:#fff;border-radius:16px;padding:30px;max-width:400px;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-    h1{font-size:24px} .btn{display:inline-block;padding:12px 24px;background:#007AFF;color:#fff;border-radius:10px;text-decoration:none;margin:8px}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#FFF4E6;color:#3A1D0A;line-height:1.6;word-break:keep-all}
+    main{max-width:640px;margin:0 auto;padding:48px 24px}
+    .lang{text-align:right;font-size:15px}
+    a{color:#C2540A}
+    h1{font-size:34px;line-height:1.2;margin:24px 0 4px}
+    .sub{font-size:20px;color:#8A6A52;margin:0 0 28px}
+    ul{padding-left:20px} li{margin:12px 0}
+    .store{display:inline-block;margin:24px 0;padding:14px 22px;border-radius:14px;background:#FF7A1A;color:#fff;font-weight:700;text-decoration:none}
+    footer{margin-top:40px;font-size:15px;color:#8A6A52}
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>📍 FindMe</h1>
-    <p>위치를 확인하려면 iPhone에서 열어주세요</p>
-    <p id="info"></p>
-    <a class="btn" id="maps" href="#">Apple Maps에서 열기</a>
-  </div>
-  <script>
-    const p=new URLSearchParams(location.search);
-    const lat=p.get('lat'),lng=p.get('lng'),name=p.get('name')||'위치';
-    if(lat&&lng){
-      document.getElementById('info').textContent=name+(p.get('memo')?' - '+p.get('memo'):'');
-      document.getElementById('maps').href='https://maps.apple.com/?ll='+lat+','+lng+'&q='+encodeURIComponent(name);
-    }
-  </script>
+<main>
+  <div class="lang"><a href="en/" hreflang="en">English</a></div>
+  <h1>링롱</h1>
+  <p class="sub">문 앞에 붙이면 휴대폰이 띵동</p>
+  <p>문 앞에 QR 하나만 붙여 두면, 찾아온 사람이 찍는 순간 내 아이폰에 띵똥이 울립니다.</p>
+  <p>방문자는 앱을 설치하지 않아도 카메라로 QR을 찍고 한 번 누르면 됩니다.</p>
+  <ul>
+    <li><strong>초인종 만들기</strong><br>장소 이름을 적으면 초인종이 만들어지고, 바로 QR과 문패 이미지가 나옵니다.</li>
+    <li><strong>띵똥 받기</strong><br>누군가 초인종을 누르면 장소와 방문자 이름이 담긴 알림이 옵니다.</li>
+    <li><strong>답장 보내기</strong><br>알림에서 바로 답장을 고를 수 있습니다.</li>
+    <li><strong>다시 누르기</strong><br>앱을 설치한 방문자는 다음에는 QR을 찍지 않고 다시 누를 수 있습니다.</li>
+  </ul>
+  <a class="store" href="https://apps.apple.com/app/id6758373947">App Store에서 받기</a>
+  <footer><a href="support">지원</a> · <a href="privacy">개인정보 처리방침</a></footer>
+</main>
 </body>
 </html>

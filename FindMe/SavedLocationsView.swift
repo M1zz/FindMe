@@ -26,13 +26,13 @@ struct SavedLocationsView: View {
                     locationsList
                 }
             }
-            .navigationTitle("내 초인종")
+            .navigationTitle("My Doorbells")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         showingEditor = true
                     } label: {
-                        Label("새 초인종", systemImage: "plus")
+                        Label("New Doorbell", systemImage: "plus")
                     }
                 }
             }
@@ -68,20 +68,20 @@ struct SavedLocationsView: View {
                 .font(.system(size: 60))
                 .foregroundStyle(.secondary)
 
-            Text("아직 초인종이 없습니다")
+            Text("No doorbells yet")
                 .font(.title3)
                 .fontWeight(.semibold)
 
             VStack(alignment: .leading, spacing: 12) {
-                GuideRow(number: 1, text: "초인종(QR)을 만들고")
-                GuideRow(number: 2, text: "문패를 인쇄해 문 앞에 붙이면")
-                GuideRow(number: 3, text: "방문자가 스캔해서 띵똥을 누릅니다")
+                GuideRow(number: 1, text: "Make a doorbell (QR)")
+                GuideRow(number: 2, text: "Print the sign and put it on your door")
+                GuideRow(number: 3, text: "Visitors scan it and ring")
             }
 
             Button {
                 showingEditor = true
             } label: {
-                Label("초인종 만들기", systemImage: "plus")
+                Label("Create a Doorbell", systemImage: "plus")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding()
@@ -100,7 +100,7 @@ struct SavedLocationsView: View {
         List {
             // 즐겨찾기
             if !dataManager.favoriteLocations.isEmpty {
-                Section("즐겨찾기") {
+                Section("Favorites") {
                     ForEach(dataManager.favoriteLocations) { location in
                         LocationRow(location: location) {
                             selectedLocation = location
@@ -126,7 +126,7 @@ struct SavedLocationsView: View {
 
             // 최근
             if !dataManager.recentLocations.isEmpty {
-                Section("최근") {
+                Section("Recent") {
                     ForEach(dataManager.recentLocations) { location in
                         LocationRow(location: location) {
                             selectedLocation = location
@@ -176,7 +176,7 @@ struct LocationRow: View {
                 // 정보
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(location.data.name.isEmpty ? "초인종" : location.data.name)
+                        Text(location.data.name.isEmpty ? String(localized: "Doorbell") : location.data.name)
                             .font(.body)
                             .fontWeight(.medium)
                             .foregroundStyle(.primary)

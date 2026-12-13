@@ -21,7 +21,7 @@ struct ContentView: View {
     @State private var startCreatingDoorbell = false
     /// 새 화면 짜임(문패와 방문록). 기본은 꺼짐 → PlateViews.swift
     @AppStorage(NewDesign.key) private var newDesign = false
-    /// 새 화면에서는 "누른 초인종" 이 초인종 탭 안에 있다. 답장 알림으로 들어오면 그 목록을 연다.
+    /// 새 화면에서는 "Visited" 이 초인종 탭 안에 있다. 답장 알림으로 들어오면 그 목록을 연다.
     @State private var showVisitedInBells = false
 
     private enum Tab {
@@ -32,40 +32,40 @@ struct ContentView: View {
         TabView(selection: $selectedTab) {
             if newDesign {
                 PlateInboxView(onCreateDoorbell: { selectedTab = .doorbells })
-                    .tabItem { Label("띵똥", systemImage: "bell.fill") }
+                    .tabItem { Label("Rings", systemImage: "bell.fill") }
                     .tag(Tab.inbox)
                     .badge(notificationManager.unreadCount)
 
                 PlateBellsView(startCreating: $startCreatingDoorbell, showVisited: $showVisitedInBells)
-                    .tabItem { Label("초인종", systemImage: "qrcode") }
+                    .tabItem { Label("Doorbells", systemImage: "qrcode") }
                     .tag(Tab.doorbells)
 
                 SettingsView()
-                    .tabItem { Label("설정", systemImage: "gearshape") }
+                    .tabItem { Label("Settings", systemImage: "gearshape") }
                     .tag(Tab.settings)
             } else {
             NotificationsView(onCreateDoorbell: { selectedTab = .doorbells })
                 .tabItem {
-                    Label("띵똥", systemImage: "bell.fill")
+                    Label("Rings", systemImage: "bell.fill")
                 }
                 .tag(Tab.inbox)
                 .badge(notificationManager.unreadCount)
 
             SavedLocationsView(startCreating: $startCreatingDoorbell)
                 .tabItem {
-                    Label("내 초인종", systemImage: "qrcode")
+                    Label("My Doorbells", systemImage: "qrcode")
                 }
                 .tag(Tab.doorbells)
 
             VisitedDoorbellsView()
                 .tabItem {
-                    Label("누른 초인종", systemImage: "hand.tap")
+                    Label("Visited", systemImage: "hand.tap")
                 }
                 .tag(Tab.visited)
 
             SettingsView()
                 .tabItem {
-                    Label("설정", systemImage: "gearshape")
+                    Label("Settings", systemImage: "gearshape")
                 }
                 .tag(Tab.settings)
             }

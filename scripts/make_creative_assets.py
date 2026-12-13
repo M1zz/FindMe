@@ -13,10 +13,10 @@
 
 ⚠️ 가격 · 할인 · 주소(URL) · 수상 · 다른 플랫폼 이름은 넣지 않는다(Apple 가이드).
 """
-import shutil, subprocess, sys, pathlib, tempfile
+import subprocess, sys, pathlib, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RAW = ROOT / "docs" / "screenshots" / "raw"
+RAW = ROOT / "docs" / "screenshots" / "raw"   # <언어>/ 원본 캡처
 OUT = ROOT / "docs" / "screenshots" / "creative"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -34,11 +34,13 @@ SPEC = {
 # 눈썹글은 그 나라 검색어다.
 SEARCH = {
     "ko": ("QR 초인종", "문 앞 QR로<br>띵똥", "방문자가 누르면 내 아이폰에 알림"),
+    "en": ("QR doorbell", "Scan the QR,<br>ring your phone", "Visitors ring, your iPhone lets you know"),
 }
 
 # 헤더는 처음 온 사람에게 **한 가지 약속**만 한다.
 HEADER = {
     "ko": ("QR 초인종", "자리를 비워도<br>누가 왔는지 알아요"),
+    "en": ("QR doorbell", "Away from your desk?<br>Know who came by"),
 }
 
 # ⚠️ 바탕 · 글자색은 기존 스크린샷(make_marketing_screenshots.py)과 같다. 다르면 페이지에서
@@ -105,7 +107,7 @@ def search_html(lang):
     # 기기는 안전 영역 오른쪽 몫에 서서, 위아래로 넘쳐 화면 밖까지 이어진다(기기 그림은 잘려도 된다).
     ph_w = 1040
     ph_left = l + col + int(sw * 0.04)
-    img = (RAW / "01-qr.png").as_uri()
+    img = (RAW / lang / "01-qr.png").as_uri()
     return f"""
 {phone(img, ph_left, t - 360, ph_w, 0)}
 <div class="text" style="left:{l}px;top:{t}px;width:{col}px;height:{sh}px">
@@ -119,8 +121,8 @@ def header_html(lang):
     W, H, (l, t, r, b) = SPEC["header"]
     eyebrow, headline = HEADER[lang]
     sw, sh = r - l, b - t
-    left_img = (RAW / "01-qr.png").as_uri()
-    right_img = (RAW / "02-inbox.png").as_uri()
+    left_img = (RAW / lang / "01-qr.png").as_uri()
+    right_img = (RAW / lang / "02-inbox.png").as_uri()
     return f"""
 {phone(left_img, 300, 300, 640)}
 {phone(right_img, 2900, 300, 640)}
@@ -167,11 +169,6 @@ def render(lang, kind):
     else:
         raise SystemExit(f"Chrome 이 그리지 못했다: {out_png}")
     print(f"rendered {out_png}")
-    # 영국 페이지는 미국과 같은 그림을 쓴다
-    if lang == "en":
-        gb = OUT / "en-GB"
-        gb.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(out_png, gb / out_png.name)
 
 
 if __name__ == "__main__":

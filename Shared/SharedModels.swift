@@ -31,8 +31,14 @@ struct LocationData: Codable, Equatable {
         !name.isEmpty || !memo.isEmpty
     }
 
-    /// 이름 없이 띵똥을 눌렀을 때 주인에게 전달되는 방문자 이름
-    static let anonymousVisitor = "익명"
+    /// 이름 없이 띵똥을 눌렀을 때 주인에게 전달되는 방문자 이름 (누른 사람 기기의 언어)
+    static var anonymousVisitor: String { String(localized: anonymousResource) }
+    private static let anonymousResource: LocalizedStringResource = "Someone"
+
+    /// 다른 언어 기기가 보낸 "익명" 도 알아본다
+    static func isAnonymous(_ viewerName: String) -> Bool {
+        viewerName.isEmpty || anonymousResource.everyTranslation.contains(viewerName)
+    }
 
     /// 호출(띵똥)이 가능한 QR인지
     var canRing: Bool {
@@ -92,18 +98,36 @@ enum RingReply: String, CaseIterable, Codable {
     case coming
     case leave
 
-    var text: String {
+    var text: String { String(localized: resource) }
+
+    private var resource: LocalizedStringResource {
         switch self {
-        case .available: return "연락 가능해요"
-        case .busy: return "지금 바빠요"
-        case .later30: return "30분 후에 가능해요"
-        case .coming: return "지금 나갈게요"
-        case .leave: return "문 앞에 두고 가세요"
+        case .available: "Free to talk"
+        case .busy: "Busy right now"
+        case .later30: "Free in 30 minutes"
+        case .coming: "I'm coming out"
+        case .leave: "Leave it at the door"
         }
+    }
+
+    /// CloudKit 에 남은 답장 글 → 답장. 글은 보낸 사람 기기의 언어라 모든 언어로 맞춰 본다 (예전 형식은 코드값).
+    static func matching(_ stored: String) -> RingReply? {
+        RingReply(rawValue: stored) ?? allCases.first { $0.resource.everyTranslation.contains(stored) }
     }
 
     /// 알림을 길게 눌렀을 때 바로 고를 수 있는 답장 (시스템이 4개까지 보여 준다)
     static let quickReplies: [RingReply] = [.available, .busy, .later30, .coming]
+}
+
+extension LocalizedStringResource {
+    /// 앱이 가진 모든 언어로 옮긴 글. 다른 언어 기기가 CloudKit 에 남긴 글을 알아볼 때 쓴다.
+    var everyTranslation: Set<String> {
+        Set(Bundle.main.localizations.map { language in
+            var resource = self
+            resource.locale = Locale(identifier: language)
+            return String(localized: resource)
+        })
+    }
 }
 
 // MARK: - Saved Location (메인 앱에서 저장)
@@ -188,9 +212,9 @@ enum QRSize: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .small: return "작게"
-        case .medium: return "보통"
-        case .large: return "크게"
+        case .small: return String(localized: "Small")
+        case .medium: return String(localized: "Medium")
+        case .large: return String(localized: "Large")
         }
     }
 

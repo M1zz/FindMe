@@ -330,7 +330,7 @@ class NotificationManager: NSObject, ObservableObject {
         // 방문자 기기 시계가 앞서 있어도 미래 시각으로 기록하지 않는다
         let ringDate = timestampMs.map { Date(timeIntervalSince1970: TimeInterval($0) / 1000) } ?? Date()
         let notification = ViewNotification(
-            locationName: locationName ?? "초인종",
+            locationName: locationName ?? String(localized: "Doorbell"),
             viewerName: viewerName ?? "",
             viewedAt: min(ringDate, Date()),
             recordName: recordName,
@@ -392,7 +392,7 @@ class NotificationManager: NSObject, ObservableObject {
         if !myName.isEmpty { return myName }
 
         let place = viewNotifications.first { $0.recordName == recordName }?.locationName ?? ""
-        return place.isEmpty ? "링롱" : place
+        return place.isEmpty ? String(localized: "RingRong") : place
     }
 
     // MARK: - Test Ring
@@ -542,7 +542,7 @@ struct ViewNotification: Codable, Identifiable {
     }
 
     var isAnonymous: Bool {
-        viewerName.isEmpty || viewerName == LocationData.anonymousVisitor
+        LocationData.isAnonymous(viewerName)
     }
 
     var sentReply: RingReply? {

@@ -54,10 +54,10 @@ struct PlateInboxView: View {
 
                 if notificationManager.viewNotifications.isEmpty {
                     Section {
-                        Text("아직 아무도 누르지 않았어요")
+                        Text("No one has rung yet")
                             .foregroundStyle(.secondary)
                         if dataManager.savedLocations.isEmpty {
-                            Button("초인종 만들기", action: onCreateDoorbell)
+                            Button("Create a Doorbell", action: onCreateDoorbell)
                                 .fontWeight(.semibold)
                         }
                     }
@@ -77,19 +77,19 @@ struct PlateInboxView: View {
                 }
             }
             .listStyle(.plain)
-            .navigationTitle("띵똥")
+            .navigationTitle("Rings")
             .toolbar {
                 if !notificationManager.viewNotifications.isEmpty {
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        Button("지우기") { showingClearAlert = true }
+                        Button("Clear") { showingClearAlert = true }
                     }
                 }
             }
-            .alert("알림 삭제", isPresented: $showingClearAlert) {
-                Button("취소", role: .cancel) {}
-                Button("삭제", role: .destructive) { notificationManager.clearNotifications() }
+            .alert("Clear All Rings", isPresented: $showingClearAlert) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete", role: .destructive) { notificationManager.clearNotifications() }
             } message: {
-                Text("모든 호출 기록을 삭제하시겠습니까?")
+                Text("Delete your entire ring history?")
             }
             // 목록을 보고 있는 동안 도착한 호출도 읽음 처리
             .onAppear { notificationManager.markAllRead() }
@@ -101,8 +101,8 @@ struct PlateInboxView: View {
 
     private func dayTitle(_ day: Date) -> String {
         let calendar = Calendar.current
-        if calendar.isDateInToday(day) { return "오늘" }
-        if calendar.isDateInYesterday(day) { return "어제" }
+        if calendar.isDateInToday(day) { return String(localized: "Today") }
+        if calendar.isDateInYesterday(day) { return String(localized: "Yesterday") }
         return day.formatted(.dateTime.month().day().weekday())
     }
 }
@@ -126,7 +126,7 @@ private struct PlateRingRow: View {
                     .foregroundStyle(.secondary)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(notification.isAnonymous ? "이름 없음" : notification.viewerName)
+                    Text(notification.isAnonymous ? String(localized: "Anonymous") : notification.viewerName)
                         .font(.body.weight(.semibold))
                         .foregroundStyle(.primary)
                     Text(notification.locationName)
@@ -141,7 +141,7 @@ private struct PlateRingRow: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.trailing)
                 } else if notification.canReply {
-                    Text("답장")
+                    Text("Reply")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Color.bell)
                 }
@@ -150,16 +150,16 @@ private struct PlateRingRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .confirmationDialog("방문자에게 답장", isPresented: $showingReplyOptions, titleVisibility: .visible) {
+        .confirmationDialog("Reply to Visitor", isPresented: $showingReplyOptions, titleVisibility: .visible) {
             ForEach(RingReply.allCases, id: \.self) { reply in
                 Button(reply.text) { send(reply) }
             }
-            Button("취소", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         }
-        .alert("답장을 보내지 못했어요", isPresented: $replyFailed) {
-            Button("확인", role: .cancel) {}
+        .alert("Couldn't Send Reply", isPresented: $replyFailed) {
+            Button("OK", role: .cancel) {}
         } message: {
-            Text("네트워크 연결과 iCloud 로그인을 확인해주세요")
+            Text("Check your network connection and iCloud sign-in.")
         }
     }
 
@@ -187,13 +187,13 @@ private enum PlateProblem {
 
     var title: String {
         switch self {
-        case .notificationsOff: return "알림이 꺼져 있어 띵똥이 울리지 않아요"
-        case .noICloud: return "iCloud에 로그인해야 띵똥을 받을 수 있어요"
-        case .failed: return "초인종에 연결하지 못했어요"
+        case .notificationsOff: return String(localized: "Notifications are off, so rings won't sound")
+        case .noICloud: return String(localized: "Sign in to iCloud to receive rings")
+        case .failed: return String(localized: "Couldn't connect to your doorbell")
         }
     }
 
-    var action: String { self == .failed ? "다시 시도" : "설정 열기" }
+    var action: String { self == .failed ? String(localized: "Try Again") : String(localized: "Open Settings") }
 }
 
 private struct PlateProblemRow: View {
@@ -242,9 +242,9 @@ struct PlateBellsView: View {
             List {
                 Section {
                     if plates.isEmpty {
-                        Text("문 앞에 붙일 초인종을 만들어 보세요")
+                        Text("Make a doorbell to put on your door")
                             .foregroundStyle(.secondary)
-                        Button("초인종 만들기") { showingEditor = true }
+                        Button("Create a Doorbell") { showingEditor = true }
                             .fontWeight(.semibold)
                     }
                     ForEach(plates) { location in
@@ -271,9 +271,9 @@ struct PlateBellsView: View {
                     Section {
                         NavigationLink(value: Route.visited) {
                             HStack {
-                                Text("내가 누른 초인종")
+                                Text("Doorbells I Rang")
                                 Spacer()
-                                Text("\(dataManager.visitedDoorbells.count)곳")
+                                Text("\(dataManager.visitedDoorbells.count) places")
                                     .foregroundStyle(.secondary)
                             }
                         }
@@ -281,13 +281,13 @@ struct PlateBellsView: View {
                 }
             }
             .listStyle(.plain)
-            .navigationTitle("초인종")
+            .navigationTitle("Doorbells")
             .navigationDestination(for: Route.self) { _ in PlateVisitedView() }
             .navigationDestination(isPresented: $showVisited) { PlateVisitedView() }
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { showingEditor = true } label: {
-                        Label("새 초인종", systemImage: "plus")
+                        Label("New Doorbell", systemImage: "plus")
                     }
                 }
             }
@@ -319,13 +319,13 @@ private struct PlateRow: View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    Text(location.data.name.isEmpty ? "초인종" : location.data.name)
+                    Text(location.data.name.isEmpty ? String(localized: "Doorbell") : location.data.name)
                         .font(.body.weight(.semibold))
                     if location.isFavorite {
                         Image(systemName: "star.fill")
                             .font(.caption)
                             .foregroundStyle(Color.star)
-                            .accessibilityLabel("즐겨찾기")
+                            .accessibilityLabel("Favorite")
                     }
                 }
                 if !location.data.memo.isEmpty {
@@ -357,7 +357,7 @@ struct PlateVisitedView: View {
     var body: some View {
         List {
             if dataManager.visitedDoorbells.isEmpty {
-                Text("아직 누른 초인종이 없어요")
+                Text("You haven't rung any doorbells yet")
                     .foregroundStyle(.secondary)
             }
             ForEach(dataManager.visitedDoorbells) { visit in
@@ -373,7 +373,7 @@ struct PlateVisitedView: View {
             }
         }
         .listStyle(.plain)
-        .navigationTitle("내가 누른 초인종")
+        .navigationTitle("Doorbells I Rang")
         .navigationBarTitleDisplayMode(.inline)
         // 들어올 때, 누르기 화면을 닫았을 때, 앱으로 돌아올 때 답장을 확인한다
         .task { await dataManager.refreshVisitReplies() }
@@ -387,14 +387,14 @@ struct PlateVisitedView: View {
     }
 
     private func row(_ visit: VisitedDoorbell) -> some View {
-        let place = visit.data.name.isEmpty ? "초인종" : visit.data.name
-        let title = visit.data.ownerName.isEmpty ? place : "\(visit.data.ownerName)님 · \(place)"
+        let place = visit.data.name.isEmpty ? String(localized: "Doorbell") : visit.data.name
+        let title = visit.data.ownerName.isEmpty ? place : String(localized: "\(visit.data.ownerName) · \(place)")
         return HStack(alignment: .firstTextBaseline, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.body.weight(.semibold))
                 if let reply = visit.receivedReply {
-                    Text("답장: \(reply.text)")
+                    Text("Reply: \(reply.text)")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 } else {
@@ -405,7 +405,7 @@ struct PlateVisitedView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text("다시 누르기")
+            Text("Ring Again")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Color.bell)
         }
@@ -419,12 +419,12 @@ struct PlateVisitedView: View {
 struct PlateHowToView: View {
     var body: some View {
         List {
-            Label("초인종을 만들면 QR이 든 문패가 나와요", systemImage: "1.circle")
-            Label("문패를 인쇄해 문 앞에 붙여요", systemImage: "2.circle")
-            Label("방문자가 카메라로 비추고 누르면 띵똥이 와요", systemImage: "3.circle")
+            Label("Create a doorbell and get a door sign with its QR code", systemImage: "1.circle")
+            Label("Print the sign and post it on your door", systemImage: "2.circle")
+            Label("Visitors scan it with their camera, tap, and your phone rings", systemImage: "3.circle")
         }
         .listStyle(.plain)
-        .navigationTitle("쓰는 방법")
+        .navigationTitle("How It Works")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

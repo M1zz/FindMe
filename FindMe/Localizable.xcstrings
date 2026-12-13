@@ -1,356 +1,2482 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "REPLY_BODY": {
-      "comment": "답장 푸시 본문. %1$@ = 답장한 사람, %2$@ = 답장 문구",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@: %2$@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@: %2$@"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ rang" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 띵똥을 눌렀어요"
           }
         }
       }
     },
-    "REPLY_TITLE": {
-      "comment": "내가 누른 호출에 답장이 왔을 때의 푸시 제목",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You got a reply"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "답장이 왔어요"
+    "%@ · %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@님 · %2$@"
           }
         }
       }
     },
-    "RING_BODY": {
-      "comment": "초인종 푸시 본문. CloudKit 구독이 서버에서 채운다. %@ = 방문자 이름",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visitor: %@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "방문자: %@"
-          }
-        }
-      }
-    },
-    "RING_TITLE": {
-      "comment": "초인종 푸시 제목. CloudKit 구독이 서버에서 채운다. %@ = QR 제목(장소)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ding-dong! %@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "띵똥! %@"
-          }
-        }
-      }
-    },
-    "Today's Visitors": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 온 사람"
-          }
-        }
-      }
-    },
-    "Tells who rang your doorbells today, newest first.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 내 초인종을 누른 사람을 최근 순으로 알려 줍니다."
-          }
-        }
-      }
-    },
-    "No one rang today.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘은 아무도 누르지 않았어요."
-          }
-        }
-      }
-    },
-    "%lld rings today. The last was %@ at %@, %@.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ring today. It was %@ at %@, %@."
+    "%lld places" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld place"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld rings today. The last was %@ at %@, %@."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld places"
                 }
               }
             }
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 %1$lld번 울렸어요. 마지막은 %4$@, %3$@ · %2$@."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld곳"
           }
         }
       }
     },
-    "Someone": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "익명"
+    "%lld rings today. The last was %@ at %@, %@." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ring today. It was %@ at %@, %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rings today. The last was %@ at %@, %@."
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %1$lld번 울렸어요. 마지막은 %4$@, %3$@ · %2$@."
           }
         }
       }
     },
-    "Reply": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "답장"
+    "1. Register the App Clip in App Store Connect" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. App Store Connect에서 App Clip 등록"
           }
         }
       }
     },
-    "I'm coming out": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지금 나갈게요"
+    "2. Set up Associated Domains" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Associated Domains 설정"
           }
         }
       }
     },
-    "Free in 30 minutes": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30분 후에 가능해요"
+    "3. Host the AASA file on your server" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. AASA 파일 서버에 호스팅"
           }
         }
       }
     },
-    "Busy right now": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지금 바빠요"
+    "4. Configure App Clip Experiences" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. App Clip Experiences 구성"
           }
         }
       }
     },
-    "Free to talk": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "연락 가능해요"
+    "A QR code is created automatically." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동으로 QR 코드가 생성됩니다"
           }
         }
       }
     },
-    "Leave it at the door": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "문 앞에 두고 가세요"
+    "A doorbell for your door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문에 붙이는 초인종"
           }
         }
       }
     },
-    "Reply to Visitor": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "방문자에게 답장"
+    "A visitor scans the QR with their iPhone camera" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 iPhone 카메라로 QR을 스캔하면"
           }
         }
       }
     },
-    "Replies to the latest ring. Visitors see the reply for 10 minutes after ringing.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "가장 최근 호출에 답장합니다. 방문자는 누른 뒤 10분 동안 답장을 볼 수 있어요."
+    "About" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정보"
           }
         }
       }
     },
-    "What should I reply?": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "뭐라고 답장할까요?"
+    "Add a Note" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모 추가"
           }
         }
       }
     },
-    "Reply ${reply} to the latest visitor": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "최근 방문자에게 ${reply} 답장"
+    "Add notes you use often to Favorites." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자주 사용하는 메모는 즐겨찾기에 추가하세요"
           }
         }
       }
     },
-    "Replied to %@: %@": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "답장했어요. %2$@ (%1$@)"
+    "All" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체"
           }
         }
       }
     },
-    "Doorbell": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "초인종"
+    "All your saved doorbells will be deleted." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 저장된 메모가 삭제됩니다."
           }
         }
       }
     },
-    "Get Doorbell QR": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "초인종 QR 받기"
+    "Allow notifications so rings can sound" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림을 허용해야 띵똥이 울립니다"
           }
         }
       }
     },
-    "Gives the QR image of one of your doorbells, ready to print or share.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "내 초인종의 QR 그림을 줍니다. 바로 인쇄하거나 보낼 수 있어요."
+    "An App Clip card appears" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip 카드가 나타남"
           }
         }
       }
     },
-    "Which doorbell?": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "어느 초인종이요?"
+    "An App Clip is a small part of an app that lets people use a feature right away, without installing the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip은 앱의 작은 부분으로, 사용자가 앱을 설치하지 않고도 특정 기능을 바로 사용할 수 있게 해줍니다."
           }
         }
       }
     },
-    "QR for ${doorbell}": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${doorbell} QR"
+    "Anonymous" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름 없음"
           }
         }
       }
     },
-    "Here's the QR for %@.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 초인종 QR이에요."
+    "App Clip Setup" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip 설정"
           }
         }
       }
     },
-    "There's no ring to reply to. You can reply within 10 minutes of a ring.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "답장할 호출이 없어요. 호출이 온 뒤 10분 안에만 답장할 수 있어요."
+    "App Clip Setup Guide" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip 설정 가이드"
           }
         }
       }
     },
-    "Couldn't send the reply. Check your internet and iCloud.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "답장을 보내지 못했어요. 인터넷과 iCloud를 확인해 주세요."
+    "App Clip Support" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip 지원"
           }
         }
       }
     },
-    "Couldn't make that QR. Check the doorbell in the app.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QR을 만들지 못했어요. 앱에서 초인종을 확인해 주세요."
+    "App Store Connect Setup" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store Connect 설정"
           }
         }
       }
     },
-    "Doorbell QR": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "초인종 QR"
+    "Basics" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본 사용법"
+          }
+        }
+      }
+    },
+    "Busy right now" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 바빠요"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        }
+      }
+    },
+    "Check your connection and ring again." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 연결을 확인하고 다시 눌러주세요."
+          }
+        }
+      }
+    },
+    "Check your network connection and iCloud sign-in." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 연결과 iCloud 로그인을 확인해주세요"
+          }
+        }
+      }
+    },
+    "Check your network connection and try again" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 연결을 확인하고 다시 시도해주세요"
+          }
+        }
+      }
+    },
+    "Checking your doorbell…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 확인 중…"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지우기"
+          }
+        }
+      }
+    },
+    "Clear All Rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 삭제"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        }
+      }
+    },
+    "Copy Link" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링크 복사"
+          }
+        }
+      }
+    },
+    "Couldn't Send Reply" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장을 보내지 못했어요"
+          }
+        }
+      }
+    },
+    "Couldn't connect to your doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종에 연결하지 못했어요"
+          }
+        }
+      }
+    },
+    "Couldn't connect your doorbell. Try the check again in a moment." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종을 연결하지 못했어요. 잠시 후 다시 점검해 주세요."
+          }
+        }
+      }
+    },
+    "Couldn't make that QR. Check the doorbell in the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR을 만들지 못했어요. 앱에서 초인종을 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Couldn't read the QR" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 정보를 읽지 못했어요"
+          }
+        }
+      }
+    },
+    "Couldn't read the card. Hold it near your iPhone again." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드를 읽지 못했어요. 다시 대 주세요"
+          }
+        }
+      }
+    },
+    "Couldn't read the server's response." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 응답을 읽지 못했습니다"
+          }
+        }
+      }
+    },
+    "Couldn't ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호출하지 못했어요"
+          }
+        }
+      }
+    },
+    "Couldn't send the reply. Check your internet and iCloud." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장을 보내지 못했어요. 인터넷과 iCloud를 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Couldn't send. Check your network connection." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보내지 못했어요. 네트워크 연결을 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Couldn't write to the card. Hold it near your iPhone again." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "쓰지 못했어요. 다시 대 주세요"
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만들기"
+          }
+        }
+      }
+    },
+    "Create a Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 만들기"
+          }
+        }
+      }
+    },
+    "Create a QR" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 생성"
+          }
+        }
+      }
+    },
+    "Create a doorbell and get a door sign with its QR code" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종을 만들면 QR이 든 문패가 나와요"
+          }
+        }
+      }
+    },
+    "Data" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데이터"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제"
+          }
+        }
+      }
+    },
+    "Delete All Data" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 데이터 삭제"
+          }
+        }
+      }
+    },
+    "Delete Data" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데이터 삭제"
+          }
+        }
+      }
+    },
+    "Delete your entire ring history?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 호출 기록을 삭제하시겠습니까?"
+          }
+        }
+      }
+    },
+    "Ding-dong" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥"
+          }
+        }
+      }
+    },
+    "Ding-dong! Front Door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥! 현관"
+          }
+        }
+      }
+    },
+    "Ding-dong! You rang" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥! 호출했어요"
+          }
+        }
+      }
+    },
+    "Door Sign" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 문패"
+          }
+        }
+      }
+    },
+    "Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종"
+          }
+        }
+      }
+    },
+    "Doorbell Check" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 점검"
+          }
+        }
+      }
+    },
+    "Doorbell QR" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 QR"
+          }
+        }
+      }
+    },
+    "Doorbells" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종"
+          }
+        }
+      }
+    },
+    "Doorbells I Rang" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내가 누른 초인종"
+          }
+        }
+      }
+    },
+    "Earlier" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전"
+          }
+        }
+      }
+    },
+    "Enter a Title" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제목 입력"
+          }
+        }
+      }
+    },
+    "Enter your name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름을 입력하세요"
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기"
+          }
+        }
+      }
+    },
+    "Features" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기능"
+          }
+        }
+      }
+    },
+    "First, make a doorbell and put it on your door.\nWhen visitors ring, it shows up here." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먼저 초인종을 만들어 문 앞에 붙이세요.\n방문자가 누르면 여기로 옵니다."
+          }
+        }
+      }
+    },
+    "Free in 30 minutes" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30분 후에 가능해요"
+          }
+        }
+      }
+    },
+    "Free to talk" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락 가능해요"
+          }
+        }
+      }
+    },
+    "Front Door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현관"
+          }
+        }
+      }
+    },
+    "Front door doorbell QR" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현관 초인종 QR"
+          }
+        }
+      }
+    },
+    "Get Doorbell QR" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 QR 받기"
+          }
+        }
+      }
+    },
+    "Give your note a title." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모의 제목을 입력하세요"
+          }
+        }
+      }
+    },
+    "Gives the QR image of one of your doorbells, ready to print or share." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 초인종의 QR 그림을 줍니다. 바로 인쇄하거나 보낼 수 있어요."
+          }
+        }
+      }
+    },
+    "Help" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도움말"
+          }
+        }
+      }
+    },
+    "Here's the QR for %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 초인종 QR이에요."
+          }
+        }
+      }
+    },
+    "Hold the NFC card near the top of your iPhone" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NFC 카드를 iPhone 윗부분에 대 주세요"
+          }
+        }
+      }
+    },
+    "How It Works" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "쓰는 방법"
+          }
+        }
+      }
+    },
+    "How to Use" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용 방법"
+          }
+        }
+      }
+    },
+    "I'm coming out" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 나갈게요"
+          }
+        }
+      }
+    },
+    "Instant use, no install" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치 없이 즉시 사용"
+          }
+        }
+      }
+    },
+    "Large" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크게"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에"
+          }
+        }
+      }
+    },
+    "Leave it at the door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문 앞에 두고 가세요"
+          }
+        }
+      }
+    },
+    "Leave it blank to ring anonymously" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름을 비워 두면 익명으로 전달됩니다"
+          }
+        }
+      }
+    },
+    "Link Copied" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링크를 복사했어요"
+          }
+        }
+      }
+    },
+    "Loading doorbell…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종을 불러오는 중..."
+          }
+        }
+      }
+    },
+    "Make My Own Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나도 초인종 만들기"
+          }
+        }
+      }
+    },
+    "Make Your Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 초인종 만들기"
+          }
+        }
+      }
+    },
+    "Make a Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 만들러 가기"
+          }
+        }
+      }
+    },
+    "Make a doorbell (QR)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종(QR)을 만들고"
+          }
+        }
+      }
+    },
+    "Make a doorbell to put on your door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문 앞에 붙일 초인종을 만들어 보세요"
+          }
+        }
+      }
+    },
+    "Make it once and keep using it." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번 만들어 두면 계속 쓸 수 있어요."
+          }
+        }
+      }
+    },
+    "Making sure you can receive rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥을 받을 수 있는지 확인하고 있어요"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보통"
+          }
+        }
+      }
+    },
+    "My Desk" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 자리"
+          }
+        }
+      }
+    },
+    "My Doorbells" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 초인종"
+          }
+        }
+      }
+    },
+    "Name the place it goes" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어디에 붙일지 이름을 정하고"
+          }
+        }
+      }
+    },
+    "New Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 초인종"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음"
+          }
+        }
+      }
+    },
+    "No doorbells yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 초인종이 없습니다"
+          }
+        }
+      }
+    },
+    "No one has rung yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 아무도 누르지 않았어요"
+          }
+        }
+      }
+    },
+    "No one rang today." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 아무도 누르지 않았어요."
+          }
+        }
+      }
+    },
+    "No rings yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 띵똥이 없습니다"
+          }
+        }
+      }
+    },
+    "No visited doorbells yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 누른 초인종이 없습니다"
+          }
+        }
+      }
+    },
+    "Note for Visitors" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자에게 보여 줄 안내"
+          }
+        }
+      }
+    },
+    "Notifications are off" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있어요"
+          }
+        }
+      }
+    },
+    "Notifications are off, so rings won't sound" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있어 띵똥이 울리지 않아요"
+          }
+        }
+      }
+    },
+    "Notifications are off. Turn them on in Settings ▸ RingRong ▸ Notifications." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있어요. 설정 앱 ▸ 링롱 ▸ 알림을 켜 주세요."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        }
+      }
+    },
+    "Office" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사무실"
+          }
+        }
+      }
+    },
+    "One tap and they see your note" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "탭하면 바로 메모를 확인!"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        }
+      }
+    },
+    "Opens from a QR code, NFC tag or link" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR, NFC, 링크로 실행"
+          }
+        }
+      }
+    },
+    "Please scan the QR code again" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 코드를 다시 스캔해주세요"
+          }
+        }
+      }
+    },
+    "Point an iPhone camera here to ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 카메라로 비추면 띵똥"
+          }
+        }
+      }
+    },
+    "Print Sign" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문패 인쇄"
+          }
+        }
+      }
+    },
+    "Print on Business Cards" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "명함에 인쇄"
+          }
+        }
+      }
+    },
+    "Print or Send Door Sign" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문패 인쇄 · 보내기"
+          }
+        }
+      }
+    },
+    "Print the QR on your business cards for notes you use often." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자주 사용하는 메모가 있다면 명함에 QR을 인쇄하세요"
+          }
+        }
+      }
+    },
+    "Print the door sign and stick it on your door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문패를 인쇄해서 문 앞에 붙이세요"
+          }
+        }
+      }
+    },
+    "Print the sign and post it on your door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문패를 인쇄해 문 앞에 붙여요"
+          }
+        }
+      }
+    },
+    "Print the sign and put it on your door" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문패를 인쇄해 문 앞에 붙이면"
+          }
+        }
+      }
+    },
+    "Put it on an NFC card and an iPhone only needs to touch it to open the ring screen" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NFC 카드에 넣으면 iPhone을 대기만 해도 띵똥 화면이 열려요"
+          }
+        }
+      }
+    },
+    "QR Code" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 코드"
+          }
+        }
+      }
+    },
+    "QR Settings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 설정"
+          }
+        }
+      }
+    },
+    "QR Size" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 크기"
+          }
+        }
+      }
+    },
+    "QR URL Format" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR URL 형식"
+          }
+        }
+      }
+    },
+    "QR for ${doorbell}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${doorbell} QR"
+          }
+        }
+      }
+    },
+    "REPLY_BODY" : {
+      "comment" : "답장 푸시 본문. %1$@ = 답장한 사람, %2$@ = 답장 문구",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "REPLY_TITLE" : {
+      "comment" : "내가 누른 호출에 답장이 왔을 때의 푸시 제목",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You got a reply"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장이 왔어요"
+          }
+        }
+      }
+    },
+    "RING_BODY" : {
+      "comment" : "초인종 푸시 본문. CloudKit 구독이 서버에서 채운다. %@ = 방문자 이름",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visitor: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자: %@"
+          }
+        }
+      }
+    },
+    "RING_TITLE" : {
+      "comment" : "초인종 푸시 제목. CloudKit 구독이 서버에서 채운다. %@ = QR 제목(장소)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ding-dong! %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥! %@"
+          }
+        }
+      }
+    },
+    "Rang %lld times" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rang once"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rang %lld times"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 누름"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근"
+          }
+        }
+      }
+    },
+    "Replied to %@: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장했어요. %2$@ (%1$@)"
+          }
+        }
+      }
+    },
+    "Replies to the latest ring. Visitors see the reply for 10 minutes after ringing." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 최근 호출에 답장합니다. 방문자는 누른 뒤 10분 동안 답장을 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Reply" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장"
+          }
+        }
+      }
+    },
+    "Reply ${reply} to the latest visitor" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 방문자에게 ${reply} 답장"
+          }
+        }
+      }
+    },
+    "Reply from %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님의 답장"
+          }
+        }
+      }
+    },
+    "Reply received. %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장이 왔어요. %@"
+          }
+        }
+      }
+    },
+    "Reply right from the notification" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 오면 바로 답장할 수 있어요"
+          }
+        }
+      }
+    },
+    "Reply to Visitor" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자에게 답장"
+          }
+        }
+      }
+    },
+    "Reply: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장: %@"
+          }
+        }
+      }
+    },
+    "Ring Again" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 누르기"
+          }
+        }
+      }
+    },
+    "Ring Once More" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 띵똥"
+          }
+        }
+      }
+    },
+    "Ring again (%llds)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 누르기 (%lld초)"
+          }
+        }
+      }
+    },
+    "Ring and I'll be right out" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥을 누르면 바로 나갈게요"
+          }
+        }
+      }
+    },
+    "Ring the Bell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥 누르기"
+          }
+        }
+      }
+    },
+    "RingRong" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링롱"
+          }
+        }
+      }
+    },
+    "Ringing %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님을 호출합니다"
+          }
+        }
+      }
+    },
+    "Ringing…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호출하는 중…"
+          }
+        }
+      }
+    },
+    "Rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥"
+          }
+        }
+      }
+    },
+    "Save Image" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 저장"
+          }
+        }
+      }
+    },
+    "Save the QR image or send it in a message." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 이미지를 저장하거나 카톡/메시지로 공유하세요"
+          }
+        }
+      }
+    },
+    "Saved to Photos" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진에 저장되었습니다"
+          }
+        }
+      }
+    },
+    "Saved to the card" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드에 넣었어요"
+          }
+        }
+      }
+    },
+    "Scan someone's doorbell QR and ring,\nand it's saved here. Next time you can\nring again without scanning." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 사람의 초인종 QR을 스캔해서 띵똥을 누르면\n여기에 남습니다. 다음에는 스캔 없이\n다시 누를 수 있어요."
+          }
+        }
+      }
+    },
+    "Scan the QR with your iPhone camera\nand tap to ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 카메라로 QR을 비추고\n띵똥을 눌러 주세요"
+          }
+        }
+      }
+    },
+    "Sends this device the same ring a visitor would, then checks that the notification really arrives. It won't appear in your history." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 누른 것과 똑같은 띵똥을 이 기기로 보내고, 알림이 실제로 도착하는지 확인합니다. 기록에는 남지 않습니다."
+          }
+        }
+      }
+    },
+    "Sent a notification to %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님에게 알림을 보냈어요."
+          }
+        }
+      }
+    },
+    "Sent a notification to %@. Their reply will show up here." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님에게 알림을 보냈어요. 답장이 오면 여기에 바로 보여요."
+          }
+        }
+      }
+    },
+    "Sent, but no notification arrived within 20 seconds. Check Focus and Settings ▸ RingRong ▸ Notifications." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보냈지만 20초 안에 알림이 오지 않았어요. 집중 모드와 설정 앱 ▸ 링롱 ▸ 알림을 확인해 주세요."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유"
+          }
+        }
+      }
+    },
+    "Share This Doorbell" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유하기"
+          }
+        }
+      }
+    },
+    "Share a different note by QR each time." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매번 다른 메모를 QR로 공유할 수 있어요"
+          }
+        }
+      }
+    },
+    "Shop" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매장"
+          }
+        }
+      }
+    },
+    "Shown to anyone who scans the QR" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR을 스캔한 사람의 화면에 표시됩니다"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud in Settings to receive rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 iCloud에 로그인해야 띵똥을 받을 수 있어요"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud to receive rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud에 로그인해야 띵똥을 받을 수 있어요"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud to receive rings." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud에 로그인해야 띵똥을 받을 수 있어요."
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건너뛰기"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작게"
+          }
+        }
+      }
+    },
+    "Small, under 10 MB" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10MB 미만의 작은 크기"
+          }
+        }
+      }
+    },
+    "Someone" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "익명"
+          }
+        }
+      }
+    },
+    "Someone rang" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누군가 띵똥을 눌렀어요"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld단계 중 %1$lld단계"
+          }
+        }
+      }
+    },
+    "Tap to reply" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "탭해서 답장하기"
+          }
+        }
+      }
+    },
+    "Tells who rang your doorbells today, newest first." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 내 초인종을 누른 사람을 최근 순으로 알려 줍니다."
+          }
+        }
+      }
+    },
+    "Test Notifications" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 오는지 점검하기"
+          }
+        }
+      }
+    },
+    "The App Clip opens so they can ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip이 열리고 띵똥을 누를 수 있어요"
+          }
+        }
+      }
+    },
+    "The card is too small. Shorten the note or use a larger card." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 용량이 모자라요. 메모를 줄이거나 더 큰 카드를 써 주세요"
+          }
+        }
+      }
+    },
+    "The notification arrived. Rings from your door will sound just like this." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 잘 도착했어요. 문 앞에서 눌러도 똑같이 울립니다."
+          }
+        }
+      }
+    },
+    "There's no ring to reply to. You can reply within 10 minutes of a ring." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답장할 호출이 없어요. 호출이 온 뒤 10분 안에만 답장할 수 있어요."
+          }
+        }
+      }
+    },
+    "They scan the QR with the Camera" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라로 QR 스캔"
+          }
+        }
+      }
+    },
+    "This QR can't ring anyone" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 QR에는 호출 기능이 없어요"
+          }
+        }
+      }
+    },
+    "This QR doesn't say whose doorbell it is." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR에 호출 대상 정보가 없습니다"
+          }
+        }
+      }
+    },
+    "This URL opens the App Clip and passes the note in its parameters." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 URL이 App Clip을 실행시키고, 파라미터로 메모 정보를 전달합니다."
+          }
+        }
+      }
+    },
+    "This Week" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주"
+          }
+        }
+      }
+    },
+    "This card can't be written to." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 카드에는 쓸 수 없어요"
+          }
+        }
+      }
+    },
+    "This card is locked, so it can't be written to." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠긴 카드라 쓸 수 없어요"
+          }
+        }
+      }
+    },
+    "Three tabs and simpler lists. Turn it off to go back to the current layout." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "탭을 셋으로 줄이고 목록을 간결하게 바꾼 화면입니다. 끄면 지금 화면으로 돌아옵니다."
+          }
+        }
+      }
+    },
+    "Tips" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "활용 팁"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘"
+          }
+        }
+      }
+    },
+    "Today's Visitors" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 온 사람"
+          }
+        }
+      }
+    },
+    "Touch and hold the notification to reply without opening the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림을 길게 누르면 앱을 열지 않고 바로 답장할 수 있어요."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도"
+          }
+        }
+      }
+    },
+    "Try Ringing Like a Visitor" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자처럼 띵똥 눌러 보기"
+          }
+        }
+      }
+    },
+    "Try the New Layout" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 화면 미리 써 보기"
+          }
+        }
+      }
+    },
+    "Turn On Notifications" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 켜기"
+          }
+        }
+      }
+    },
+    "Turn on notifications so your doorbell can ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림을 켜야 초인종이 울려요"
+          }
+        }
+      }
+    },
+    "Update Notes" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모 업데이트"
+          }
+        }
+      }
+    },
+    "Visited" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누른 초인종"
+          }
+        }
+      }
+    },
+    "Visitor: Delivery driver" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자: 택배 기사님"
+          }
+        }
+      }
+    },
+    "Visitors scan it and ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 스캔해서 띵똥을 누릅니다"
+          }
+        }
+      }
+    },
+    "Visitors scan it with their camera, tap, and your phone rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 카메라로 비추고 누르면 띵똥이 와요"
+          }
+        }
+      }
+    },
+    "Visitors scan the QR and see your note, no install needed." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 스캔 시 앱 설치 없이 바로 메모 확인!"
+          }
+        }
+      }
+    },
+    "Visitors see \"Ringing [your name]\"" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자 화면에 \"OO님을 호출합니다\"로 표시됩니다"
+          }
+        }
+      }
+    },
+    "Visitors see this name when they scan your QR." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR 스캔 시 상대방에게 표시되는 이름입니다"
+          }
+        }
+      }
+    },
+    "Waiting for a reply from %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님의 답장을 기다리는 중"
+          }
+        }
+      }
+    },
+    "We'll notify you when a visitor rings. With notifications off, rings go unnoticed." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 띵똥을 누르면 알림으로 알려 드려요. 알림이 꺼져 있으면 아무도 모르게 지나가요."
+          }
+        }
+      }
+    },
+    "What Happens When Someone Scans?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대방이 QR을 스캔하면?"
+          }
+        }
+      }
+    },
+    "What should I reply?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뭐라고 답장할까요?"
+          }
+        }
+      }
+    },
+    "What's an App Clip?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Clip이란?"
+          }
+        }
+      }
+    },
+    "When a visitor rings, this device gets a notification" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 띵똥을 누르면 이 기기로 알림이 옵니다"
+          }
+        }
+      }
+    },
+    "When a visitor scans the QR on your door and rings, your iPhone rings wherever you are." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 문 앞의 QR을 스캔해 띵똥을 누르면, 어디에 있든 내 iPhone이 울려요."
+          }
+        }
+      }
+    },
+    "When a visitor scans your doorbell QR\nand rings, it's logged here" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방문자가 초인종 QR을 스캔해서\n띵똥을 누르면 여기에 기록됩니다"
+          }
+        }
+      }
+    },
+    "Where will this doorbell go?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어디에 붙일 초인종인가요?"
+          }
+        }
+      }
+    },
+    "Which doorbell?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 초인종이요?"
+          }
+        }
+      }
+    },
+    "Works right away, no install needed" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 설치 없이 바로 사용 가능"
+          }
+        }
+      }
+    },
+    "Write the note you want to share\nFor example: 'Window seat, 2nd floor'" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전달할 메모를 작성하세요\n예: '2층 창가 자리'"
+          }
+        }
+      }
+    },
+    "Write to NFC Card" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NFC 카드에 넣기"
+          }
+        }
+      }
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어제"
+          }
+        }
+      }
+    },
+    "You can turn on notifications later in Settings to receive rings." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에 설정 앱에서 알림을 켜면 띵똥을 받을 수 있어요."
+          }
+        }
+      }
+    },
+    "You haven't rung any doorbells yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 누른 초인종이 없어요"
+          }
+        }
+      }
+    },
+    "You're all set. Your phone rings the moment someone rings." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비됐어요. 띵똥이 오면 바로 울려요."
+          }
+        }
+      }
+    },
+    "Your Name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 이름"
+          }
+        }
+      }
+    },
+    "Your doorbell is on" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종이 켜져 있어요"
+          }
+        }
+      }
+    },
+    "Your name (optional)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 이름 (선택)"
+          }
+        }
+      }
+    },
+    "e.g. Alex Kim" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예: 김멘토"
+          }
+        }
+      }
+    },
+    "e.g. Front Door, Office 301" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예: 현관, 3층 사무실"
+          }
+        }
+      }
+    },
+    "e.g. Ring and I'll be right out" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예: 띵똥을 누르면 바로 나갈게요"
+          }
+        }
+      }
+    },
+    "iCloud sign-in needed" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud 로그인이 필요해요"
+          }
+        }
+      }
+    },
+    "the owner" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대방"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

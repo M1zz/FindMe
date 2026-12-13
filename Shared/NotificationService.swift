@@ -17,8 +17,8 @@ enum RingError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingOwner: return "QR에 호출 대상 정보가 없습니다"
-        case .badResponse: return "서버 응답을 읽지 못했습니다"
+        case .missingOwner: return String(localized: "This QR doesn't say whose doorbell it is.")
+        case .badResponse: return String(localized: "Couldn't read the server's response.")
         case .server(let status): return "CloudKit API error: \(status)"
         case .rejected(let code): return "CloudKit rejected: \(code)"
         }
@@ -125,7 +125,7 @@ struct NotificationService {
             return nil
         }
         // 답장 푸시 본문에 그대로 쓰이도록 문구로 저장한다 (예전 형식은 코드값)
-        return RingReply(rawValue: value) ?? RingReply.allCases.first { $0.text == value }
+        return RingReply.matching(value)
     }
 
     // MARK: - Request
@@ -179,7 +179,7 @@ struct NotificationService {
 
         guard let keyData = Data(base64Encoded: privateKeyBase64) else {
             throw NSError(domain: "NotificationService", code: -1,
-                          userInfo: [NSLocalizedDescriptionKey: "비밀키 디코딩 실패"])
+                          userInfo: [NSLocalizedDescriptionKey: "Private key decoding failed"])
         }
         let privateKey = try P256.Signing.PrivateKey(derRepresentation: keyData)
         let signature = try privateKey.signature(for: Data(message.utf8))

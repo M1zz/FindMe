@@ -57,12 +57,12 @@ struct OnboardingView: View {
                 }
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(lastStep + 1)단계 중 \(step + 1)단계")
+            .accessibilityLabel("Step \(step + 1) of \(lastStep + 1)")
 
             Spacer()
 
             if step < lastStep {
-                Button("건너뛰기") { onFinish(false) }
+                Button("Skip") { onFinish(false) }
                     .font(.body)
             }
         }
@@ -73,8 +73,8 @@ struct OnboardingView: View {
     // MARK: - 1. 띵똥 눌러 보기
     private var ringStep: some View {
         VStack(spacing: 24) {
-            title("문에 붙이는 초인종",
-                  "방문자가 문 앞의 QR을 스캔해 띵똥을 누르면, 어디에 있든 내 iPhone이 울려요.")
+            title("A doorbell for your door",
+                  "When a visitor scans the QR on your door and rings, your iPhone rings wherever you are.")
 
             // 문 앞에 붙는 그 패널 그대로
             DoorbellPlate(locationData: Self.sample, qrImage: Self.sampleQR, qrSize: 168)
@@ -85,14 +85,14 @@ struct OnboardingView: View {
                 .background(Self.orange)
                 .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("현관 초인종 QR")
+                .accessibilityLabel("Front door doorbell QR")
 
             if rang {
                 ringBanner
                     .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
             } else {
                 Button(action: ring) {
-                    Label("방문자처럼 띵똥 눌러 보기", systemImage: "hand.tap.fill")
+                    Label("Try Ringing Like a Visitor", systemImage: "hand.tap.fill")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
@@ -115,16 +115,16 @@ struct OnboardingView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("띵똥! 현관")
+                    Text("Ding-dong! Front Door")
                         .font(.body.weight(.semibold))
-                    Text("방문자: 택배 기사님")
+                    Text("Visitor: Delivery driver")
                         .font(.body)
                         .foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
             }
 
-            Text("알림을 길게 누르면 앱을 열지 않고 바로 답장할 수 있어요.")
+            Text("Touch and hold the notification to reply without opening the app.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
 
@@ -163,15 +163,15 @@ struct OnboardingView: View {
                 .foregroundStyle(permission == false ? Color.secondary : Self.orange)
                 .accessibilityHidden(true)
 
-            title("알림을 켜야 초인종이 울려요",
-                  "방문자가 띵똥을 누르면 알림으로 알려 드려요. 알림이 꺼져 있으면 아무도 모르게 지나가요.")
+            title("Turn on notifications so your doorbell can ring",
+                  "We'll notify you when a visitor rings. With notifications off, rings go unnoticed.")
 
             switch permission {
             case true?:
-                Label("준비됐어요. 띵똥이 오면 바로 울려요.", systemImage: "checkmark.circle.fill")
+                Label("You're all set. Your phone rings the moment someone rings.", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
             case false?:
-                Text("나중에 설정 앱에서 알림을 켜면 띵똥을 받을 수 있어요.")
+                Text("You can turn on notifications later in Settings to receive rings.")
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             case nil:
@@ -196,12 +196,12 @@ struct OnboardingView: View {
                 .foregroundStyle(Self.orange)
                 .accessibilityHidden(true)
 
-            title("내 초인종 만들기", "한 번 만들어 두면 계속 쓸 수 있어요.")
+            title("Make Your Doorbell", "Make it once and keep using it.")
 
             VStack(alignment: .leading, spacing: 12) {
-                GuideRow(number: 1, text: "어디에 붙일지 이름을 정하고")
-                GuideRow(number: 2, text: "문패를 인쇄해 문 앞에 붙이면")
-                GuideRow(number: 3, text: "방문자가 스캔해서 띵똥을 누릅니다")
+                GuideRow(number: 1, text: "Name the place it goes")
+                GuideRow(number: 2, text: "Print the sign and put it on your door")
+                GuideRow(number: 3, text: "Visitors scan it and ring")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(20)
@@ -215,14 +215,14 @@ struct OnboardingView: View {
         VStack(spacing: 8) {
             switch step {
             case 1 where permission == nil:
-                primaryButton("알림 켜기", action: askPermission)
+                primaryButton("Turn On Notifications", action: askPermission)
             case lastStep:
-                primaryButton("내 초인종 만들기") { onFinish(true) }
-                Button("나중에") { onFinish(false) }
+                primaryButton("Make Your Doorbell") { onFinish(true) }
+                Button("Later") { onFinish(false) }
                     .font(.body)
                     .padding(.vertical, 8)
             default:
-                primaryButton("다음") {
+                primaryButton("Next") {
                     withAnimation(reduceMotion ? nil : .easeInOut) { step += 1 }
                 }
             }
@@ -232,7 +232,7 @@ struct OnboardingView: View {
     }
 
     // MARK: - Parts
-    private func title(_ heading: String, _ message: String) -> some View {
+    private func title(_ heading: LocalizedStringKey, _ message: LocalizedStringKey) -> some View {
         VStack(spacing: 8) {
             Text(heading)
                 .font(.title2.weight(.bold))
@@ -245,7 +245,7 @@ struct OnboardingView: View {
         }
     }
 
-    private func primaryButton(_ label: String, action: @escaping () -> Void) -> some View {
+    private func primaryButton(_ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
                 .font(.headline)
@@ -259,7 +259,7 @@ struct OnboardingView: View {
 
     // MARK: - Sample
     /// 눌러 보기용 초인종. 소유자가 없어 실제로는 울리지 않고 저장하지도 않는다.
-    private static let sample = LocationData(name: "현관", memo: "띵똥을 누르면 바로 나갈게요")
+    private static let sample = LocationData(name: String(localized: "Front Door"), memo: String(localized: "Ring and I'll be right out"))
 
     private static let sampleQR = QRGenerator.shared.generateLocationQR(location: sample, size: 600)
 

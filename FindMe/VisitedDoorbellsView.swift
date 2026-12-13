@@ -20,7 +20,7 @@ struct VisitedDoorbellsView: View {
                     visitsList
                 }
             }
-            .navigationTitle("누른 초인종")
+            .navigationTitle("Visited")
             // 탭에 들어올 때, 누르기 화면을 닫았을 때, 앱으로 돌아올 때 답장을 확인한다
             .task { await dataManager.refreshVisitReplies() }
             .onChange(of: dataManager.ringTarget) { _, target in
@@ -39,11 +39,11 @@ struct VisitedDoorbellsView: View {
                 .font(.system(size: 60))
                 .foregroundStyle(.secondary)
 
-            Text("아직 누른 초인종이 없습니다")
+            Text("No visited doorbells yet")
                 .font(.title3)
                 .fontWeight(.semibold)
 
-            Text("다른 사람의 초인종 QR을 스캔해서 띵똥을 누르면\n여기에 남습니다. 다음에는 스캔 없이\n다시 누를 수 있어요.")
+            Text("Scan someone's doorbell QR and ring,\nand it's saved here. Next time you can\nring again without scanning.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -99,13 +99,13 @@ struct VisitedDoorbellRow: View {
                 HStack(spacing: 6) {
                     Text(visit.lastRungAt, style: .relative)
                     Text("·")
-                    Text("\(visit.ringCount)번 누름")
+                    Text("Rang \(visit.ringCount) times")
                 }
                 .font(.body)
                 .foregroundStyle(.secondary)
 
                 if let reply = visit.receivedReply {
-                    Label("답장: \(reply.text)", systemImage: "bubble.left.fill")
+                    Label("Reply: \(reply.text)", systemImage: "bubble.left.fill")
                         .font(.body)
                         .foregroundStyle(.green)
                 }
@@ -113,7 +113,7 @@ struct VisitedDoorbellRow: View {
 
             Spacer()
 
-            Text("다시 누르기")
+            Text("Ring Again")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.blue)
         }
@@ -121,8 +121,8 @@ struct VisitedDoorbellRow: View {
     }
 
     private var title: String {
-        let place = visit.data.name.isEmpty ? "초인종" : visit.data.name
-        return visit.data.ownerName.isEmpty ? place : "\(visit.data.ownerName)님 · \(place)"
+        let place = visit.data.name.isEmpty ? String(localized: "Doorbell") : visit.data.name
+        return visit.data.ownerName.isEmpty ? place : String(localized: "\(visit.data.ownerName) · \(place)")
     }
 }
 
@@ -146,7 +146,7 @@ struct RingSheetView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("닫기") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
         }

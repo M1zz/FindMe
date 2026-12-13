@@ -25,14 +25,14 @@ struct SettingsView: View {
             Form {
                 // 내 이름
                 Section {
-                    TextField("이름을 입력하세요", text: $ownerName)
+                    TextField("Enter your name", text: $ownerName)
                         .onChange(of: ownerName) { _, newValue in
                             UserDefaults.standard.set(newValue, forKey: "ownerName")
                         }
                 } header: {
-                    Text("내 이름")
+                    Text("Your Name")
                 } footer: {
-                    Text("QR 스캔 시 상대방에게 표시되는 이름입니다")
+                    Text("Visitors see this name when they scan your QR.")
                 }
 
                 // 초인종 점검 (실제로 누르는 곳은 App Clip — 여기는 알림이 오는지 확인만)
@@ -41,7 +41,7 @@ struct SettingsView: View {
                         runTest()
                     } label: {
                         HStack {
-                            Label("알림이 오는지 점검하기", systemImage: "checkmark.shield")
+                            Label("Test Notifications", systemImage: "checkmark.shield")
                             Spacer()
                             if isTesting { ProgressView() }
                         }
@@ -53,9 +53,9 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 } header: {
-                    Text("초인종 점검")
+                    Text("Doorbell Check")
                 } footer: {
-                    Text("방문자가 누른 것과 똑같은 띵똥을 이 기기로 보내고, 알림이 실제로 도착하는지 확인합니다. 기록에는 남지 않습니다.")
+                    Text("Sends this device the same ring a visitor would, then checks that the notification really arrives. It won't appear in your history.")
                         .font(.body)
                 }
 
@@ -69,9 +69,9 @@ struct SettingsView: View {
                                 .foregroundStyle(Color.bell)
 
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("App Clip 지원")
+                                Text("App Clip Support")
                                     .font(.headline)
-                                Text("QR 스캔 시 앱 설치 없이 바로 메모 확인!")
+                                Text("Visitors scan the QR and see your note, no install needed.")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -79,13 +79,13 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 8)
                 } header: {
-                    Text("기능")
+                    Text("Features")
                 }
                 }
 
                 // QR 설정
                 Section {
-                    Picker("QR 크기", selection: $dataManager.settings.qrSize) {
+                    Picker("QR Size", selection: $dataManager.settings.qrSize) {
                         ForEach(QRSize.allCases, id: \.self) { size in
                             Text(size.displayName).tag(size)
                         }
@@ -94,7 +94,7 @@ struct SettingsView: View {
                         dataManager.saveData()
                     }
                 } header: {
-                    Text("QR 설정")
+                    Text("QR Settings")
                 }
 
                 // 사용 방법
@@ -103,37 +103,37 @@ struct SettingsView: View {
                         NavigationLink {
                             PlateHowToView()
                         } label: {
-                            Label("쓰는 방법", systemImage: "questionmark.circle")
+                            Label("How It Works", systemImage: "questionmark.circle")
                         }
                     } else {
                         NavigationLink {
                             HowToUseView()
                         } label: {
-                            Label("사용 방법", systemImage: "questionmark.circle")
+                            Label("How to Use", systemImage: "questionmark.circle")
                         }
 
                         NavigationLink {
                             AppClipSetupGuideView()
                         } label: {
-                            Label("App Clip 설정 가이드", systemImage: "appclip")
+                            Label("App Clip Setup Guide", systemImage: "appclip")
                         }
                     }
                 } header: {
-                    Text("도움말")
+                    Text("Help")
                 }
 
                 // 새 화면 짜임은 원하는 사람만 먼저 써 본다
                 Section {
-                    Toggle("새 화면 미리 써 보기", isOn: $newDesign)
+                    Toggle("Try the New Layout", isOn: $newDesign)
                 } footer: {
-                    Text("탭을 셋으로 줄이고 목록을 간결하게 바꾼 화면입니다. 끄면 지금 화면으로 돌아옵니다.")
+                    Text("Three tabs and simpler lists. Turn it off to go back to the current layout.")
                 }
 
                 // 의견 보내기 · 리뷰 남기기 · Siri와 단축어 · 개인정보 처리방침 · 지원 페이지 · 버전. 전부 LeeoKit 이 준다.
                 Section {
                     LeeoSupportSection<FindMeSpec>()
                 } header: {
-                    Text("정보")
+                    Text("About")
                 }
 
                 // 데이터
@@ -141,24 +141,24 @@ struct SettingsView: View {
                     Button(role: .destructive) {
                         showingDeleteAlert = true
                     } label: {
-                        Label("모든 데이터 삭제", systemImage: "trash")
+                        Label("Delete All Data", systemImage: "trash")
                     }
                 } header: {
-                    Text("데이터")
+                    Text("Data")
                 }
             }
-            .navigationTitle("설정")
+            .navigationTitle("Settings")
             .onAppear {
                 ownerName = UserDefaults.standard.string(forKey: "ownerName") ?? ""
             }
-            .alert("데이터 삭제", isPresented: $showingDeleteAlert) {
-                Button("취소", role: .cancel) {}
-                Button("삭제", role: .destructive) {
+            .alert("Delete Data", isPresented: $showingDeleteAlert) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete", role: .destructive) {
                     dataManager.savedLocations.removeAll()
                     dataManager.saveData()
                 }
             } message: {
-                Text("모든 저장된 메모가 삭제됩니다.")
+                Text("All your saved doorbells will be deleted.")
             }
         }
     }
@@ -170,15 +170,15 @@ extension SettingsView {
         testResult = nil
         let place = dataManager.savedLocations.first?.data.name ?? ""
         Task {
-            let result = await notificationManager.sendTestRing(placeName: place.isEmpty ? "초인종" : place)
+            let result = await notificationManager.sendTestRing(placeName: place.isEmpty ? String(localized: "Doorbell") : place)
             isTesting = false
             testResult = switch result {
-            case .arrived: "알림이 잘 도착했어요. 문 앞에서 눌러도 똑같이 울립니다."
-            case .notReady(.notificationsOff): "알림이 꺼져 있어요. 설정 앱 ▸ 링롱 ▸ 알림을 켜 주세요."
-            case .notReady(.noICloud): "iCloud에 로그인해야 띵똥을 받을 수 있어요."
-            case .notReady: "초인종을 연결하지 못했어요. 잠시 후 다시 점검해 주세요."
-            case .sendFailed: "보내지 못했어요. 네트워크 연결을 확인해 주세요."
-            case .noPush: "보냈지만 20초 안에 알림이 오지 않았어요. 집중 모드와 설정 앱 ▸ 링롱 ▸ 알림을 확인해 주세요."
+            case .arrived: String(localized: "The notification arrived. Rings from your door will sound just like this.")
+            case .notReady(.notificationsOff): String(localized: "Notifications are off. Turn them on in Settings ▸ RingRong ▸ Notifications.")
+            case .notReady(.noICloud): String(localized: "Sign in to iCloud to receive rings.")
+            case .notReady: String(localized: "Couldn't connect your doorbell. Try the check again in a moment.")
+            case .sendFailed: String(localized: "Couldn't send. Check your network connection.")
+            case .noPush: String(localized: "Sent, but no notification arrived within 20 seconds. Check Focus and Settings ▸ RingRong ▸ Notifications.")
             }
         }
     }
@@ -191,56 +191,56 @@ struct HowToUseView: View {
             VStack(alignment: .leading, spacing: 24) {
                 // 기본 사용법
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("기본 사용법")
+                    Text("Basics")
                         .font(.headline)
 
-                    StepView(number: 1, title: "제목 입력", description: "메모의 제목을 입력하세요")
-                    StepView(number: 2, title: "메모 추가", description: "전달할 메모를 작성하세요\n예: '2층 창가 자리'")
-                    StepView(number: 3, title: "QR 생성", description: "자동으로 QR 코드가 생성됩니다")
-                    StepView(number: 4, title: "공유", description: "QR 이미지를 저장하거나 카톡/메시지로 공유하세요")
+                    StepView(number: 1, title: "Enter a Title", description: "Give your note a title.")
+                    StepView(number: 2, title: "Add a Note", description: "Write the note you want to share\nFor example: 'Window seat, 2nd floor'")
+                    StepView(number: 3, title: "Create a QR", description: "A QR code is created automatically.")
+                    StepView(number: 4, title: "Share", description: "Save the QR image or send it in a message.")
                 }
 
                 Divider()
 
                 // 활용 팁
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("활용 팁")
+                    Text("Tips")
                         .font(.headline)
 
-                    TipView(icon: "creditcard", title: "명함에 인쇄", description: "자주 사용하는 메모가 있다면 명함에 QR을 인쇄하세요")
-                    TipView(icon: "star", title: "즐겨찾기", description: "자주 사용하는 메모는 즐겨찾기에 추가하세요")
-                    TipView(icon: "arrow.clockwise", title: "메모 업데이트", description: "매번 다른 메모를 QR로 공유할 수 있어요")
+                    TipView(icon: "creditcard", title: "Print on Business Cards", description: "Print the QR on your business cards for notes you use often.")
+                    TipView(icon: "star", title: "Favorites", description: "Add notes you use often to Favorites.")
+                    TipView(icon: "arrow.clockwise", title: "Update Notes", description: "Share a different note by QR each time.")
                 }
 
                 Divider()
 
                 // 상대방 경험
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("상대방이 QR을 스캔하면?")
+                    Text("What Happens When Someone Scans?")
                         .font(.headline)
 
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "1.circle.fill")
                                 .foregroundStyle(Color.bell)
-                            Text("카메라로 QR 스캔")
+                            Text("They scan the QR with the Camera")
                         }
 
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "2.circle.fill")
                                 .foregroundStyle(Color.bell)
-                            Text("App Clip 카드가 나타남")
+                            Text("An App Clip card appears")
                         }
 
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "3.circle.fill")
                                 .foregroundStyle(Color.bell)
-                            Text("탭하면 바로 메모를 확인!")
+                            Text("One tap and they see your note")
                         }
                     }
                     .font(.subheadline)
 
-                    Text("앱 설치 없이 바로 사용 가능")
+                    Text("Works right away, no install needed")
                         .font(.caption)
                         .foregroundStyle(Color.ready)
                         .padding(.top, 8)
@@ -248,7 +248,7 @@ struct HowToUseView: View {
             }
             .padding()
         }
-        .navigationTitle("사용 방법")
+        .navigationTitle("How to Use")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -256,8 +256,8 @@ struct HowToUseView: View {
 // MARK: - Step View
 struct StepView: View {
     let number: Int
-    let title: String
-    let description: String
+    let title: LocalizedStringKey
+    let description: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
@@ -284,8 +284,8 @@ struct StepView: View {
 // MARK: - Tip View
 struct TipView: View {
     let icon: String
-    let title: String
-    let description: String
+    let title: LocalizedStringKey
+    let description: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -314,29 +314,29 @@ struct AppClipSetupGuideView: View {
             VStack(alignment: .leading, spacing: 24) {
                 // 개요
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("App Clip이란?")
+                    Text("What's an App Clip?")
                         .font(.headline)
 
-                    Text("App Clip은 앱의 작은 부분으로, 사용자가 앱을 설치하지 않고도 특정 기능을 바로 사용할 수 있게 해줍니다.")
+                    Text("An App Clip is a small part of an app that lets people use a feature right away, without installing the app.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
 
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Color.ready)
-                        Text("10MB 미만의 작은 크기")
+                        Text("Small, under 10 MB")
                     }
 
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Color.ready)
-                        Text("QR, NFC, 링크로 실행")
+                        Text("Opens from a QR code, NFC tag or link")
                     }
 
                     HStack {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Color.ready)
-                        Text("설치 없이 즉시 사용")
+                        Text("Instant use, no install")
                     }
                 }
                 .font(.subheadline)
@@ -345,14 +345,14 @@ struct AppClipSetupGuideView: View {
 
                 // 설정 방법
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("App Store Connect 설정")
+                    Text("App Store Connect Setup")
                         .font(.headline)
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("1. App Store Connect에서 App Clip 등록")
-                        Text("2. Associated Domains 설정")
-                        Text("3. AASA 파일 서버에 호스팅")
-                        Text("4. App Clip Experiences 구성")
+                        Text("1. Register the App Clip in App Store Connect")
+                        Text("2. Set up Associated Domains")
+                        Text("3. Host the AASA file on your server")
+                        Text("4. Configure App Clip Experiences")
                     }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -362,23 +362,23 @@ struct AppClipSetupGuideView: View {
 
                 // URL 형식
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("QR URL 형식")
+                    Text("QR URL Format")
                         .font(.headline)
 
-                    Text("https://m1zz.github.io/FindMe/l?owner=이름&memo=메모&name=제목&token=xxx")
+                    Text(verbatim: "https://m1zz.github.io/FindMe/l?owner=…&memo=…&name=…&oid=…")
                         .font(.system(.caption, design: .monospaced))
                         .padding()
                         .background(Color(.systemGray6))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
 
-                    Text("이 URL이 App Clip을 실행시키고, 파라미터로 메모 정보를 전달합니다.")
+                    Text("This URL opens the App Clip and passes the note in its parameters.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
             .padding()
         }
-        .navigationTitle("App Clip 설정")
+        .navigationTitle("App Clip Setup")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

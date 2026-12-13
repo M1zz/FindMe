@@ -87,7 +87,7 @@ struct ClipContentView: View {
                 if data.canRing {
                     statusCard(data)
 
-                    TextField("내 이름 (선택)", text: $viewerName)
+                    TextField("Your name (optional)", text: $viewerName)
                         .font(.body)
                         .textContentType(.name)
                         .submitLabel(.done)
@@ -98,11 +98,11 @@ struct ClipContentView: View {
 
                     ringButton(data)
 
-                    Text("이름을 비워 두면 익명으로 전달됩니다")
+                    Text("Leave it blank to ring anonymously")
                         .font(.body)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("이 QR에는 호출 기능이 없어요")
+                    Text("This QR can't ring anyone")
                         .font(.body)
                         .foregroundStyle(.secondary)
                 }
@@ -111,7 +111,7 @@ struct ClipContentView: View {
                     Button {
                         showingAppStoreOverlay = true
                     } label: {
-                        Label("나도 초인종 만들기", systemImage: "arrow.down.app")
+                        Label("Make My Own Doorbell", systemImage: "arrow.down.app")
                             .font(.body)
                             .frame(maxWidth: .infinity)
                             .padding()
@@ -144,13 +144,13 @@ struct ClipContentView: View {
                 .font(.system(size: 72))
                 .foregroundStyle(Color(DoorbellPalette.orange))
 
-            Text(data.name.isEmpty ? "초인종" : data.name)
+            Text(data.name.isEmpty ? String(localized: "Doorbell") : data.name)
                 .font(.title)
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
 
             if !data.ownerName.isEmpty {
-                Text("\(data.ownerName)님을 호출합니다")
+                Text("Ringing \(data.ownerName)")
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -161,7 +161,7 @@ struct ClipContentView: View {
     // MARK: - Status Card
     @ViewBuilder
     private func statusCard(_ data: LocationData) -> some View {
-        let owner = data.ownerName.isEmpty ? "상대방" : data.ownerName
+        let owner = data.ownerName.isEmpty ? String(localized: "the owner") : data.ownerName
 
         if let reply {
             ReplyBubble(text: reply.text, owner: owner)
@@ -174,10 +174,10 @@ struct ClipContentView: View {
                 statusBox(
                     icon: "checkmark.circle.fill",
                     color: .green,
-                    title: "띵똥! 호출했어요",
+                    title: String(localized: "Ding-dong! You rang"),
                     message: isWaitingForReply
-                        ? "\(owner)님에게 알림을 보냈어요. 답장이 오면 여기에 바로 보여요."
-                        : "\(owner)님에게 알림을 보냈어요."
+                        ? String(localized: "Sent a notification to \(owner). Their reply will show up here.")
+                        : String(localized: "Sent a notification to \(owner).")
                 )
                 if isWaitingForReply {
                     WaitingBubble(owner: owner)
@@ -187,8 +187,8 @@ struct ClipContentView: View {
                 statusBox(
                     icon: "exclamationmark.triangle.fill",
                     color: .red,
-                    title: "호출하지 못했어요",
-                    message: "네트워크 연결을 확인하고 다시 눌러주세요."
+                    title: String(localized: "Couldn't ring"),
+                    message: String(localized: "Check your connection and ring again.")
                 )
             }
         }
@@ -231,13 +231,13 @@ struct ClipContentView: View {
                     if isSending {
                         ProgressView()
                             .tint(.white)
-                        Text("호출하는 중…")
+                        Text("Ringing…")
                     } else if remaining > 0 {
                         Image(systemName: "hourglass")
-                        Text("다시 누르기 (\(remaining)초)")
+                        Text("Ring again (\(remaining)s)")
                     } else {
                         Image(systemName: "bell.fill")
-                        Text(sentRingID == nil ? "띵똥 누르기" : "다시 띵똥")
+                        sentRingID == nil ? Text("Ring the Bell") : Text("Ring Once More")
                     }
                 }
                 .font(.title2.weight(.bold))
@@ -257,7 +257,7 @@ struct ClipContentView: View {
             ProgressView()
                 .scaleEffect(1.5)
 
-            Text("초인종을 불러오는 중...")
+            Text("Loading doorbell…")
                 .font(.body)
                 .foregroundStyle(.secondary)
         }
@@ -271,11 +271,11 @@ struct ClipContentView: View {
                 .font(.system(size: 60))
                 .foregroundStyle(.secondary)
 
-            Text("QR 정보를 읽지 못했어요")
+            Text("Couldn't read the QR")
                 .font(.title3)
                 .fontWeight(.semibold)
 
-            Text("QR 코드를 다시 스캔해주세요")
+            Text("Please scan the QR code again")
                 .font(.body)
                 .foregroundStyle(.secondary)
         }
@@ -309,7 +309,7 @@ struct ClipContentView: View {
             do {
                 let ringID = try await NotificationService.notifyOwner(
                     ownerID: data.ownerID,
-                    locationName: data.name.isEmpty ? "초인종" : data.name,
+                    locationName: data.name.isEmpty ? String(localized: "Doorbell") : data.name,
                     viewerName: viewerName,
                     replyTo: visitorID
                 )
@@ -342,7 +342,7 @@ struct ClipContentView: View {
                 // 기다리던 말풍선이 그 자리에서 답장으로 튀어 오른다
                 withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { reply = received }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
-                UIAccessibility.post(notification: .announcement, argument: "답장이 왔어요. \(received.text)")
+                UIAccessibility.post(notification: .announcement, argument: String(localized: "Reply received. \(received.text)"))
                 return
             }
         }
@@ -376,7 +376,7 @@ private struct WaitingBubble: View {
     var body: some View {
         HStack(spacing: 12) {
             TypingDots()
-            Text("\(owner)님의 답장을 기다리는 중")
+            Text("Waiting for a reply from \(owner)")
                 .font(.body)
                 .foregroundStyle(.secondary)
             Spacer(minLength: 0)
@@ -424,7 +424,7 @@ private struct ReplyBubble: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label("\(owner)님의 답장", systemImage: "bubble.left.fill")
+            Label("Reply from \(owner)", systemImage: "bubble.left.fill")
                 .font(.body.weight(.semibold))
             Text(text)
                 .font(.title.weight(.bold))

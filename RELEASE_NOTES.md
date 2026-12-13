@@ -9,8 +9,8 @@
 
 ### App Store (English)
 
-Ringing the doorbell now plays a ding-dong sound
-Doorbell alerts arrive faster, with sound
+Ringing a doorbell now plays a ding-dong
+Ring alerts arrive faster, with sound
 
 ## 2026.50.3
 
