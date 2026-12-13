@@ -50,7 +50,7 @@
 
 앱 사용 중 문제가 있거나 개선 의견이 있으시면 아래로 연락해주세요.
 
-**이메일**: [your-email@example.com](mailto:your-email@example.com)
+**이메일**: [leeo@kakao.com](mailto:leeo@kakao.com)
 
 **GitHub Issues**: [github.com/m1zz/FindMe/issues](https://github.com/m1zz/FindMe/issues)
 
