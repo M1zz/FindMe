@@ -7,6 +7,11 @@
 초인종을 누르면 띵똥 소리가 울려요
 띵똥 알림이 더 빠르게 소리와 함께 와요
 
+### App Store (English)
+
+Ringing the doorbell now plays a ding-dong sound
+Doorbell alerts arrive faster, with sound
+
 ## 2026.50.3
 
 ### 앱스토어 (한국어)

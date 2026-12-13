@@ -54,6 +54,56 @@ https://m1zz.github.io/FindMe/support
 
 https://m1zz.github.io/FindMe/privacy
 
+## English (en-US)
+
+### 이름
+
+RingRong - QR Doorbell
+
+### 부제
+
+On your door, rings your phone
+
+### 설명
+
+Put one QR code on your door, and your iPhone rings the moment a visitor scans it.
+Visitors do not need to install anything. They scan the QR with the camera and tap once.
+
+Great for labs, offices, counseling rooms and studios where you are often away from your desk.
+No more knocking, waiting and leaving. You know right away who stopped by.
+
+Make a doorbell
+Type a place name to create a doorbell, then get its QR code and a door sign right away.
+Save the sign to Photos or print it and stick it on your door.
+
+Get rung
+When someone rings, you get a notification with the place and the visitor's name.
+Rings that came in while the app was closed are all there when you open it again.
+Unread rings show as a badge.
+
+Reply
+Pick a reply right from the notification.
+Replies like Coming now, Free in 30 minutes, Busy right now and Leave it at the door appear on the visitor's screen.
+
+Ring again
+Visitors who have the app keep a history of doorbells they rang, so next time they can ring without scanning.
+Visitors get notified when a reply comes in, too.
+
+Test your doorbell
+Check in Settings that notifications arrive properly.
+
+### 키워드
+
+visitor,door sign,office,lab,knock,app clip,delivery,guest,away,front door,reception,bell,buzzer
+
+### 지원 URL
+
+https://m1zz.github.io/FindMe/support
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/FindMe/privacy
+
 ## 심사 메모
 
 <!-- 앱 심사 정보 ▸ 메모 칸에 그대로 올라간다 (영어로, 4000자까지).
