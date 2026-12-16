@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "commit": "0387dc4",
+  "verdict": "needs-human",
+  "passed": 20,
+  "failed": 4,
+  "device": "iPhone 16 Plus (실기기, 00008140-001143310113001C)",
+  "locales": ["ko", "en-US"],
+  "bugs": [
+    {"id": "B1", "title": "스토어가 약속한 답장 '문 앞에 두고 가세요' 가 알림 답장에 없음", "severity": "medium", "locale": "ko", "test": "FindMeUITests/QACoreTests/testNotificationRepliesMatchStore"},
+    {"id": "B2", "title": "설정 ▸ 사용 방법이 다른 앱(메모 공유)을 설명함", "severity": "medium", "locale": "ko", "test": "FindMeUITests/QAContentTests/testHowToUseDescribesDoorbell"},
+    {"id": "B3", "title": "설정 ▸ App Clip 설정 가이드가 개발자용 안내(App Store Connect · AASA)를 보여 줌", "severity": "medium", "locale": "ko", "test": "FindMeUITests/QAContentTests/testNoDeveloperSetupGuideForUsers"},
+    {"id": "B4", "title": "설정 ▸ App Clip 지원 설명이 '메모 확인' 이라고 함", "severity": "low", "locale": "ko,en-US", "test": "FindMeUITests/QAContentTests/testAppClipFeatureTextMatchesApp"}
+  ],
+  "suspects": [
+    {"id": "S1", "title": "사진 권한을 거절한 뒤에도 이미지 저장에 '사진에 저장되었습니다' 가 뜸 (실제 저장 여부 미확인)", "severity": "medium", "locale": "ko", "test": "FindMeUITests/QAButtonTests/testSaveImageGivesFeedback"},
+    {"id": "S2", "title": "앱이 깔린 기기에서 초인종 링크를 열면 앱 대신 Safari 웹 페이지가 열림", "severity": "medium", "locale": "ko", "test": ""}
+  ],
+  "notChecked": [
+    "방문자가 QR을 찍어 App Clip에서 띵똥 → 주인 폰 알림 (카메라 · App Clip · 다른 기기 필요)",
+    "고른 답장이 방문자 화면에 뜨고 방문자에게 알림이 가는지",
+    "누른 초인종에서 QR 없이 다시 누르기",
+    "앱이 꺼진 동안 온 호출 모아 보기 · 안 읽은 수 배지",
+    "NFC 카드에 실제로 쓰기 · 카드로 띵똥 화면 열기",
+    "문패 인쇄 결과 · 공유로 문패 카드 그림이 가는지",
+    "이미지 저장이 실제로 사진 앱에 들어가는지",
+    "Siri 안내 카드 '모두 보기' (다시 띄우지 못함)"
+  ],
+  "failures": [
+    {"feature": "알림에서 바로 답장", "what": "점검 알림을 길게 눌렀는데 스토어가 말한 '문 앞에 두고 가세요' 답장이 없다", "test": "FindMeUITests/QACoreTests/testNotificationRepliesMatchStore", "locale": "ko"},
+    {"feature": "사용 방법 안내", "what": "설정 ▸ 사용 방법을 여니 메모 추가 · 명함에 인쇄 · 즐겨찾기 같은 이 앱에 없는 기능을 설명한다", "test": "FindMeUITests/QAContentTests/testHowToUseDescribesDoorbell", "locale": "ko"},
+    {"feature": "App Clip 설정 가이드", "what": "설정 ▸ App Clip 설정 가이드를 여니 App Store Connect · AASA 같은 개발자용 설정 순서가 나온다", "test": "FindMeUITests/QAContentTests/testNoDeveloperSetupGuideForUsers", "locale": "ko"},
+    {"feature": "설정의 App Clip 지원 설명", "what": "설정 ▸ 기능 칸이 방문자가 '메모를 확인한다' 고 말한다(실제로는 띵똥을 누른다)", "test": "FindMeUITests/QAContentTests/testAppClipFeatureTextMatchesApp", "locale": "ko"}
+  ],
+  "checks": [
+    {"area": "핵심 기능", "feature": "초인종 만들기", "what": "이름을 적고 만들기를 누르니 QR 화면에 장소 이름 · QR · 이미지 저장 · 공유 · 문패 인쇄 · NFC · 링크 복사가 나오고, 닫으니 목록에 있다", "result": "pass", "test": "FindMeUITests/QACoreTests/testCreateDoorbellShowsQRAndSign"},
+    {"area": "핵심 기능", "feature": "초인종 만들기", "what": "이름이 비면 만들기가 꺼져 있고, 추천 이름(사무실)을 누르면 켜진다", "result": "pass", "test": "FindMeUITests/QACoreTests/testCreateWithSuggestionAndEmptyGuard"},
+    {"area": "핵심 기능", "feature": "초인종 점검", "what": "점검을 누르니 실제 알림 배너가 오고 앱이 '알림이 잘 도착했어요' 라고 하며, 띵똥 기록은 늘지 않는다", "result": "pass", "test": "FindMeUITests/QACoreTests/testNotificationCheckArrivesAndLeavesNoRecord"},
+    {"area": "핵심 기능", "feature": "알림에서 바로 답장", "what": "알림을 길게 누르니 답장 버튼(지금 나갈게요 등)이 나온다", "result": "pass", "test": "FindMeUITests/QACoreTests/testNotificationOffersReplies"},
+    {"area": "핵심 기능", "feature": "알림에서 바로 답장", "what": "스토어가 이름을 든 네 가지 답장 중 '문 앞에 두고 가세요' 가 없다", "result": "fail", "test": "FindMeUITests/QACoreTests/testNotificationRepliesMatchStore"},
+    {"area": "핵심 기능", "feature": "첫 실행 안내", "what": "새로 깐 앱에서 방문자처럼 눌러 보기 → 알림 켜기(허용) → 준비 완료 → 내 초인종 만들기로 이어진다", "result": "pass", "test": "FindMeUITests/QAFreshInstallTests/test1_OnboardingWalksToCreate"},
+    {"area": "핵심 기능", "feature": "빈 띵똥 화면", "what": "초인종 만들러 가기를 누르니 만들기 버튼이 있는 내 초인종 탭으로 간다", "result": "pass", "test": "FindMeUITests/QAFreshInstallTests/test2_EmptyRingsLeadsToCreate"},
+    {"area": "핵심 기능", "feature": "방문자 띵똥 받기", "what": "다른 기기에서 QR을 찍어 App Clip으로 띵똥 누르기는 자동으로 할 수 없어 못 함", "result": "skip"},
+    {"area": "핵심 기능", "feature": "답장이 방문자에게 도착", "what": "방문자 기기가 필요해 못 함", "result": "skip"},
+    {"area": "핵심 기능", "feature": "누른 초인종 다시 누르기", "what": "실제 스캔 기록이 필요해 못 함", "result": "skip"},
+    {"area": "핵심 기능", "feature": "꺼진 동안 온 호출 · 배지", "what": "진짜 방문자 호출이 필요해 못 함(점검 띵똥은 기록에 안 남는 설계)", "result": "skip"},
+    {"area": "저장", "feature": "만든 초인종", "what": "만든 뒤 앱을 강제로 끄고 켜도 목록에 있다", "result": "pass", "test": "FindMeUITests/QAStorageTests/testCreatedDoorbellSurvivesRelaunch"},
+    {"area": "저장", "feature": "초인종 지우기", "what": "밀어서 휴지통으로 지우고 다시 켜도 되살아나지 않는다", "result": "pass", "test": "FindMeUITests/QAStorageTests/testDeletedDoorbellStaysDeleted"},
+    {"area": "저장", "feature": "내 이름 설정", "what": "설정에서 바꾼 내 이름이 다시 켠 뒤에도 그대로다", "result": "pass", "test": "FindMeUITests/QAStorageTests/testMyNameSettingSurvivesRelaunch"},
+    {"area": "저장", "feature": "QR 크기 설정", "what": "QR 크기를 바꾸고 다시 켜도 바꾼 값이다", "result": "pass", "test": "FindMeUITests/QAStorageTests/testQRSizeSettingSurvivesRelaunch"},
+    {"area": "저장", "feature": "첫 실행 안내", "what": "안내를 지나고 다시 켜면 안내가 또 나오지 않는다", "result": "pass", "test": "FindMeUITests/QAFreshInstallTests/test3_OnboardingNotShownAgain"},
+    {"area": "다국어", "feature": "한국어 화면", "what": "네 탭 · 새 초인종 · QR · 설정을 돌며 키 노출 · 죽음 · 잘린 글자 없음", "result": "pass", "locale": "ko", "test": "FindMeUITests/QALocalizationTests/testKorean"},
+    {"area": "다국어", "feature": "영어 화면", "what": "네 탭 · 새 초인종 · QR · 설정에 한글 · 키 노출 · 잘린 글자 없음", "result": "pass", "locale": "en-US", "test": "FindMeUITests/QALocalizationTests/testEnglishUS"},
+    {"area": "다국어", "feature": "영어 알림", "what": "영어로 켠 앱의 점검 알림이 'Ding-dong! … Visitor: Someone' 으로 온다", "result": "pass", "locale": "en-US", "test": "FindMeUITests/QALocalizationTests/testEnglishUS"},
+    {"area": "버튼", "feature": "링크 복사", "what": "누르니 '링크를 복사했어요' 로 바뀐다", "result": "pass", "test": "FindMeUITests/QAButtonTests/testQRSheetButtons"},
+    {"area": "버튼", "feature": "공유", "what": "누르니 공유 시트가 뜨고 닫으면 QR 화면으로 돌아온다", "result": "pass", "test": "FindMeUITests/QAButtonTests/testQRSheetButtons"},
+    {"area": "버튼", "feature": "문패 인쇄", "what": "누르니 인쇄 화면이 뜨고 취소로 돌아온다", "result": "pass", "test": "FindMeUITests/QAButtonTests/testQRSheetButtons"},
+    {"area": "버튼", "feature": "NFC 카드에 넣기", "what": "누르니 시스템 NFC 'Ready to Scan' 창과 안내가 뜬다", "result": "pass", "test": "FindMeUITests/QAButtonTests/testNFCWriteOpensSystemSheet"},
+    {"area": "버튼", "feature": "이미지 저장", "what": "누르니 '사진에 저장되었습니다' 안내가 뜬다(권한 거절 상태 — 못 가린 것 S1)", "result": "pass", "test": "FindMeUITests/QAButtonTests/testSaveImageGivesFeedback"},
+    {"area": "버튼", "feature": "설정 도움말 열기", "what": "사용 방법 · App Clip 설정 가이드가 열리고 뒤로 설정에 돌아온다", "result": "pass", "test": "FindMeUITests/QAButtonTests/testSettingsButtons"},
+    {"area": "버튼", "feature": "사용 방법 안내", "what": "열린 사용 방법이 메모 공유 앱을 설명한다", "result": "fail", "test": "FindMeUITests/QAContentTests/testHowToUseDescribesDoorbell"},
+    {"area": "버튼", "feature": "App Clip 설정 가이드", "what": "열린 화면이 개발자용 설정 순서를 보여 준다", "result": "fail", "test": "FindMeUITests/QAContentTests/testNoDeveloperSetupGuideForUsers"},
+    {"area": "버튼", "feature": "설정의 App Clip 지원 설명", "what": "'메모 확인' 이라고 쓰여 있다", "result": "fail", "test": "FindMeUITests/QAContentTests/testAppClipFeatureTextMatchesApp"},
+    {"area": "버튼", "feature": "Siri 안내 카드", "what": "새로 깐 뒤 한 번 떴으나 다시 띄우지 못해 모두 보기를 눌러 보지 못함", "result": "skip"}
+  ]
+}
