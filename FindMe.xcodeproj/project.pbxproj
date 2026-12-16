@@ -10,7 +10,6 @@
 		AA0001001 /* FindMeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002001 /* FindMeApp.swift */; };
 		AA0001002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002002 /* ContentView.swift */; };
 		AA0001003 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002003 /* HomeView.swift */; };
-		AA0001030 /* NFCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002030 /* NFCWriter.swift */; };
 		AA0001005 /* QRDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002005 /* QRDetailView.swift */; };
 		AA0001006 /* SavedLocationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002006 /* SavedLocationsView.swift */; };
 		AA0001007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002007 /* SettingsView.swift */; };
@@ -19,34 +18,43 @@
 		AA0001011 /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002011 /* QRGenerator.swift */; };
 		AA0001012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002012 /* Assets.xcassets */; };
 		AA0001013 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002013 /* Preview Assets.xcassets */; };
-		AA0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
-		AA0001018 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
-		AA0001901 /* RingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002901 /* RingIntents.swift */; };
-		AA0001902 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002902 /* AppShortcuts.xcstrings */; };
-		AA0001903 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002903 /* InfoPlist.xcstrings */; };
-		BB0001903 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
-		BB0001904 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002903 /* InfoPlist.xcstrings */; };
 		AA0001014 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002016 /* NotificationManager.swift */; };
 		AA0001015 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002017 /* NotificationsView.swift */; };
 		AA0001016 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
+		AA0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
+		AA0001018 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
 		AA0001019 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		AA0001020 /* VisitedDoorbellsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002021 /* VisitedDoorbellsView.swift */; };
-		AA0001099 /* PlateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002099 /* PlateViews.swift */; };
 		AA0001021 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002022 /* OnboardingView.swift */; };
+		AA0001030 /* NFCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002030 /* NFCWriter.swift */; };
+		AA0001040 /* FindMeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002040 /* FindMeSpec.swift */; };
+		AA0001041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0002041 /* PrivacyInfo.xcprivacy */; };
+		AA0001042 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0014001 /* LeeoKit */; };
+		AA0001099 /* PlateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002099 /* PlateViews.swift */; };
+		AA0001901 /* RingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002901 /* RingIntents.swift */; };
+		AA0001902 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002902 /* AppShortcuts.xcstrings */; };
+		AA0001903 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002903 /* InfoPlist.xcstrings */; };
 		BB0001001 /* FindMeClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002001 /* FindMeClipApp.swift */; };
 		BB0001002 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		BB0001003 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010 /* SharedModels.swift */; };
 		BB0001004 /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002011 /* QRGenerator.swift */; };
 		BB0001005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0002005 /* Assets.xcassets */; };
-		BB0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
 		BB0001006 /* FindMeClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = BB0003001 /* FindMeClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BB0001007 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
-		AA0001040 /* FindMeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002040 /* FindMeSpec.swift */; };
-		AA0001041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0002041 /* PrivacyInfo.xcprivacy */; };
-		AA0001042 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0014001 /* LeeoKit */; };
+		BB0001017 /* dingdong.caf in Resources */ = {isa = PBXBuildFile; fileRef = AA0002019 /* dingdong.caf */; };
+		BB0001903 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002020 /* Localizable.xcstrings */; };
+		BB0001904 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0002903 /* InfoPlist.xcstrings */; };
+		DF858A6A088922271DE13D70 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C819DB7F79C136E2081884D3 /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		B2A2731DC2F49EEC598E958D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0005001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0009001;
+			remoteInfo = FindMe;
+		};
 		BB0004001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AA0005001 /* Project object */;
@@ -71,18 +79,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		AA0002019 /* dingdong.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dingdong.caf; sourceTree = "<group>"; };
-		AA0002901 /* RingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingIntents.swift; sourceTree = "<group>"; };
-		AA0002902 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
-		AA0002903 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
-		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
-		AA0002099 /* PlateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateViews.swift; sourceTree = "<group>"; };
-		AA0002022 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AA0002001 /* FindMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeApp.swift; sourceTree = "<group>"; };
 		AA0002002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AA0002003 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		AA0002030 /* NFCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCWriter.swift; sourceTree = "<group>"; };
 		AA0002005 /* QRDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetailView.swift; sourceTree = "<group>"; };
 		AA0002006 /* SavedLocationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedLocationsView.swift; sourceTree = "<group>"; };
 		AA0002007 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -96,6 +95,17 @@
 		AA0002016 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		AA0002017 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
 		AA0002018 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		AA0002019 /* dingdong.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dingdong.caf; sourceTree = "<group>"; };
+		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
+		AA0002022 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		AA0002030 /* NFCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCWriter.swift; sourceTree = "<group>"; };
+		AA0002040 /* FindMeSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeSpec.swift; sourceTree = "<group>"; };
+		AA0002041 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AA0002099 /* PlateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateViews.swift; sourceTree = "<group>"; };
+		AA0002901 /* RingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingIntents.swift; sourceTree = "<group>"; };
+		AA0002902 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		AA0002903 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		AA0003001 /* FindMe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FindMe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB0002001 /* FindMeClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeClipApp.swift; sourceTree = "<group>"; };
 		BB0002002 /* ClipContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipContentView.swift; sourceTree = "<group>"; };
@@ -103,9 +113,19 @@
 		BB0002006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BB0002007 /* FindMeClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FindMeClip.entitlements; sourceTree = "<group>"; };
 		BB0003001 /* FindMeClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FindMeClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0002040 /* FindMeSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeSpec.swift; sourceTree = "<group>"; };
-		AA0002041 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C819DB7F79C136E2081884D3 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F8D6FA5F4F5475E78B7078DB /* FindMeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FindMeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		957D0E7921ED079033F6025E /* FindMeUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = FindMeUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		AA0007001 /* Frameworks */ = {
@@ -113,6 +133,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0001042 /* LeeoKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B31C94B3968C1E90776264D7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF858A6A088922271DE13D70 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +154,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		81B93B62B764B3A3553AEC3D /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C819DB7F79C136E2081884D3 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		AA0008001 = {
 			isa = PBXGroup;
 			children = (
@@ -133,6 +169,8 @@
 				AA0008003 /* Shared */,
 				BB0008001 /* FindMeClip */,
 				AA0008004 /* Products */,
+				BE36D1ED8E616FFE3B1D92FC /* Frameworks */,
+				957D0E7921ED079033F6025E /* FindMeUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -182,6 +220,7 @@
 			children = (
 				AA0003001 /* FindMe.app */,
 				BB0003001 /* FindMeClip.app */,
+				F8D6FA5F4F5475E78B7078DB /* FindMeUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -206,9 +245,38 @@
 			path = FindMeClip;
 			sourceTree = "<group>";
 		};
+		BE36D1ED8E616FFE3B1D92FC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				81B93B62B764B3A3553AEC3D /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		4A840E06C62D0AC5182196F3 /* FindMeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0EC72BB2C2F6BAA971D1D3FA /* Build configuration list for PBXNativeTarget "FindMeUITests" */;
+			buildPhases = (
+				208E92C826D09AB7E1991196 /* Sources */,
+				B31C94B3968C1E90776264D7 /* Frameworks */,
+				B5CFF1070F1A51438B39FEFC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E5E4D92B0EAB5250A1F66F17 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				957D0E7921ED079033F6025E /* FindMeUITests */,
+			);
+			name = FindMeUITests;
+			productName = FindMeUITests;
+			productReference = F8D6FA5F4F5475E78B7078DB /* FindMeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		AA0009001 /* FindMe */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AA0010001 /* Build configuration list for PBXNativeTarget "FindMe" */;
@@ -285,6 +353,7 @@
 			targets = (
 				AA0009001 /* FindMe */,
 				BB0003002 /* FindMeClip */,
+				4A840E06C62D0AC5182196F3 /* FindMeUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -304,6 +373,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B5CFF1070F1A51438B39FEFC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BB0012001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -318,6 +394,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		208E92C826D09AB7E1991196 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0011001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -363,6 +446,12 @@
 			isa = PBXTargetDependency;
 			target = BB0003002 /* FindMeClip */;
 			targetProxy = BB0004001 /* PBXContainerItemProxy */;
+		};
+		E5E4D92B0EAB5250A1F66F17 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FindMe;
+			target = AA0009001 /* FindMe */;
+			targetProxy = B2A2731DC2F49EEC598E958D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -624,9 +713,55 @@
 			};
 			name = Release;
 		};
+		CC28D0A7307803E22B6AEEA7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.FindMe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FindMe;
+			};
+			name = Debug;
+		};
+		E122A362F06320A13C7BB736 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.FindMe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FindMe;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0EC72BB2C2F6BAA971D1D3FA /* Build configuration list for PBXNativeTarget "FindMeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E122A362F06320A13C7BB736 /* Release */,
+				CC28D0A7307803E22B6AEEA7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		AA0010001 /* Build configuration list for PBXNativeTarget "FindMe" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
