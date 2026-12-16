@@ -16,6 +16,7 @@
 		AA0001008 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002008 /* DataManager.swift */; };
 		AA0001010 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010 /* SharedModels.swift */; };
 		AA0001011 /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002011 /* QRGenerator.swift */; };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		AA0001012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002012 /* Assets.xcassets */; };
 		AA0001013 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0002013 /* Preview Assets.xcassets */; };
 		AA0001014 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002016 /* NotificationManager.swift */; };
@@ -38,6 +39,7 @@
 		BB0001002 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		BB0001003 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010 /* SharedModels.swift */; };
 		BB0001004 /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002011 /* QRGenerator.swift */; };
+		A1C0DE5E1C0A11CE00000004 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000003 /* AppIcon.icon */; };
 		BB0001005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0002005 /* Assets.xcassets */; };
 		BB0001006 /* FindMeClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = BB0003001 /* FindMeClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BB0001007 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002018 /* NotificationService.swift */; };
@@ -89,6 +91,7 @@
 		AA0002010 /* SharedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedModels.swift; sourceTree = "<group>"; };
 		AA0002011 /* QRGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRGenerator.swift; sourceTree = "<group>"; };
 		AA0002012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		AA0002013 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		AA0002014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA0002015 /* FindMe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FindMe.entitlements; sourceTree = "<group>"; };
@@ -110,6 +113,7 @@
 		BB0002001 /* FindMeClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeClipApp.swift; sourceTree = "<group>"; };
 		BB0002002 /* ClipContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipContentView.swift; sourceTree = "<group>"; };
 		BB0002005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000003 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		BB0002006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BB0002007 /* FindMeClip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FindMeClip.entitlements; sourceTree = "<group>"; };
 		BB0003001 /* FindMeClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FindMeClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -194,6 +198,7 @@
 				AA0002099 /* PlateViews.swift */,
 				AA0002022 /* OnboardingView.swift */,
 				AA0002012 /* Assets.xcassets */,
+				A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */,
 				AA0002014 /* Info.plist */,
 				AA0002019 /* dingdong.caf */,
 				AA0002020 /* Localizable.xcstrings */,
@@ -240,6 +245,7 @@
 				BB0002001 /* FindMeClipApp.swift */,
 				BB0002002 /* ClipContentView.swift */,
 				BB0002005 /* Assets.xcassets */,
+				A1C0DE5E1C0A11CE00000003 /* AppIcon.icon */,
 				BB0002006 /* Info.plist */,
 			);
 			path = FindMeClip;
@@ -364,6 +370,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0001012 /* Assets.xcassets in Resources */,
+				A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */,
 				AA0001013 /* Preview Assets.xcassets in Resources */,
 				AA0001017 /* dingdong.caf in Resources */,
 				AA0001018 /* Localizable.xcstrings in Resources */,
@@ -385,6 +392,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BB0001005 /* Assets.xcassets in Resources */,
+				A1C0DE5E1C0A11CE00000004 /* AppIcon.icon in Resources */,
 				BB0001017 /* dingdong.caf in Resources */,
 				BB0001903 /* Localizable.xcstrings in Resources */,
 				BB0001904 /* InfoPlist.xcstrings in Resources */,
