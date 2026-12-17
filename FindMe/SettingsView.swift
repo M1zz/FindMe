@@ -132,6 +132,7 @@ struct SettingsView: View {
                 // 의견 보내기 · 리뷰 남기기 · Siri와 단축어 · 개인정보 처리방침 · 지원 페이지 · 버전. 전부 LeeoKit 이 준다.
                 Section {
                     LeeoSupportSection<FindMeSpec>()
+                    LeeoShareAppLink<FindMeSpec>()
                 } header: {
                     Text("About")
                 }
