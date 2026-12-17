@@ -1,0 +1,75 @@
+{
+  "title": "RingRong: a QR doorbell that rings your iPhone",
+  "description": "Put one QR code on your door. Visitors scan it and tap once, with no app to install, and your iPhone rings. Reply right from the alert.",
+  "hero": {
+    "headline": "A QR on your door,\na ring on your phone",
+    "lead": "Visitors scan the code with their Camera and tap once. Your iPhone rings wherever you are, and you can reply from the notification.",
+    "cta": "Get it free on the App Store",
+    "note": "Visitors don't need the app."
+  },
+  "problem": {
+    "title": "Did someone knock while you were away?",
+    "text": "In labs, offices, counseling rooms and studios, people knock, wait and leave. With one sign on the door, you know right away who stopped by."
+  },
+  "features": [
+    {
+      "title": "Every ring, even the missed ones",
+      "text": "You see the place, the visitor's name and the time. Rings that came in while the app was closed are waiting when you open it.",
+      "shot": "02-inbox"
+    },
+    {
+      "title": "One tap for the visitor",
+      "text": "They scan, type a name if they like, and ring. Nothing to install.",
+      "shot": "03-ring"
+    },
+    {
+      "title": "Answer without opening the door",
+      "text": "Pick a reply such as I'm coming out, Free in 30 minutes or Leave it at the door, and it appears on the visitor's screen. Visitors with the app can ring again without scanning.",
+      "shot": "04-visited"
+    }
+  ],
+  "steps": {
+    "title": "Three steps to start",
+    "items": [
+      {
+        "title": "Name the place",
+        "text": "A doorbell and its QR code are ready."
+      },
+      {
+        "title": "Put up the sign",
+        "text": "Print it or save it to Photos."
+      },
+      {
+        "title": "Get the ring",
+        "text": "Test it first from Settings."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Does the visitor need an app?",
+        "a": "No. They scan the QR code with the Camera and tap once."
+      },
+      {
+        "q": "Can I have more than one doorbell?",
+        "a": "Yes. Make one for each room and see them in one list."
+      },
+      {
+        "q": "How do I know it works?",
+        "a": "Send yourself a test ring in Settings."
+      }
+    ]
+  },
+  "closing": {
+    "headline": "Put a doorbell\non your door today",
+    "cta": "Get it free on the App Store"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "languages": "Language",
+    "privacy": "Privacy Policy",
+    "contact": "Questions or ideas? Email {email}."
+  }
+}

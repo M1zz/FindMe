@@ -1,0 +1,41 @@
+{
+  "name": {
+    "en": "RingRong",
+    "ko": "링롱"
+  },
+  "url": "https://m1zz.github.io/FindMe/",
+  "appStoreId": "6758373947",
+  "email": "leeo@kakao.com",
+  "copyright": "RingRong",
+  "year": 2026,
+  "color": {
+    "light": "#A84500",
+    "dark": "#FF8A33",
+    "darkBg": "#0a0d0f"
+  },
+  "shots": [
+    "01-qr",
+    "02-inbox",
+    "03-ring",
+    "04-visited"
+  ],
+  "shotsFrom": "raw",
+  "shotsFallback": "en",
+  "frame": "phone",
+  "locales": [
+    {
+      "code": "en",
+      "path": "en/",
+      "shots": "en",
+      "name": "English",
+      "privacy": "https://m1zz.github.io/FindMe/privacy"
+    },
+    {
+      "code": "ko",
+      "path": "",
+      "shots": "ko",
+      "name": "한국어",
+      "privacy": "https://m1zz.github.io/FindMe/privacy"
+    }
+  ]
+}
