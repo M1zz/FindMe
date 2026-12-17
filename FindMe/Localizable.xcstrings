@@ -177,6 +177,17 @@
         }
       }
     },
+    "Add replies in your own words, next to the ready-made ones." : {
+      "comment" : "Roadmap item detail: reply.custom",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비된 답장 말고 내 말로 쓴 답장을 더할 수 있어요."
+          }
+        }
+      }
+    },
     "All" : {
       "localizations" : {
         "ko" : {
@@ -927,6 +938,17 @@
         }
       }
     },
+    "Let family or teammates get rings from the same doorbell." : {
+      "comment" : "Roadmap item detail: doorbell.shared",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족이나 동료도 같은 초인종의 띵똥을 받아요."
+          }
+        }
+      }
+    },
     "Link Copied" : {
       "localizations" : {
         "ko" : {
@@ -1217,6 +1239,17 @@
         }
       }
     },
+    "Pick times when rings stay silent, and visitors see that you're away." : {
+      "comment" : "Roadmap item detail: quiet.hours",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정한 시간에는 울리지 않고, 방문자에게 부재중이라고 알려요."
+          }
+        }
+      }
+    },
     "Please scan the QR code again" : {
       "localizations" : {
         "ko" : {
@@ -1363,6 +1396,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${doorbell} QR"
+          }
+        }
+      }
+    },
+    "Quiet hours" : {
+      "comment" : "Roadmap item: quiet.hours",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "받지 않는 시간"
           }
         }
       }
@@ -1793,6 +1837,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "매번 다른 메모를 QR로 공유할 수 있어요"
+          }
+        }
+      }
+    },
+    "Share a doorbell" : {
+      "comment" : "Roadmap item: doorbell.shared",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초인종 함께 받기"
           }
         }
       }
@@ -2353,6 +2408,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NFC 카드에 넣기"
+          }
+        }
+      }
+    },
+    "Write your own replies" : {
+      "comment" : "Roadmap item: reply.custom",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 답장 직접 쓰기"
           }
         }
       }

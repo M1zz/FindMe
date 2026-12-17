@@ -133,6 +133,7 @@ struct SettingsView: View {
                 Section {
                     LeeoSupportSection<FindMeSpec>()
                     LeeoShareAppLink<FindMeSpec>()
+                    NavigationLink(LeeoRoadmapText.entry) { LeeoRoadmapView<FindMeSpec>() }
                 } header: {
                     Text("About")
                 }

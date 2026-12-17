@@ -46,3 +46,22 @@ enum FindMeSpec: LeeoAppSpec {
         ]
     )
 }
+
+// MARK: - 앞으로 만들 것
+//
+// 설정 ▸ 앞으로 만들 기능(`LeeoRoadmapView`)이 이 목록을 그대로 보여 준다.
+// 개발하다 "이건 다음에" 가 생기면 여기에 한 줄을 더한다. 새 항목은 `.planned`, 손대기 시작하면 `.building`,
+// 내보내면 `.shipped("버전")`. id 는 한 번 정하면 바꾸지 않는다. 문구는 사용자 말로, 앱의 모든 언어로 채운다.
+extension FindMeSpec {
+    static var roadmap: [LeeoRoadmapItem] {[
+        .init(id: "reply.custom", status: .planned,
+              title: String(localized: "Write your own replies", comment: "Roadmap item: reply.custom"),
+              detail: String(localized: "Add replies in your own words, next to the ready-made ones.", comment: "Roadmap item detail: reply.custom")),
+        .init(id: "quiet.hours", status: .planned,
+              title: String(localized: "Quiet hours", comment: "Roadmap item: quiet.hours"),
+              detail: String(localized: "Pick times when rings stay silent, and visitors see that you're away.", comment: "Roadmap item detail: quiet.hours")),
+        .init(id: "doorbell.shared", status: .planned,
+              title: String(localized: "Share a doorbell", comment: "Roadmap item: doorbell.shared"),
+              detail: String(localized: "Let family or teammates get rings from the same doorbell.", comment: "Roadmap item detail: doorbell.shared")),
+    ]}
+}
