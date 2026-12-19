@@ -32,6 +32,8 @@ struct FindMeApp: App {
                 .leeoCelebrations(appName: FindMeSpec.displayName)
                 // 띵똥을 받아 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
                 .leeoSatisfactionCheck(FindMeSpec.self)
+                // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
+                .task { await FindMeSpec.tipJar.startStandalone() }
                 // 앱이 설치돼 있으면 초인종 QR이 App Clip 대신 앱으로 열린다
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     if let url = activity.webpageURL { dataManager.openDoorbell(from: url) }
