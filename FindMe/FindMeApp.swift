@@ -9,6 +9,7 @@
 import SwiftUI
 import UserNotifications
 import CloudKit
+import CoreSpotlight
 import LeeoKit
 
 @main
@@ -38,6 +39,11 @@ struct FindMeApp: App {
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     if let url = activity.webpageURL { dataManager.openDoorbell(from: url) }
                 }
+                // 아이폰 검색에서 방문자 이름을 누르면 받은 띵똥을 보여 준다
+                .onContinueUserActivity(CSSearchableItemActionType) { _ in
+                    notificationManager.showNotificationsTab = true
+                }
+                .task(priority: .utility) { RingSpotlight.update(notificationManager.viewNotifications) }
                 .onOpenURL { url in
                     dataManager.openDoorbell(from: url)
                 }

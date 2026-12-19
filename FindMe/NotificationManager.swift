@@ -461,6 +461,7 @@ class NotificationManager: NSObject, ObservableObject {
         if let data = try? JSONEncoder().encode(viewNotifications) {
             UserDefaults.standard.set(data, forKey: notificationsKey)
         }
+        RingSpotlight.update(viewNotifications)
     }
 
     // MARK: - Clear Notifications

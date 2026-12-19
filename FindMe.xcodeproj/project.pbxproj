@@ -27,6 +27,7 @@
 		AA0001019 /* ClipContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0002002 /* ClipContentView.swift */; };
 		AA0001020 /* VisitedDoorbellsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002021 /* VisitedDoorbellsView.swift */; };
 		AA0001021 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002022 /* OnboardingView.swift */; };
+		AA0001060 /* RingSpotlight.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002060 /* RingSpotlight.swift */; };
 		AA0001030 /* NFCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002030 /* NFCWriter.swift */; };
 		AA0001040 /* FindMeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002040 /* FindMeSpec.swift */; };
 		AA0001041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0002041 /* PrivacyInfo.xcprivacy */; };
@@ -102,6 +103,7 @@
 		AA0002020 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AA0002021 /* VisitedDoorbellsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitedDoorbellsView.swift; sourceTree = "<group>"; };
 		AA0002022 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		AA0002060 /* RingSpotlight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingSpotlight.swift; sourceTree = "<group>"; };
 		AA0002030 /* NFCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCWriter.swift; sourceTree = "<group>"; };
 		AA0002040 /* FindMeSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindMeSpec.swift; sourceTree = "<group>"; };
 		AA0002041 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -188,6 +190,7 @@
 				AA0002003 /* HomeView.swift */,
 				AA0002005 /* QRDetailView.swift */,
 				AA0002030 /* NFCWriter.swift */,
+				AA0002060 /* RingSpotlight.swift */,
 				AA0002006 /* SavedLocationsView.swift */,
 				AA0002007 /* SettingsView.swift */,
 				AA0002008 /* DataManager.swift */,
@@ -419,6 +422,7 @@
 				AA0001003 /* HomeView.swift in Sources */,
 				AA0001005 /* QRDetailView.swift in Sources */,
 				AA0001030 /* NFCWriter.swift in Sources */,
+				AA0001060 /* RingSpotlight.swift in Sources */,
 				AA0001006 /* SavedLocationsView.swift in Sources */,
 				AA0001007 /* SettingsView.swift in Sources */,
 				AA0001008 /* DataManager.swift in Sources */,
