@@ -5,6 +5,7 @@
 //  QR 코드 상세 보기 + 공유
 //
 
+import Photos
 import SwiftUI
 
 struct QRDetailView: View {
@@ -17,6 +18,7 @@ struct QRDetailView: View {
     @State private var qrImage: UIImage?
     @State private var copiedURL = false
     @State private var savedToPhotos = false
+    @State private var photoSaveFailed = false
     @State private var nfcWriter = NFCWriter()
 
     var body: some View {
@@ -53,6 +55,14 @@ struct QRDetailView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Close") { dismiss() }
                 }
+            }
+            .alert("Couldn't Save to Photos", isPresented: $photoSaveFailed) {
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Allow photo access in Settings ▸ RingRong ▸ Photos, then try again.")
             }
         }
     }
@@ -247,12 +257,19 @@ struct QRDetailView: View {
 
     private func saveDoorSign() {
         guard let image = renderDoorSign() else { return }
-        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-
-        withAnimation { savedToPhotos = true }
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+        Task {
+            // 정말 저장된 뒤에만 저장됐다고 말한다 (사진 권한을 거절하면 저장되지 않는다)
+            do {
+                try await PHPhotoLibrary.shared().performChanges { @Sendable in
+                    _ = PHAssetChangeRequest.creationRequestForAsset(from: image)
+                }
+            } catch {
+                photoSaveFailed = true
+                return
+            }
+            withAnimation { savedToPhotos = true }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            try? await Task.sleep(for: .seconds(2))
             withAnimation { savedToPhotos = false }
         }
     }

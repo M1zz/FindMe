@@ -115,8 +115,9 @@ enum RingReply: String, CaseIterable, Codable {
         RingReply(rawValue: stored) ?? allCases.first { $0.resource.everyTranslation.contains(stored) }
     }
 
-    /// 알림을 길게 눌렀을 때 바로 고를 수 있는 답장 (시스템이 4개까지 보여 준다)
-    static let quickReplies: [RingReply] = [.available, .busy, .later30, .coming]
+    /// 알림을 길게 눌렀을 때 바로 고를 수 있는 답장.
+    /// 자리가 모자라면 시스템이 앞에서부터 보여 주므로, 스토어 설명이 약속한 네 가지를 앞에 둔다.
+    static let quickReplies: [RingReply] = [.coming, .later30, .busy, .leave, .available]
 }
 
 extension LocalizedStringResource {

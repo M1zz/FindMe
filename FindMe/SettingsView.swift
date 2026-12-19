@@ -71,7 +71,7 @@ struct SettingsView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("App Clip Support")
                                     .font(.headline)
-                                Text("Visitors scan the QR and see your note, no install needed.")
+                                Text("Visitors scan the QR and ring you, no install needed.")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -200,10 +200,10 @@ struct HowToUseView: View {
                     Text("Basics")
                         .font(.headline)
 
-                    StepView(number: 1, title: "Enter a Title", description: "Give your note a title.")
-                    StepView(number: 2, title: "Add a Note", description: "Write the note you want to share\nFor example: 'Window seat, 2nd floor'")
-                    StepView(number: 3, title: "Create a QR", description: "A QR code is created automatically.")
-                    StepView(number: 4, title: "Share", description: "Save the QR image or send it in a message.")
+                    StepView(number: 1, title: "Make Your Doorbell", description: "Name the place, like Front Door or Office, and its QR is ready.")
+                    StepView(number: 2, title: "Put Up the Door Sign", description: "Print the door sign and stick it on your door")
+                    StepView(number: 3, title: "Get the Ring", description: "When a visitor scans the QR on your door and rings, your iPhone rings wherever you are.")
+                    StepView(number: 4, title: "Reply", description: "Touch and hold the notification to reply without opening the app.")
                 }
 
                 Divider()
@@ -213,9 +213,9 @@ struct HowToUseView: View {
                     Text("Tips")
                         .font(.headline)
 
-                    TipView(icon: "creditcard", title: "Print on Business Cards", description: "Print the QR on your business cards for notes you use often.")
-                    TipView(icon: "star", title: "Favorites", description: "Add notes you use often to Favorites.")
-                    TipView(icon: "arrow.clockwise", title: "Update Notes", description: "Share a different note by QR each time.")
+                    TipView(icon: "wave.3.right", title: "Use an NFC Card", description: "Put it on an NFC card and an iPhone only needs to touch it to open the ring screen")
+                    TipView(icon: "qrcode", title: "One Doorbell per Place", description: "Notifications say which doorbell rang, so you can tell your places apart.")
+                    TipView(icon: "checkmark.shield", title: "Check That It Rings", description: "Send yourself a test ring from Settings ▸ Doorbell Check.")
                 }
 
                 Divider()
@@ -241,7 +241,7 @@ struct HowToUseView: View {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "3.circle.fill")
                                 .foregroundStyle(Color.bell)
-                            Text("One tap and they see your note")
+                            Text("One tap and your iPhone rings")
                         }
                     }
                     .font(.subheadline)
@@ -349,36 +349,21 @@ struct AppClipSetupGuideView: View {
 
                 Divider()
 
-                // 설정 방법
+                // 방문자를 맞을 준비
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("App Store Connect Setup")
+                    Text("Get Ready for Visitors")
                         .font(.headline)
 
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("1. Register the App Clip in App Store Connect")
-                        Text("2. Set up Associated Domains")
-                        Text("3. Host the AASA file on your server")
-                        Text("4. Configure App Clip Experiences")
+                        Text("1. Print the door sign and stick it on your door.")
+                        Text("2. If you have an NFC card, write the doorbell to it and put it by the sign.")
+                        Text("3. Scan the QR with another iPhone and ring it once to try it out.")
                     }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                }
 
-                Divider()
-
-                // URL 형식
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("QR URL Format")
-                        .font(.headline)
-
-                    Text(verbatim: "https://m1zz.github.io/FindMe/l?owner=…&memo=…&name=…&oid=…")
-                        .font(.system(.caption, design: .monospaced))
-                        .padding()
-                        .background(Color(.systemGray6))
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-
-                    Text("This URL opens the App Clip and passes the note in its parameters.")
-                        .font(.caption)
+                    Text("Visitors need an iPhone with an internet connection to ring.")
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             }

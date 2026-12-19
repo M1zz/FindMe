@@ -77,52 +77,32 @@
         }
       }
     },
-    "1. Register the App Clip in App Store Connect" : {
+    "1. Print the door sign and stick it on your door." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. App Store Connect에서 App Clip 등록"
+            "value" : "1. 문패를 인쇄해서 문 앞에 붙이세요"
           }
         }
       }
     },
-    "2. Set up Associated Domains" : {
+    "2. If you have an NFC card, write the doorbell to it and put it by the sign." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2. Associated Domains 설정"
+            "value" : "2. NFC 카드가 있다면 초인종을 넣어 문패 옆에 두세요"
           }
         }
       }
     },
-    "3. Host the AASA file on your server" : {
+    "3. Scan the QR with another iPhone and ring it once to try it out." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3. AASA 파일 서버에 호스팅"
-          }
-        }
-      }
-    },
-    "4. Configure App Clip Experiences" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "4. App Clip Experiences 구성"
-          }
-        }
-      }
-    },
-    "A QR code is created automatically." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자동으로 QR 코드가 생성됩니다"
+            "value" : "3. 다른 iPhone으로 QR을 찍어 한 번 눌러 보세요"
           }
         }
       }
@@ -157,26 +137,6 @@
         }
       }
     },
-    "Add a Note" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "메모 추가"
-          }
-        }
-      }
-    },
-    "Add notes you use often to Favorites." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자주 사용하는 메모는 즐겨찾기에 추가하세요"
-          }
-        }
-      }
-    },
     "Add replies in your own words, next to the ready-made ones." : {
       "comment" : "Roadmap item detail: reply.custom",
       "localizations" : {
@@ -203,7 +163,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 저장된 메모가 삭제됩니다."
+            "value" : "저장된 초인종이 모두 삭제됩니다."
           }
         }
       }
@@ -214,6 +174,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "알림을 허용해야 띵똥이 울립니다"
+          }
+        }
+      }
+    },
+    "Allow photo access in Settings ▸ RingRong ▸ Photos, then try again." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 앱 ▸ 링롱 ▸ 사진에서 접근을 허용한 뒤 다시 눌러 주세요."
           }
         }
       }
@@ -278,16 +248,6 @@
         }
       }
     },
-    "App Store Connect Setup" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App Store Connect 설정"
-          }
-        }
-      }
-    },
     "Basics" : {
       "localizations" : {
         "ko" : {
@@ -314,6 +274,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "취소"
+          }
+        }
+      }
+    },
+    "Check That It Rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잘 울리는지 확인하기"
           }
         }
       }
@@ -394,6 +364,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "링크 복사"
+          }
+        }
+      }
+    },
+    "Couldn't Save to Photos" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진에 저장하지 못했어요"
           }
         }
       }
@@ -524,16 +504,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "초인종 만들기"
-          }
-        }
-      }
-    },
-    "Create a QR" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QR 생성"
           }
         }
       }
@@ -698,16 +668,6 @@
         }
       }
     },
-    "Enter a Title" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "제목 입력"
-          }
-        }
-      }
-    },
     "Enter your name" : {
       "localizations" : {
         "ko" : {
@@ -808,12 +768,22 @@
         }
       }
     },
-    "Give your note a title." : {
+    "Get Ready for Visitors" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "메모의 제목을 입력하세요"
+            "value" : "방문자 맞을 준비"
+          }
+        }
+      }
+    },
+    "Get the Ring" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥 받기"
           }
         }
       }
@@ -984,7 +954,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "내 초인종 만들기"
+            "value" : "초인종 만들기"
           }
         }
       }
@@ -1075,6 +1045,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "어디에 붙일지 이름을 정하고"
+          }
+        }
+      }
+    },
+    "Name the place, like Front Door or Office, and its QR is ready." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현관, 사무실처럼 장소 이름만 적으면 QR이 바로 나와요"
           }
         }
       }
@@ -1189,6 +1169,16 @@
         }
       }
     },
+    "Notifications say which doorbell rang, so you can tell your places apart." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림에 어느 초인종인지 나와서 집과 사무실을 나눠 쓸 수 있어요"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "ko" : {
@@ -1209,12 +1199,22 @@
         }
       }
     },
-    "One tap and they see your note" : {
+    "One Doorbell per Place" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "탭하면 바로 메모를 확인!"
+            "value" : "장소마다 하나씩"
+          }
+        }
+      }
+    },
+    "One tap and your iPhone rings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번 누르면 내 iPhone에 띵똥!"
           }
         }
       }
@@ -1280,32 +1280,12 @@
         }
       }
     },
-    "Print on Business Cards" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "명함에 인쇄"
-          }
-        }
-      }
-    },
     "Print or Send Door Sign" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "문패 인쇄 · 보내기"
-          }
-        }
-      }
-    },
-    "Print the QR on your business cards for notes you use often." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자주 사용하는 메모가 있다면 명함에 QR을 인쇄하세요"
           }
         }
       }
@@ -1336,6 +1316,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "문패를 인쇄해 문 앞에 붙이면"
+          }
+        }
+      }
+    },
+    "Put Up the Door Sign" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문패 붙이기"
           }
         }
       }
@@ -1376,16 +1366,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR 크기"
-          }
-        }
-      }
-    },
-    "QR URL Format" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QR URL 형식"
           }
         }
       }
@@ -1711,16 +1691,6 @@
         }
       }
     },
-    "Save the QR image or send it in a message." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QR 이미지를 저장하거나 카톡/메시지로 공유하세요"
-          }
-        }
-      }
-    },
     "Saved to Photos" : {
       "localizations" : {
         "ko" : {
@@ -1757,6 +1727,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone 카메라로 QR을 비추고\n띵똥을 눌러 주세요"
+          }
+        }
+      }
+    },
+    "Send yourself a test ring from Settings ▸ Doorbell Check." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 ▸ 초인종 점검에서 나에게 띵똥을 보내 볼 수 있어요"
           }
         }
       }
@@ -1827,16 +1807,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유하기"
-          }
-        }
-      }
-    },
-    "Share a different note by QR each time." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "매번 다른 메모를 QR로 공유할 수 있어요"
           }
         }
       }
@@ -2062,16 +2032,6 @@
         }
       }
     },
-    "This URL opens the App Clip and passes the note in its parameters." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 URL이 App Clip을 실행시키고, 파라미터로 메모 정보를 전달합니다."
-          }
-        }
-      }
-    },
     "This Week" : {
       "localizations" : {
         "ko" : {
@@ -2202,12 +2162,12 @@
         }
       }
     },
-    "Update Notes" : {
+    "Use an NFC Card" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "메모 업데이트"
+            "value" : "NFC 카드에 넣기"
           }
         }
       }
@@ -2232,6 +2192,16 @@
         }
       }
     },
+    "Visitors need an iPhone with an internet connection to ring." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "띵똥은 인터넷에 연결된 iPhone에서 누를 수 있어요"
+          }
+        }
+      }
+    },
     "Visitors scan it and ring" : {
       "localizations" : {
         "ko" : {
@@ -2252,12 +2222,12 @@
         }
       }
     },
-    "Visitors scan the QR and see your note, no install needed." : {
+    "Visitors scan the QR and ring you, no install needed." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR 스캔 시 앱 설치 없이 바로 메모 확인!"
+            "value" : "방문자는 앱을 설치하지 않고 QR만 찍으면 띵똥을 누를 수 있어요"
           }
         }
       }
@@ -2388,16 +2358,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "앱 설치 없이 바로 사용 가능"
-          }
-        }
-      }
-    },
-    "Write the note you want to share\nFor example: 'Window seat, 2nd floor'" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "전달할 메모를 작성하세요\n예: '2층 창가 자리'"
           }
         }
       }
