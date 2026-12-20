@@ -6,11 +6,17 @@
 
 초인종을 누르면 띵똥 소리가 울려요
 띵똥 알림이 더 빠르게 소리와 함께 와요
+문 앞에 두고 가세요라고 바로 답할 수 있어요
+아이폰 검색에서 방문자 이름으로 기록을 찾아요
+이제 영어로도 쓸 수 있어요
 
-### App Store (English)
+### App Store (en)
 
-Ringing a doorbell now plays a ding-dong
-Ring alerts arrive faster, with sound
+Visitors now hear a ding dong when they ring
+Doorbell alerts arrive faster and with sound
+Reply with Please leave it at the door
+Find past visits by name in iPhone Search
+Now available in English
 
 ## 2026.50.3
 
