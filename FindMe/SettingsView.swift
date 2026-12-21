@@ -23,6 +23,14 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // 요금제와 응원: 개발자 응원하기 · 내 회원 카드(응원한 사람은 브론즈 카드를 받는다)
+                Section {
+                    LeeoTipJarLink<FindMeSpec>(tipJar: FindMeSpec.tipJar)
+                    LeeoMemberCardRow<FindMeSpec>()
+                } header: {
+                    Text(LeeoTipText.planSection)
+                }
+
                 // 내 이름
                 Section {
                     TextField("Enter your name", text: $ownerName)
@@ -127,10 +135,6 @@ struct SettingsView: View {
                     Toggle("Try the New Layout", isOn: $newDesign)
                 } footer: {
                     Text("Three tabs and simpler lists. Turn it off to go back to the current layout.")
-                }
-
-                Section {
-                    LeeoTipJarLink<FindMeSpec>(tipJar: FindMeSpec.tipJar)
                 }
 
                 // 의견 보내기 · 리뷰 남기기 · Siri와 단축어 · 개인정보 처리방침 · 지원 페이지 · 버전. 전부 LeeoKit 이 준다.
