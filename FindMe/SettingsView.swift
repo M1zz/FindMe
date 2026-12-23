@@ -23,10 +23,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // 요금제와 응원: 개발자 응원하기 · 내 회원 카드(응원한 사람은 브론즈 카드를 받는다)
+                // 요금제와 응원: 개발자 응원하기
                 Section {
                     LeeoTipJarLink<FindMeSpec>(tipJar: FindMeSpec.tipJar)
-                    LeeoMemberCardRow<FindMeSpec>()
                 } header: {
                     Text(LeeoTipText.planSection)
                 }
