@@ -10,3 +10,6 @@ xcuserdata/
 
 # 빌드 산출물
 build/
+DerivedData/
+__pycache__/
+*.xcresult
