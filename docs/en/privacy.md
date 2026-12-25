@@ -13,6 +13,26 @@ lang: en
 
 ---
 
+<!--leeokit:privacy mode=kit updated=2026-12-25-->
+## What is sent to the developer
+
+To know how many people use the app and to fix errors, the app sends the information below to the developer’s Apple iCloud (CloudKit) storage. It is sent only while the device is signed in to iCloud, and only the developer reads it.
+
+- **App opens** (once a day): the time you opened the app, the app version, the type of device, and a random number created at installation
+- **Usage records**: installation date, how many times the app was opened, which features and screens (including the purchase screen) were used and how often, the OS version, and your language and region settings
+- **Error records**: technical details when the app freezes or crashes, the type of device, and the app and OS versions
+- **Feedback you send**: what you write, any photos you attach, a name and email for a reply (only if you enter them), the app and OS versions, the type of device, and your language. It is sent only when you tap Send.
+- **Gifts and coupons** (only if the app has them and you use them): the gift or coupon code and the App Store transaction number
+
+In versions that have a “Where My Data Lives” screen in the app’s settings, you can stop usage and error records by turning off “Help Improve the App”. App opens are still sent.
+
+The random number changes if you reinstall the app. An anonymous number that Apple attaches when something is saved to iCloud is also kept, so feedback from the same person can be followed, but it does not reveal your name or Apple Account.
+
+What you create in the app is not part of the records sent automatically. This information is not used for advertising or tracking, and it is not sold or handed to other companies.
+
+If you want feedback you sent to be deleted, write to the contact address in this policy.
+<!--/leeokit:privacy-->
+
 ## 1. Information We Collect
 
 ### Collected automatically
