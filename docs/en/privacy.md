@@ -30,7 +30,9 @@ The random number changes if you reinstall the app. An anonymous number that App
 
 What you create in the app is not part of the records sent automatically. This information is not used for advertising or tracking, and it is not sold or handed to other companies.
 
-If you want feedback you sent to be deleted, write to the contact address in this policy.
+App opens, usage records and error records are deleted after 2 years.
+
+Feedback you send is kept until you ask for it to be deleted. To have it deleted, write to the contact in this policy.
 <!--/leeokit:privacy-->
 
 ## 1. Information We Collect
