@@ -193,7 +193,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App Clip 카드가 나타남"
+            "value" : "App Clip 카드가 나타나요"
           }
         }
       }
@@ -203,7 +203,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App Clip은 앱의 작은 부분으로, 사용자가 앱을 설치하지 않고도 특정 기능을 바로 사용할 수 있게 해줍니다."
+            "value" : "App Clip은 앱의 일부를 떼어 낸 작은 앱으로, 앱을 설치하지 않아도 필요한 기능을 바로 쓸 수 있어요."
           }
         }
       }
@@ -343,7 +343,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "알림 삭제"
+            "value" : "호출 기록 모두 삭제"
           }
         }
       }
@@ -2267,7 +2267,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "방문자가 띵똥을 누르면 알림으로 알려 드려요. 알림이 꺼져 있으면 아무도 모르게 지나가요."
+            "value" : "방문자가 띵똥을 누르면 알림으로 알려 드려요. 알림이 꺼져 있으면 누가 와도 모르고 지나가요."
           }
         }
       }
@@ -2498,7 +2498,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "상대방"
+            "value" : "초인종 주인"
           }
         }
       }
