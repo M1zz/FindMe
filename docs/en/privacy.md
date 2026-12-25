@@ -33,6 +33,8 @@ What you create in the app is not part of the records sent automatically. This i
 App opens, usage records and error records are deleted after 2 years.
 
 Feedback you send is kept until you ask for it to be deleted. To have it deleted, write to the contact in this policy.
+
+This website counts visits without cookies (GoatCounter). We only see totals for the referring link, country and browser type, and IP addresses are not stored.
 <!--/leeokit:privacy-->
 
 ## 1. Information We Collect
