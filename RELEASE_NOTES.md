@@ -1,5 +1,17 @@
 # 링롱 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+문구를 더 자연스럽게 다듬었어요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+
+### App Store (en)
+
+Wording reads more naturally throughout
+Buyers can view a member card in Settings
+
 ## 2026.50.4
 
 ### 앱스토어 (한국어)
