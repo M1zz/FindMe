@@ -298,6 +298,7 @@ struct PlateBellsView: View {
             }
             .listStyle(.plain)
             .leeoBurst(trigger: starBursts, symbol: "star.fill", color: Color.star)
+            .leeoDepth(showingEditor || selectedLocation != nil)
             .navigationTitle("Doorbells")
             .navigationDestination(for: Route.self) { _ in PlateVisitedView() }
             .navigationDestination(isPresented: $showVisited) { PlateVisitedView() }

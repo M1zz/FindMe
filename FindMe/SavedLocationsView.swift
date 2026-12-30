@@ -29,6 +29,7 @@ struct SavedLocationsView: View {
                     locationsList
                 }
             }
+            .leeoDepth(showingEditor || selectedLocation != nil)
             .navigationTitle("My Doorbells")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {

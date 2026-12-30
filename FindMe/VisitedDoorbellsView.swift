@@ -20,6 +20,7 @@ struct VisitedDoorbellsView: View {
                     visitsList
                 }
             }
+            .leeoDepth(dataManager.ringTarget != nil)
             .navigationTitle("Visited")
             // 탭에 들어올 때, 누르기 화면을 닫았을 때, 앱으로 돌아올 때 답장을 확인한다
             .task { await dataManager.refreshVisitReplies() }

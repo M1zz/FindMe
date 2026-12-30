@@ -29,6 +29,7 @@ struct QRDetailView: View {
                 VStack(spacing: 24) {
                     // QR 코드
                     qrCodeSection
+                        .leeoScrollDepth(0.7)
 
                     if plain {
                         plainActions
