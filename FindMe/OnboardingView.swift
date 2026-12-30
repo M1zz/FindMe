@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import AudioToolbox
 import UserNotifications
 
@@ -37,6 +38,7 @@ struct OnboardingView: View {
                 }
                 .padding(24)
                 .frame(maxWidth: .infinity)
+                .leeoPan(step)
             }
 
             footer
