@@ -7,6 +7,7 @@
 
 import SwiftUI
 import AppIntents
+import LeeoKit
 
 struct NotificationsView: View {
     @EnvironmentObject var notificationManager: NotificationManager
@@ -172,6 +173,7 @@ struct NotificationRow: View {
 
     @State private var showingReplyOptions = false
     @State private var replyFailed = false
+    @State private var isSending = false
 
     var body: some View {
         Button {
@@ -212,7 +214,12 @@ struct NotificationRow: View {
                             .font(.body)
                             .foregroundStyle(.green)
                     } else if notification.canReply {
-                        Label("Tap to reply", systemImage: "arrowshape.turn.up.left")
+                        Label {
+                            Text("Tap to reply")
+                        } icon: {
+                            // 답장을 보내는 동안 도는 표시
+                            LeeoPhaseIcon(isSending ? .loading : .idle, idle: "arrowshape.turn.up.left")
+                        }
                             .font(.body)
                             .foregroundStyle(.blue)
                     }
@@ -222,6 +229,8 @@ struct NotificationRow: View {
             }
             .padding(.vertical, 4)
         }
+        // 답장을 못 보내면 줄을 살짝 흔든다
+        .leeoShake(trigger: replyFailed, when: replyFailed)
         .confirmationDialog("Reply to Visitor", isPresented: $showingReplyOptions, titleVisibility: .visible) {
             ForEach(RingReply.allCases, id: \.self) { reply in
                 Button(reply.text) { send(reply) }
@@ -237,8 +246,10 @@ struct NotificationRow: View {
 
     private func send(_ reply: RingReply) {
         guard let recordName = notification.recordName else { return }
+        isSending = true
         Task {
             let success = await notificationManager.reply(reply, toRing: recordName)
+            isSending = false
             if !success { replyFailed = true }
         }
     }
@@ -311,6 +322,7 @@ struct StatItem: View {
             Text("\(count)")
                 .font(.title2)
                 .fontWeight(.bold)
+                .leeoRolling(count)
             
             Text(title)
                 .font(.caption)

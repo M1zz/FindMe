@@ -12,6 +12,7 @@
 
 import SwiftUI
 import AppIntents
+import LeeoKit
 
 enum NewDesign {
     /// 켜면 새 화면 짜임. 기본은 꺼짐.
@@ -115,6 +116,7 @@ private struct PlateRingRow: View {
 
     @State private var showingReplyOptions = false
     @State private var replyFailed = false
+    @State private var isSending = false
 
     var body: some View {
         Button {
@@ -141,14 +143,20 @@ private struct PlateRingRow: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.trailing)
                 } else if notification.canReply {
-                    Text("Reply")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Color.bell)
+                    HStack(spacing: 6) {
+                        // 답장을 보내는 동안 도는 표시
+                        LeeoPhaseIcon(isSending ? .loading : .idle)
+                        Text("Reply")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Color.bell)
+                    }
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        // 답장을 못 보내면 줄을 살짝 흔든다
+        .leeoShake(trigger: replyFailed, when: replyFailed)
         .accessibilityElement(children: .combine)
         .confirmationDialog("Reply to Visitor", isPresented: $showingReplyOptions, titleVisibility: .visible) {
             ForEach(RingReply.allCases, id: \.self) { reply in
@@ -165,8 +173,10 @@ private struct PlateRingRow: View {
 
     private func send(_ reply: RingReply) {
         guard let recordName = notification.recordName else { return }
+        isSending = true
         Task {
             let success = await notificationManager.reply(reply, toRing: recordName)
+            isSending = false
             if !success { replyFailed = true }
         }
     }
@@ -231,6 +241,8 @@ struct PlateBellsView: View {
     @State private var showingEditor = false
     /// 방금 만든 초인종. 만들기 시트가 닫힌 뒤 문패 화면으로 이어진다.
     @State private var justCreated: SavedLocation?
+    /// 별표를 켤 때마다 올라간다 — 목록 위에서 별이 터진다
+    @State private var starBursts = 0
 
     /// 별표한 것이 위로 오는 한 목록
     private var plates: [SavedLocation] {
@@ -253,7 +265,10 @@ struct PlateBellsView: View {
                         }
                         .buttonStyle(.plain)
                         .swipeActions(edge: .leading) {
-                            Button { dataManager.toggleFavorite(location) } label: {
+                            Button {
+                                if !location.isFavorite { starBursts += 1 }
+                                dataManager.toggleFavorite(location)
+                            } label: {
                                 Image(systemName: location.isFavorite ? "star.slash" : "star.fill")
                             }
                             .tint(Color.brass)
@@ -275,12 +290,14 @@ struct PlateBellsView: View {
                                 Spacer()
                                 Text("\(dataManager.visitedDoorbells.count) places")
                                     .foregroundStyle(.secondary)
+                                    .leeoRolling(dataManager.visitedDoorbells.count)
                             }
                         }
                     }
                 }
             }
             .listStyle(.plain)
+            .leeoBurst(trigger: starBursts, symbol: "star.fill", color: Color.star)
             .navigationTitle("Doorbells")
             .navigationDestination(for: Route.self) { _ in PlateVisitedView() }
             .navigationDestination(isPresented: $showVisited) { PlateVisitedView() }

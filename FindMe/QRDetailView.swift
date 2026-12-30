@@ -7,6 +7,7 @@
 
 import Photos
 import SwiftUI
+import LeeoKit
 
 struct QRDetailView: View {
     @Environment(\.dismiss) private var dismiss
@@ -18,6 +19,7 @@ struct QRDetailView: View {
     @State private var qrImage: UIImage?
     @State private var copiedURL = false
     @State private var savedToPhotos = false
+    @State private var savingToPhotos = false
     @State private var photoSaveFailed = false
     @State private var nfcWriter = NFCWriter()
 
@@ -72,6 +74,7 @@ struct QRDetailView: View {
     private var qrCodeSection: some View {
         VStack(spacing: 22) {
             DoorbellPlate(locationData: locationData, qrImage: qrImage, qrSize: 232)
+                .leeoBlurIn(qrImage != nil)
 
             Label("Point an iPhone camera here to ring", systemImage: "camera.viewfinder")
                 .font(.body.weight(.semibold))
@@ -153,10 +156,13 @@ struct QRDetailView: View {
                 ShareOptionButton(
                     icon: "square.and.arrow.down",
                     title: "Save Image",
-                    color: .bell
+                    color: .bell,
+                    phase: savingToPhotos ? .loading : savedToPhotos ? .done : .idle
                 ) {
                     saveDoorSign()
                 }
+                // 사진에 저장하지 못하면 살짝 흔든다
+                .leeoShake(trigger: photoSaveFailed, when: photoSaveFailed)
 
                 // 문패 카드 + 링크 공유
                 ShareOptionButton(
@@ -257,6 +263,7 @@ struct QRDetailView: View {
 
     private func saveDoorSign() {
         guard let image = renderDoorSign() else { return }
+        savingToPhotos = true
         Task {
             // 정말 저장된 뒤에만 저장됐다고 말한다 (사진 권한을 거절하면 저장되지 않는다)
             do {
@@ -264,9 +271,11 @@ struct QRDetailView: View {
                     _ = PHAssetChangeRequest.creationRequestForAsset(from: image)
                 }
             } catch {
+                savingToPhotos = false
                 photoSaveFailed = true
                 return
             }
+            savingToPhotos = false
             withAnimation { savedToPhotos = true }
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             try? await Task.sleep(for: .seconds(2))
@@ -389,14 +398,20 @@ struct ShareOptionButton: View {
     let icon: String
     let title: LocalizedStringKey
     let color: Color
+    /// 기다리는 일이 있는 단추만 준다 — 도는 표시, 끝나면 체크
+    var phase: LeeoButtonPhase = .idle
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: 8) {
-                Image(systemName: icon)
-                    .font(.title2)
-                    .foregroundStyle(color)
+                ZStack {
+                    // 그림이 바뀌어도 자리 크기는 그대로
+                    Image(systemName: icon).hidden()
+                    LeeoPhaseIcon(phase, idle: icon)
+                }
+                .font(.title2)
+                .foregroundStyle(color)
 
                 Text(title)
                     .font(.caption)
