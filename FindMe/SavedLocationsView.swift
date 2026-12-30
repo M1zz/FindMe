@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct SavedLocationsView: View {
     @EnvironmentObject var dataManager: DataManager
@@ -16,6 +17,8 @@ struct SavedLocationsView: View {
     @State private var showingEditor = false
     /// 방금 만든 초인종. 만들기 시트가 닫힌 뒤 QR · 문패 화면으로 이어진다.
     @State private var justCreated: SavedLocation?
+    /// 별표를 켤 때마다 올라간다 — 목록 위에서 별이 터진다
+    @State private var starBursts = 0
 
     var body: some View {
         NavigationStack {
@@ -133,6 +136,7 @@ struct SavedLocationsView: View {
                         }
                         .swipeActions(edge: .leading) {
                             Button {
+                                starBursts += 1
                                 dataManager.toggleFavorite(location)
                             } label: {
                                 Image(systemName: "star.fill")
@@ -151,6 +155,7 @@ struct SavedLocationsView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .leeoBurst(trigger: starBursts, symbol: "star.fill", color: Color.star)
     }
 }
 

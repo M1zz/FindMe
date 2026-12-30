@@ -17,6 +17,8 @@ struct SettingsView: View {
     @State private var showingDeleteAlert = false
     @State private var testResult: String?
     @State private var isTesting = false
+    /// 점검 알림이 정말 도착했는가 — 단추의 체크와 흔들림을 가른다
+    @State private var testArrived = false
     /// 새 화면 짜임(문패와 방문록) 미리 써 보기 → PlateViews.swift
     @AppStorage(NewDesign.key) private var newDesign = false
 
@@ -50,10 +52,12 @@ struct SettingsView: View {
                         HStack {
                             Label("Test Notifications", systemImage: "checkmark.shield")
                             Spacer()
-                            if isTesting { ProgressView() }
+                            LeeoPhaseIcon(isTesting ? .loading : testArrived ? .done : .idle)
                         }
                     }
                     .disabled(isTesting)
+                    // 점검이 실패로 끝나면 살짝 흔든다
+                    .leeoShake(trigger: testResult, when: testResult != nil && !testArrived)
 
                     if let testResult {
                         Text(testResult)
@@ -176,11 +180,13 @@ struct SettingsView: View {
 extension SettingsView {
     private func runTest() {
         isTesting = true
+        testArrived = false
         testResult = nil
         let place = dataManager.savedLocations.first?.data.name ?? ""
         Task {
             let result = await notificationManager.sendTestRing(placeName: place.isEmpty ? String(localized: "Doorbell") : place)
             isTesting = false
+            if case .arrived = result { testArrived = true }
             testResult = switch result {
             case .arrived: String(localized: "The notification arrived. Rings from your door will sound just like this.")
             case .notReady(.notificationsOff): String(localized: "Notifications are off. Turn them on in Settings ▸ RingRong ▸ Notifications.")
