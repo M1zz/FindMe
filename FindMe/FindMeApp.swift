@@ -31,6 +31,8 @@ struct FindMeApp: App {
                 .environmentObject(notificationManager)
                 // 감사 · 축하 · 새 버전 안내 (LeeoKit)
                 .leeoCelebrations(appName: FindMeSpec.displayName)
+                // 보낸 의견에 답장이 오면 앱을 열 때 알려 준다
+                .leeoFeedbackReplyNotice(FindMeSpec.self)
                 // 띵똥을 받아 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
                 .leeoSatisfactionCheck(FindMeSpec.self)
                 // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
